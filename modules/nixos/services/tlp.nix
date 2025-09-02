@@ -41,7 +41,10 @@ in
               optimizations:
               optimizations |> lib.mapAttrsToList mkOptimization |> builtins.foldl' (acc: elem: acc // elem) { };
           in
-          mkOptimizations cfg.optimizations
+          {
+            RESTORE_THRESHOLDS_ON_BAT = 1;
+          }
+          // mkOptimizations cfg.optimizations
           // createBatteryTresholds battery.names battery.maxCapacity or 100;
       };
     };
