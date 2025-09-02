@@ -27,7 +27,8 @@
       nixosConfigurations =
         let
           mkSystem = name: {
-            ${name} = nixpkgs.lib.nixosSystem {
+            inherit name;
+            value = nixpkgs.lib.nixosSystem {
               specialArgs = { inherit inputs; };
               modules = [
                 ./modules/nixos
@@ -35,7 +36,7 @@
               ];
             };
           };
-          mkSystems = map mkSystem;
+          mkSystems = systems: systems |> map mkSystem |> builtins.listToAttrs;
         in
         mkSystems [
           "thinkpad"
