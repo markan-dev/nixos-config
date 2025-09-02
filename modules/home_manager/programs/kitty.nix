@@ -30,7 +30,7 @@ in
         background = "#${base00}";
         foreground = "#${base07}";
         background_opacity = 0.8;
-        window_padding_width = "${toString global.gap} ${toString (1.2 * global.gap)}";
+        window_padding_width = "${toString (0.5 * global.gap)} ${toString global.gap}";
         placement_strategy = "top";
         color0 = "#${base00}";
         color1 = "#${base08}";
