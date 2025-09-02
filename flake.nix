@@ -24,14 +24,22 @@
   outputs =
     { nixpkgs, ... }@inputs:
     {
-      nixosConfigurations = {
-        thinkpad = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs; };
-          modules = [
-            ./modules/nixos
-            ./hosts/thinkpad/configuration.nix
-          ];
-        };
-      };
+      nixosConfigurations =
+        let
+          mkSystem = name: {
+            ${name} = nixpkgs.lib.nixosSystem {
+              specialArgs = { inherit inputs; };
+              modules = [
+                ./modules/nixos
+                ./hosts/${name}/configuration.nix
+              ];
+            };
+          };
+          mkSystems = map mkSystem;
+        in
+        mkSystems [
+          "thinkpad"
+          "legion"
+        ];
     };
 }
