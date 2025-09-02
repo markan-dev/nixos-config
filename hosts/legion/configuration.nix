@@ -75,7 +75,7 @@
       printing.enable = true;
 
       tlp = {
-        enable = false;
+        enable = true;
         optimizations = {
           CPU_BOOST = {
             ac = 1;
