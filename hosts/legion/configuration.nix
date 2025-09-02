@@ -29,8 +29,8 @@
 
     hyprland =
       let
-        internal = "eDP-2";
-        external = "DP-3";
+        internal = "eDP-1";
+        external = "DP-1";
       in
       {
 
@@ -77,6 +77,10 @@
       tlp = {
         enable = true;
         optimizations = {
+          WIFI_PWR = {
+            ac = "on";
+            bat = "on";
+          };
           CPU_BOOST = {
             ac = 1;
             bat = 0;
