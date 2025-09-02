@@ -1,7 +1,3 @@
-# wallpaper
-
-# hibernate
-
 # nvidia
 
 # fonts
