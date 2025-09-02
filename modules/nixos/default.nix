@@ -18,9 +18,9 @@ in
     };
 
     battery = {
-      criticalCapacity = lib.mkOption { };
-      maxCapacity = lib.mkOption { };
-      names = lib.mkOption { };
+      criticalCapacity = lib.mkOption { default = 10; };
+      maxCapacity = lib.mkOption { default = 100; };
+      names = lib.mkOption { default = [ ]; };
     };
   };
 

@@ -81,23 +81,23 @@
         optimizations = {
           CPU_BOOST = {
             ac = 1;
-            bat = 0;
+            bat = 1;
           };
           CPU_ENERGY_PERF_POLICY = {
             ac = "performance";
-            bat = "power";
+            bat = "performance";
           };
           CPU_HWP_DYN_BOOST = {
             ac = 1;
-            bat = 0;
+            bat = 1;
           };
           CPU_SCALING_GOVERNOR = {
             ac = "performance";
-            bat = "powersave";
+            bat = "performance";
           };
           PLATFORM_PROFILE = {
             ac = "performance";
-            bat = "low-power";
+            bat = "performance";
           };
         };
       };

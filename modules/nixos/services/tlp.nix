@@ -45,7 +45,7 @@ in
             RESTORE_THRESHOLDS_ON_BAT = 1;
           }
           // mkOptimizations cfg.optimizations
-          // createBatteryTresholds battery.names battery.maxCapacity or 100;
+          // createBatteryTresholds battery.names battery.maxCapacity;
       };
     };
   };

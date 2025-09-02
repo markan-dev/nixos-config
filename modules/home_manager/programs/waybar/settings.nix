@@ -97,7 +97,7 @@ in
 
         battery = {
           states.critical = battery.criticalCapacity;
-          full-at = battery.maxCapacity or 100;
+          full-at = battery.maxCapacity;
           format = "{icon}  {capacity}%";
           format-charging = "{icon}󱐋  {capacity}%";
           format-critical = "󰂎!";

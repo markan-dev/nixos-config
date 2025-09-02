@@ -6,10 +6,6 @@ in
 {
   options.custom.programs.waybar = {
     enable = lib.mkEnableOption "waybar";
-    battery = {
-      name = lib.mkOption { };
-      criticalTreshold = lib.mkOption { };
-    };
   };
 
   imports = [
