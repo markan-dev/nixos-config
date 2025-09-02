@@ -18,15 +18,6 @@
     timeZone = "Europe/Warsaw";
     users = [ "maro" ];
 
-    battery = {
-      criticalCapacity = 10;
-      maxCapacity = 80;
-
-      names = [
-        "BAT0"
-      ];
-    };
-
     hyprland =
       let
         internal = "eDP-1";
@@ -73,32 +64,6 @@
     services = {
       pipewire.enable = true;
       printing.enable = true;
-
-      tlp = {
-        enable = true;
-        optimizations = {
-          # CPU_BOOST = {
-          #   ac = 1;
-          #   bat = 0;
-          # };
-          # CPU_ENERGY_PERF_POLICY = {
-          #   ac = "performance";
-          #   bat = "power";
-          # };
-          # CPU_HWP_DYN_BOOST = {
-          #   ac = 1;
-          #   bat = 0;
-          # };
-          # CPU_SCALING_GOVERNOR = {
-          #   ac = "performance";
-          #   bat = "powersave";
-          # };
-          # PLATFORM_PROFILE = {
-          #   ac = "performance";
-          #   bat = "low-power";
-          # };
-        };
-      };
     };
   };
 
