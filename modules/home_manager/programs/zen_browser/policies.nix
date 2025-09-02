@@ -106,6 +106,8 @@ in
               "browser.aboutConfig.showWarning" = false;
               "browser.cache.offline.enable" = false;
               "browser.display.document_color_use" = 0;
+              "browser.gesture.swipe.left" = "";
+              "browser.gesture.swipe.right" = "";
               "browser.newtabpage.activity-stream.default.sites" = "";
               "browser.search.region" = "US";
               "browser.search.separatePrivateDefault" = false;
