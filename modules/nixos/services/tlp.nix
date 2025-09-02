@@ -42,6 +42,7 @@ in
               optimizations |> lib.mapAttrsToList mkOptimization |> builtins.foldl' (acc: elem: acc // elem) { };
           in
           {
+            RESTORE_DEVICE_STATE_ON_STARTUP = 1;
             RESTORE_THRESHOLDS_ON_BAT = 1;
           }
           // mkOptimizations cfg.optimizations
