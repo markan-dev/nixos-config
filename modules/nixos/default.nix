@@ -1,4 +1,12 @@
-{ lib, inputs, ... }:
+{
+  lib,
+  config,
+  inputs,
+  ...
+}:
+let
+  cfg = config.custom;
+in
 {
   options.custom = {
     hostName = lib.mkOption { };
@@ -18,10 +26,15 @@
 
   imports = [
     inputs.home-manager.nixosModules.default
-    ./general.nix
     ./home_manager.nix
+    ./misc.nix
     ./programs
     ./services
     ./users.nix
   ];
+
+  config = {
+    time.timeZone = cfg.timeZone;
+    networking.hostName = cfg.hostName;
+  };
 }

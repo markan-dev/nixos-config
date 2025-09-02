@@ -17,6 +17,7 @@
     homeManager.enable = true;
     timeZone = "Europe/Warsaw";
     users = [ "maro" ];
+    misc.enable = true;
 
     battery = {
       criticalCapacity = 10;

@@ -13,7 +13,6 @@ in
     enable = true;
     font = {
       name = global.fontFamily;
-      size = 11;
     };
   };
 
