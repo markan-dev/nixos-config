@@ -38,9 +38,6 @@
           };
           mkSystems = systems: systems |> map mkSystem |> builtins.listToAttrs;
         in
-        mkSystems [
-          "thinkpad"
-          "legion"
-        ];
+        mkSystems (./hosts |> builtins.readDir |> builtins.attrNames);
     };
 }
