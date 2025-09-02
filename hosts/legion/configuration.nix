@@ -77,10 +77,6 @@
       tlp = {
         enable = true;
         optimizations = {
-          WIFI_PWR = {
-            ac = "on";
-            bat = "on";
-          };
           CPU_BOOST = {
             ac = 1;
             bat = 0;
