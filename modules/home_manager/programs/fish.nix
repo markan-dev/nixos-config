@@ -1,0 +1,25 @@
+{ lib, config, ... }:
+let
+  cfg = config.custom.programs.fish;
+in
+{
+  options.custom.programs.fish = {
+    enable = lib.mkEnableOption "fish";
+  };
+
+  config = lib.mkIf cfg.enable {
+    programs.fish = {
+      enable = true;
+
+      interactiveShellInit = ''
+        set fish_greeting
+      '';
+
+      loginShellInit = ''
+        if uwsm check may-start
+          uwsm start hyprland
+        end
+      '';
+    };
+  };
+}

@@ -1,0 +1,410 @@
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
+let
+  cfg = config.custom.global;
+  mkScript =
+    name:
+    {
+      text,
+      deps ? [ ],
+      options ? [ ],
+    }:
+    lib.getExe (
+      pkgs.writeShellApplication {
+        inherit name text;
+        runtimeInputs = deps;
+        bashOptions = options;
+      }
+    );
+  mkScripts = builtins.mapAttrs mkScript;
+  mkFunctionsRunner =
+    functions:
+    lib.concatLines (
+      [ ''case "''${1:-}" in'' ]
+      ++ map (name: ''${name}) shift; ${name} "$@" ;;'') functions
+      ++ [ "esac" ]
+    );
+  mkIcon = icon: ''"${icon}"'';
+  mkIcons = icons: icons |> map mkIcon |> builtins.concatStringsSep " ";
+  icons = {
+    brightness = mkIcons [
+      "    "
+      "    "
+      "    "
+      "    "
+      "    "
+    ];
+    audio = {
+      volume = mkIcons [
+        "   "
+        "    "
+        "      "
+      ];
+      muted = mkIcon "      Muted";
+      mic = mkIcon "   ";
+      micMuted = mkIcon "      Muted";
+    };
+    player = {
+      playing = mkIcon "   Playing";
+      paused = mkIcon "   Paused";
+      previous = mkIcon "     Previous";
+      next = mkIcon "     Next";
+      stopped = mkIcon "   Stopped";
+    };
+  };
+in
+{
+  custom.global.scripts = mkScripts {
+    yazi_utils = {
+      text = ''
+        reveal() {
+          ${cfg.cmd.terminal} -d "$(dirname "$1")"
+        }
+
+        create_zip() {
+          local file_name
+          local dir
+
+          dir="$(dirname "$1")"
+          file_name="$(basename "$1")"
+
+          cd "$dir" || exit
+          ${cfg.cmd.terminal} -T "Creating zip archive" zip -r "$file_name.zip" "$file_name"
+        }
+
+        ${mkFunctionsRunner [
+          "create_zip"
+          "reveal"
+        ]}
+      '';
+      deps = with pkgs; [ zip ];
+    };
+    system_utils = {
+      text = ''
+        show_kill() {
+          notify-send -u normal -c kill "Kill" "$1"
+        }
+
+        kill_active() {
+          local pid
+
+          pid=$(hyprctl activewindow | grep pid | awk '{print $2}')
+
+          if [ -n "$pid" ]; then
+            kill "$pid"
+            show_kill "Killed window with pid: $pid"
+          else
+            show_kill "There is no window to kill"
+          fi
+        }
+
+        show_system() {
+          notify-send -u normal -c system "System" "$1"
+        }
+
+        collect_garbage() {
+          if sudo nix-collect-garbage -d; then
+            show_system "Garbage collected"
+          else
+            show_system "Garbage collection failed"
+          fi
+        }
+
+        rebuild() {
+          if sudo nixos-rebuild switch --show-trace --flake ${cfg.flakeDir}; then
+            reload_config
+            show_system "Rebuild finished"
+          else
+            show_system "Rebuild failed"
+          fi
+        }
+
+        upgrade() {
+          if sudo nixos-rebuild switch --show-trace --flake ${cfg.flakeDir} --upgrade; then
+            reload_config
+            show_system "Upgrade finished"
+          else
+            show_system "Upgrade failed"
+          fi
+        }
+
+        reload_config() {
+          echo "reloading hyprland... $(hyprctl reload)"
+          pkill waybar
+          echo "reloading waybar... $(hyprctl dispatch exec 'waybar')"
+          pkill swaybg
+          echo "reloading swaybg... $(hyprctl dispatch exec 'swaybg -i ${cfg.wallpaperPath} --mode fill')"
+        }
+
+        reload() {
+          reload_config
+          show_system "Config reloaded"
+        }
+
+        show_gamemode() {
+          notify-send -u low -c gamemode -h string:x-dunst-stack-tag:overwrite "Gamemode" "$1"
+        }
+
+        toggle_gamemode() {
+          local gamemode
+          local message
+
+          gamemode=$(hyprctl getoption animations:enabled | awk 'NR==1{print $2}'
+          )
+          if [ "$gamemode" = 1 ]; then
+            hyprctl --batch "\
+            keyword animations:enabled 0;\
+            keyword animation borderangle,0; \
+            keyword decoration:shadow:enabled 0;\
+            keyword decoration:blur:enabled 0;\
+            keyword decoration:fullscreen_opacity 1;\
+            keyword general:gaps_in 0;\
+            keyword general:gaps_out 0;\
+            keyword general:border_size 1;\
+            keyword decoration:rounding 0"
+            pkill waybar
+            message="enabled"
+          else
+            reload_config
+            message="disabled"
+          fi
+          show_gamemode "$message"
+        }
+
+        show_progress() {
+          local category
+          local label
+          local value
+          local icons
+          local icon_count
+          local index
+          local icon
+
+          category=$1
+          label=$2
+          value=$3
+          icons=("''${@:4}")
+          icon_count=''${#icons[@]}
+          index=$(( value * icon_count / 100 ))
+
+          ((index == icon_count)) && index=$(( icon_count - 1 ))
+          ((value == 0)) && value=1
+
+          icon=''${icons[index]}
+
+          notify-send -u low -c "$category" -h string:x-dunst-stack-tag:overwrite "$icon$label" -h int:value:"$value"
+        }
+
+        change_brightness() {
+          local prefix
+          local suffix
+          local by
+          local value
+
+          by=$1
+
+          if ((by < 0)); then
+            local suffix="-"
+          else
+            local prefix="+"
+          fi
+
+          brightnessctl -n s "$prefix''${by/#-}%$suffix"
+
+          value=$(( ($(brightnessctl g) * 101 - 1) / $(brightnessctl m) ))
+
+          show_progress "brightness" "$value%" "$value" ${icons.brightness}
+        }
+
+        get_volume() {
+          wpctl get-volume "$1" | awk '{printf("%d", $2 * 100)}'
+        }
+
+        change_volume() {
+          local by
+          local suffix
+          local value
+
+          by=$1
+
+          if ((by < 0)); then
+            suffix="-"
+          else
+            suffix="+"
+          fi
+
+          wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ "''${by/#-}%$suffix"
+          value=$(get_volume @DEFAULT_AUDIO_SINK@)
+          show_progress "audio" "$value%" "$value" ${icons.audio.volume}
+        }
+
+        toggle_mic_mute() {
+          local muted
+          local value
+
+          pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+          muted=$(pactl get-source-mute @DEFAULT_SOURCE@ | awk '{print $2}')
+          value=$(get_volume @DEFAULT_AUDIO_SOURCE@)
+
+          if [ "$muted" = "yes" ]; then
+            show_progress "audio" "" "$value" ${icons.audio.micMuted}
+          else
+            show_progress "audio" "$value%" "$value" ${icons.audio.mic}
+          fi
+        }
+
+        toggle_mute() {
+          local muted
+          local value
+
+          pactl set-sink-mute @DEFAULT_SINK@ toggle
+
+          muted=$(pactl get-sink-mute @DEFAULT_SINK@ | awk '{print $2}')
+          value=$(get_volume @DEFAULT_AUDIO_SINK@)
+
+          if [ "$muted" = "yes" ]; then
+            show_progress "audio" "" "$value" ${icons.audio.muted}
+          else
+            show_progress "audio" "$value%" "$value" ${icons.audio.volume}
+          fi
+        }
+
+        show_player() {
+          local message
+          local title
+
+          message=$1
+          title=$2
+
+          notify-send -u low -c "player" -h string:x-dunst-stack-tag:custom "$title" "$message"
+        }
+
+        query_player() {
+          local action
+          local getter
+          local value
+          local count
+          local new_value
+
+          action=$1
+          getter=$2
+          value=$(sh -c "playerctl $getter")
+          count=0
+
+          sh -c "playerctl $action"
+
+          while ((count < 20)); do
+            new_value=$(sh -c "playerctl $getter")
+            if [ "$new_value" != "$value" ]; then
+              echo "$new_value"
+              break
+            fi
+            sleep 0.1
+            count=$((count + 1))
+          done
+        }
+
+        play_pause_track() {
+          local status
+          local title
+
+          status=$(query_player "play-pause" "status")
+          title=$(playerctl metadata title)
+
+          if [ "$status" = "Playing" ]; then
+            show_player "$title" ${icons.player.playing}
+          elif [ "$status" = "Paused" ]; then
+            show_player "$title" ${icons.player.paused}
+          fi
+        }
+
+        stop_track() {
+          local status
+
+          status=$(playerctl status)
+
+          [ "$status" = "Playing" ] || exit
+          playerctl stop
+          show_player "" ${icons.player.stopped}
+        }
+
+        previous_track() {
+          local title
+
+          title=$(query_player "previous" "metadata title")
+
+          if [ -n "$title" ]; then
+            show_player "$title" ${icons.player.previous}
+          fi
+        }
+
+        next_track() {
+          local title
+
+          title=$(query_player "next" "metadata title")
+
+          if [ -n "$title" ]; then
+            show_player ${icons.player.next} "$title"
+          fi
+        }
+
+        ${mkFunctionsRunner [
+          "change_brightness"
+          "change_volume"
+          "collect_garbage"
+          "kill_active"
+          "next_track"
+          "play_pause_track"
+          "previous_track"
+          "rebuild"
+          "reload"
+          "stop_track"
+          "toggle_gamemode"
+          "toggle_mic_mute"
+          "toggle_mute"
+          "upgrade"
+        ]}
+      '';
+      deps = with pkgs; [
+        brightnessctl
+        playerctl
+        pulseaudio
+        swaybg
+        waybar
+        wireplumber
+      ];
+    };
+    screenshot_utils = {
+      text = ''
+        menu() {
+          local prompt
+          local options
+          local mode
+
+          prompt="Take a screenshot"
+          options=("output" "window" "region")
+          mode=$(printf '%s\n' "''${options[@]}" | wofi --prompt "$prompt" --show dmenu)
+          [ -n "$mode" ] && hyprshot -m "$mode"
+        }
+
+        screenshot() {
+          hyprshot -z -m active -m window
+        }
+
+        ${mkFunctionsRunner [
+          "menu"
+          "screenshot"
+        ]}
+      '';
+      deps = with pkgs; [
+        hyprshot
+        wofi
+      ];
+    };
+  };
+}
