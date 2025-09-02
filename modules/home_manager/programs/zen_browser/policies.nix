@@ -47,10 +47,7 @@ in
             // lib.optionalAttrs pin {
               default_area = "navbar";
             }
-          ) extensions
-          // {
-            "*".installation_mode = "blocked";
-          };
+          ) extensions;
       in
       [
         (pkgs.wrapFirefox inputs.zen-browser.packages.${pkgs.system}.zen-browser-unwrapped {
@@ -71,7 +68,11 @@ in
               SuspectedFingerprinting = true;
               Value = true;
             };
-            ExtensionSettings = mkExtensions cfg.extensions;
+            ExtensionSettings =
+              mkExtensions cfg.extensions
+              // lib.optionalAttrs (!cfg.devMode) {
+                "*".installation_mode = "blocked";
+              };
             FirefoxHome = {
               Highlights = false;
               Pocket = false;

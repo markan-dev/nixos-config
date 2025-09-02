@@ -32,7 +32,7 @@ in
           "zen.welcome-screen.seen" = true;
           "zen.widget.linux.transparency" = true;
         }
-        // lib.optionalAttrs cfg.browserDevTools {
+        // lib.optionalAttrs cfg.devMode {
           "devtools.chrome.enabled" = true;
           "devtools.debugger.remote-enabled" = true;
         }

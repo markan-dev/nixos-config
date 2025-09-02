@@ -7,7 +7,7 @@
     extensions = lib.mkOption { default = { }; };
     profileName = lib.mkOption { default = "default"; };
     searchEngines = lib.mkOption { default = { }; };
-    browserDevTools = lib.mkOption { default = false; };
+    devMode = lib.mkOption { default = false; };
     dns = {
       enable = lib.mkEnableOption "dns";
       provider = lib.mkOption { };
