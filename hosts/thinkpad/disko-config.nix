@@ -11,8 +11,13 @@
         content = {
           type = "gpt";
           partitions = {
+            boot = {
+              type = "EF02";
+              size = "1M";
+              priority = 1;
+            };
             ESP = {
-              size = "500M";
+              size = "1G";
               type = "EF00";
               content = {
                 type = "filesystem";
@@ -22,27 +27,11 @@
               };
             };
             root = {
-              end = "-1G";
+              size = "100%";
               content = {
                 type = "filesystem";
                 format = "ext4";
                 mountpoint = "/";
-              };
-            };
-            encryptedSwap = {
-              size = "10M";
-              content = {
-                type = "swap";
-                randomEncryption = true;
-                priority = 100;
-              };
-            };
-            plainSwap = {
-              size = "100%";
-              content = {
-                type = "swap";
-                discardPolicy = "both";
-                resumeDevice = true;
               };
             };
           };
