@@ -13,7 +13,8 @@ in
         --custom-primary: #${base0D};
         --custom-color: #${base07};
         --custom-bookmarks: #${base0C};
-        --custom-extensions: #${base0E};
+        --custom-extensions: #${base0C};
+        --custom-proton-pass: #${base0E};
         --custom-canvasblocker: #${base0D};
         --custom-libredirect: #${base0A};
         --custom-disconnect: #${base0B};
@@ -135,6 +136,15 @@ in
             padding-right: 3px !important;
           }
         }
+        #\37 8272b6fa58f4a1abaac99321d503a20_proton_me-BAP .toolbarbutton-badge {
+          &, &::before {
+            color: var(--custom-proton-pass) !important;
+          }
+          &::before {
+            content: " ";
+            padding-right: 6px !important;
+          }
+        }
         #\37 esoorv3_alefvanoon_anonaddy_me-BAP stack::before {
           content: "";
           color: var(--custom-libredirect) !important;
@@ -174,26 +184,21 @@ in
         }
         #unified-extensions-button,
         #canvasblocker_kkapsner_de-BAP,
+        #\37 8272b6fa58f4a1abaac99321d503a20_proton_me-BAP,
         #\37 esoorv3_alefvanoon_anonaddy_me-BAP,
         #\32 _0_disconnect_me-BAP,
         #ublock0_raymondhill_net-BAP,
         #PanelUI-menu-button,
         .titlebar-close {
-          & {
-            margin-right: 20px !important;
-            padding: 0 !important;
-          }
-
+          cursor: pointer !important;
+          margin-right: 20px !important;
+          padding: 0 !important;
           &, *, *::before, *::after {
             font-weight: bold !important;
           }
-
-          cursor: pointer !important;
-
           image {
             display: none !important;
           }
-
           .toolbarbutton-badge {
             margin: 0 !important;
             padding: 0 !important;
@@ -201,7 +206,6 @@ in
             box-shadow: none !important;
             display: inline !important;
           }
-
           stack {
             background-color: transparent !important;
             padding: 0 !important;

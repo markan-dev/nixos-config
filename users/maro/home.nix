@@ -111,6 +111,10 @@ in
         };
 
         extensions = {
+          "78272b6fa58f4a1abaac99321d503a20@proton.me" = {
+            urlId = "proton-pass";
+            pin = true;
+          };
           "uBlock0@raymondhill.net" = {
             urlId = "ublock-origin";
             pin = true;
