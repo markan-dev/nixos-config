@@ -85,7 +85,7 @@ in
     };
     system_utils =
       let
-        rebuild = "sudo nixos-rebuild switch --show-trace --flake git+${cfg.flakeUrl}";
+        rebuild = "sudo nixos-rebuild switch --show-trace --flake ${cfg.flakeDir}";
       in
       {
         text = ''

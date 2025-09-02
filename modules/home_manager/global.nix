@@ -5,7 +5,7 @@
     fontFamily = lib.mkOption { };
     scripts = lib.mkOption { };
     wallpaperPath = lib.mkOption { };
-    flakeUrl = lib.mkOption { };
+    flakeDir = lib.mkOption { };
 
     gap = lib.mkOption {
       default = 10;
