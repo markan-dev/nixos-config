@@ -2,10 +2,10 @@
 {
   options.custom.global = {
     cmd = lib.mkOption { };
-    flakeDir = lib.mkOption { };
     fontFamily = lib.mkOption { };
     scripts = lib.mkOption { };
     wallpaperPath = lib.mkOption { };
+    flakeUrl = lib.mkOption { };
 
     gap = lib.mkOption {
       default = 10;

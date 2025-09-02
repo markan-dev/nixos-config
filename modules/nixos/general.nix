@@ -4,8 +4,18 @@ let
 in
 {
   time.timeZone = cfg.timeZone;
-
+  security.polkit.enable = true;
   networking.hostName = cfg.hostName;
+
+  boot.loader = {
+    systemd-boot.enable = true;
+    efi.canTouchEfiVariables = true;
+  };
+
+  hardware = {
+    bluetooth.enable = true;
+    graphics.enable = true;
+  };
 
   nix.settings = {
     experimental-features = [

@@ -49,11 +49,18 @@ in
     nixBuildCores = 0;
     nixShellAliases.enable = true;
 
-    global = {
-      flakeDir = "${config.home.homeDirectory}/nixos";
-      fontFamily = "JetBrainsMono Nerd Font";
-      wallpaperPath = "${cfg.flakeDir}/files/wallpaper.webp";
-    };
+    global =
+      let
+        flakeUrl = "https://codeberg.org/supersas/nixos-config";
+      in
+      {
+        inherit flakeUrl;
+        fontFamily = "JetBrainsMono Nerd Font";
+        wallpaperPath = builtins.fetchurl {
+          url = "${flakeUrl}/raw/commit/d42544411b3c84abf7c46b7199ae58076c1ef824/files/wallpaper.webp";
+          sha256 = "1h1fzsvm7y1dh3ac3gjlj0lhv3qfn77jwdfksddv4q6h3b3jjwjr";
+        };
+      };
 
     hyprland = {
       enable = true;
@@ -165,10 +172,6 @@ in
         enable = true;
 
         goToBinds = {
-          f = {
-            dir = cfg.flakeDir;
-            desc = "Flake";
-          };
           p.dir = "~/Pictures";
           s.dir = "~/School";
           w.dir = "~/Work";

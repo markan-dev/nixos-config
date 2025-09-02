@@ -41,10 +41,7 @@ in
               optimizations:
               optimizations |> lib.mapAttrsToList mkOptimization |> builtins.foldl' (acc: elem: acc // elem) { };
           in
-          {
-            RESTORE_DEVICE_STATE_ON_STARTUP = 1;
-          }
-          // mkOptimizations cfg.optimizations
+          mkOptimizations cfg.optimizations
           // createBatteryTresholds battery.names battery.maxCapacity or 100;
       };
     };

@@ -4,18 +4,6 @@
     ./disko-config.nix
   ];
 
-  security.polkit.enable = true;
-
-  boot.loader = {
-    systemd-boot.enable = true;
-    efi.canTouchEfiVariables = true;
-  };
-
-  hardware = {
-    bluetooth.enable = true;
-    graphics.enable = true;
-  };
-
   programs = {
     fish.enable = true;
   };
@@ -27,7 +15,6 @@
 
   custom = {
     homeManager.enable = true;
-    hostName = "thinkpad";
     timeZone = "Europe/Warsaw";
     users = [ "maro" ];
 
@@ -37,14 +24,13 @@
 
       names = [
         "BAT0"
-        "BAT1"
       ];
     };
 
     hyprland =
       let
-        internal = "eDP-1";
-        external = "DP-1";
+        internal = "eDP-2";
+        external = "DP-3";
       in
       {
 
@@ -89,7 +75,7 @@
       printing.enable = true;
 
       tlp = {
-        enable = true;
+        enable = false;
         optimizations = {
           CPU_BOOST = {
             ac = 1;

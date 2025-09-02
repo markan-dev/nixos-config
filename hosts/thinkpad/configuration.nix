@@ -4,18 +4,6 @@
     ./disko-config.nix
   ];
 
-  security.polkit.enable = true;
-
-  boot.loader = {
-    systemd-boot.enable = true;
-    efi.canTouchEfiVariables = true;
-  };
-
-  hardware = {
-    bluetooth.enable = true;
-    graphics.enable = true;
-  };
-
   programs = {
     fish.enable = true;
   };
@@ -27,7 +15,6 @@
 
   custom = {
     homeManager.enable = true;
-    hostName = "thinkpad";
     timeZone = "Europe/Warsaw";
     users = [ "maro" ];
 

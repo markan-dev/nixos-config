@@ -33,6 +33,7 @@
               modules = [
                 ./modules/nixos
                 ./hosts/${name}/configuration.nix
+                { custom.hostName = name; }
               ];
             };
           };
