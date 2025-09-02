@@ -75,28 +75,28 @@
       printing.enable = true;
 
       tlp = {
-        enable = false;
+        enable = true;
         optimizations = {
-          CPU_BOOST = {
-            ac = 1;
-            bat = 0;
-          };
-          CPU_ENERGY_PERF_POLICY = {
-            ac = "performance";
-            bat = "power";
-          };
-          CPU_HWP_DYN_BOOST = {
-            ac = 1;
-            bat = 0;
-          };
-          CPU_SCALING_GOVERNOR = {
-            ac = "performance";
-            bat = "powersave";
-          };
-          PLATFORM_PROFILE = {
-            ac = "performance";
-            bat = "low-power";
-          };
+          # CPU_BOOST = {
+          #   ac = 1;
+          #   bat = 0;
+          # };
+          # CPU_ENERGY_PERF_POLICY = {
+          #   ac = "performance";
+          #   bat = "power";
+          # };
+          # CPU_HWP_DYN_BOOST = {
+          #   ac = 1;
+          #   bat = 0;
+          # };
+          # CPU_SCALING_GOVERNOR = {
+          #   ac = "performance";
+          #   bat = "powersave";
+          # };
+          # PLATFORM_PROFILE = {
+          #   ac = "performance";
+          #   bat = "low-power";
+          # };
         };
       };
     };
