@@ -19,23 +19,19 @@ in
         mkPreferences = prefs: prefs |> lib.mapAttrsToList mkPreference |> lib.concatLines;
       in
       with config.colorScheme.palette;
-      mkPreferences (
-        {
-          "devtools.toolbox.host" = "left";
-          "devtools.toolbox.sidebar.width" = 400;
-          "zen.theme.accent-color" = "#${base0D}";
-          "zen.view.compact.hide-tabbar" = true;
-          "zen.view.compact.hide-toolbar" = true;
-          "zen.view.grey-out-inactive-windows" = false;
-          "zen.view.sidebar-expanded" = false;
-          "zen.view.use-single-toolbar" = false;
-          "zen.welcome-screen.seen" = true;
-          "zen.widget.linux.transparency" = true;
-        }
-        // lib.optionalAttrs cfg.devMode {
-          "devtools.chrome.enabled" = true;
-          "devtools.debugger.remote-enabled" = true;
-        }
-      );
+      mkPreferences {
+        "devtools.toolbox.host" = "left";
+        "devtools.toolbox.sidebar.width" = 400;
+        "zen.theme.accent-color" = "#${base0D}";
+        "zen.view.compact.hide-tabbar" = true;
+        "zen.view.compact.hide-toolbar" = true;
+        "zen.view.grey-out-inactive-windows" = false;
+        "zen.view.sidebar-expanded" = false;
+        "zen.view.use-single-toolbar" = false;
+        "zen.welcome-screen.seen" = true;
+        "zen.widget.linux.transparency" = true;
+        "devtools.chrome.enabled" = cfg.devMode;
+        "devtools.debugger.remote-enabled" = cfg.devMode;
+      };
   };
 }
