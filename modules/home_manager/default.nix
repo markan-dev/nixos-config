@@ -2,6 +2,7 @@
   lib,
   config,
   inputs,
+  osConfig,
   ...
 }:
 let
@@ -18,14 +19,32 @@ in
     inputs.nix-colors.homeManagerModules.default
     ./dark_theme.nix
     ./default_apps.nix
-    ./general.nix
     ./global.nix
     ./hyprland
     ./nix_shell_aliases.nix
     ./pointer_cursor.nix
     ./programs
     ./services
-    ./termfilechooser.nix
     ./user_dirs.nix
   ];
+
+  config = {
+    home = {
+      username = cfg.username;
+      homeDirectory = cfg.homeDir;
+    };
+
+    gtk = {
+      enable = true;
+      font = {
+        name = cfg.global.fontFamily;
+      };
+    };
+
+    home.sessionVariables = {
+      NIX_BUILD_CORES = cfg.nixBuildCores;
+    };
+
+    home.stateVersion = osConfig.system.stateVersion;
+  };
 }

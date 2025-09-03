@@ -59,6 +59,7 @@ in
         "HYPRSHOT_DIR, ${cfg.screenshotDir}"
         "EDITOR, ${global.cmd.editor}"
         "TERMINAL, ${global.cmd.terminal}"
+        "ELECTRON_OZONE_PLATFORM_HINT, auto"
       ];
 
       group = {

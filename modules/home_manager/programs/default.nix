@@ -8,6 +8,7 @@
     ./kitty.nix
     ./lazygit.nix
     ./swaybg.nix
+    ./termfilechooser.nix
     ./waybar
     ./wofi
     ./yazi
