@@ -58,7 +58,7 @@ in
         };
 
         bluetooth = {
-          format-on = " ×";
+          format-on = "󰂯×";
           format-connected = " ";
           format-connected-battery = "   {device_battery_percentage}%";
           format-off = "   off";
