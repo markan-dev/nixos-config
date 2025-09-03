@@ -17,9 +17,10 @@ in
 
   imports = [
     inputs.nix-colors.homeManagerModules.default
+    ./common
     ./dark_theme.nix
     ./default_apps.nix
-    ./global.nix
+    ./global
     ./hyprland
     ./nix_shell_aliases.nix
     ./pointer_cursor.nix

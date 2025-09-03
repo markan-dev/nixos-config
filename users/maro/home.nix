@@ -8,46 +8,14 @@ let
   cfg = config.custom.global;
 in
 {
-  imports = [
-    ./cmd.nix
-    ./scripts.nix
-  ];
-
   colorScheme = inputs.nix-colors.colorSchemes.onedark;
 
   home.packages = with pkgs; [
     android-studio
-    bluetui
-    dua
-    gimp3-with-plugins
-    handlr-regex
-    hyprshot
-    hyprsunset
-    impala
-    libqalculate
-    libreoffice-fresh
-    nano
-    wiremix
-    wl-clip-persist
-    zathura
   ];
 
-  programs = {
-    bottom.enable = true;
-    element-desktop.enable = true;
-    feh.enable = true;
-    mpv.enable = true;
-  };
-
-  services = {
-    polkit-gnome.enable = true;
-  };
-
   custom = {
-    darkTheme.enable = true;
-    defaultApps.enable = true;
-    nixBuildCores = 0;
-    nixShellAliases.enable = true;
+    common.enable = true;
 
     global =
       let
@@ -62,10 +30,9 @@ in
     hyprland = {
       enable = true;
 
-      input = {
-        layout = "pl";
-        options = "caps:escape";
-        disableTouchpadWhileTyping = false;
+      binds = {
+        enable = true;
+        vimMode = true;
       };
 
       autostartApps = with cfg.cmd; {
@@ -75,9 +42,10 @@ in
         "4" = matrixCli;
       };
 
-      binds = {
-        enable = true;
-        vimMode = true;
+      input = {
+        layout = "pl";
+        options = "caps:escape";
+        disableTouchpadWhileTyping = false;
       };
     };
 
@@ -92,18 +60,6 @@ in
     };
 
     programs = {
-      fastfetch.enable = true;
-      fish.enable = true;
-      hyprlock.enable = true;
-      hyprpicker.enable = true;
-      kitty.enable = true;
-      lazygit.enable = true;
-      swaybg.enable = true;
-      termfilechooser.enable = true;
-      waybar.enable = true;
-      wofi.enable = true;
-      zed-editor.enable = true;
-
       zen-browser = {
         enable = true;
         clearCookies = true;
@@ -174,12 +130,6 @@ in
           w.dir = "~/Work";
         };
       };
-    };
-
-    services = {
-      dunst.enable = true;
-      hypridle.enable = true;
-      udiskie.enable = true;
     };
   };
 }

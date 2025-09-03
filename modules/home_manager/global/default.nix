@@ -1,5 +1,10 @@
 { lib, ... }:
 {
+  imports = [
+    ./cmd.nix
+    ./scripts.nix
+  ];
+
   options.custom.global = {
     cmd = lib.mkOption { };
     fontFamily = lib.mkOption { };
