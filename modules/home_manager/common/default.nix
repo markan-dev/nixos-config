@@ -15,6 +15,7 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
       bluetui
+      direnv
       dua
       gimp3-with-plugins
       handlr-regex
