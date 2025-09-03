@@ -29,9 +29,5 @@ in
       nixd
       package-version-server
     ];
-
-    home.sessionVariables = {
-      RUST_SRC_PATH = "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}";
-    };
   };
 }
