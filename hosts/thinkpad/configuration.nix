@@ -35,7 +35,6 @@
         external = "DP-1";
       in
       {
-
         monitors = [
           {
             output = internal;
