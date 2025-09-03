@@ -18,7 +18,6 @@ in
       powerManagement.enable = false;
       powerManagement.finegrained = true;
       open = true;
-      nvidiaSettings = false;
 
       prime = {
         offload = {
