@@ -1,4 +1,3 @@
-{ lib, ... }:
 {
   description = "nixos-config";
 
@@ -41,6 +40,6 @@
           isHost = name: type: name != "common" && type == "directory";
           mkSystems = systems: systems |> map mkSystem |> builtins.listToAttrs;
         in
-        mkSystems (./hosts |> builtins.readDir |> lib.filterAttrs isHost);
+        mkSystems (./hosts |> builtins.readDir |> nixpkgs.lib.filterAttrs isHost |> builtins.attrNames);
     };
 }

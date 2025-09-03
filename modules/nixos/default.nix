@@ -36,7 +36,6 @@ in
   config = {
     time.timeZone = cfg.timeZone;
     networking.hostName = cfg.hostName;
+    system.stateVersion = "25.05";
   };
-
-  system.stateVersion = "25.05";
 }
