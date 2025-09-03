@@ -3,6 +3,8 @@
     ./disko-config.nix
   ];
 
+  nixpkgs.config.allowUnfree = true;
+
   programs = {
     fish.enable = true;
   };

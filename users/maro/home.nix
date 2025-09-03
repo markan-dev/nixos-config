@@ -16,6 +16,7 @@ in
   colorScheme = inputs.nix-colors.colorSchemes.onedark;
 
   home.packages = with pkgs; [
+    android-studio
     bluetui
     dua
     gimp3-with-plugins
