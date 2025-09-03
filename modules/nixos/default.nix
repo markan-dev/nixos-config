@@ -1,9 +1,4 @@
-{
-  lib,
-  config,
-  pkgs,
-  ...
-}:
+{ lib, config, ... }:
 let
   cfg = config.custom;
 in
@@ -36,7 +31,6 @@ in
   config = {
     time.timeZone = cfg.timeZone;
     networking.hostName = cfg.hostName;
-    formatter = pkgs.nixfmt-rfc-style;
     system.stateVersion = "25.05";
   };
 }

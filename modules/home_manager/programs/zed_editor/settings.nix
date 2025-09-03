@@ -35,9 +35,13 @@ in
           rustfmt.extraArgs = [ "+nightly" ];
           check.command = "clippy";
         };
-        nil.settings.flake = {
-          autoArchive = true;
-          autoEvalInputs = true;
+        nil = {
+          settings = {
+            flake = {
+              autoArchive = true;
+              autoEvalInputs = true;
+            };
+          };
         };
       };
 

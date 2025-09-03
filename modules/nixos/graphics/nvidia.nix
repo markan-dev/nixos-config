@@ -8,7 +8,10 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    services.xserver.videoDrivers = [ "nvidia" ];
+    services.xserver.videoDrivers = [
+      "nvidia"
+      "amdgpu"
+    ];
 
     hardware.nvidia = {
       modesetting.enable = true;
@@ -18,7 +21,11 @@ in
       nvidiaSettings = false;
 
       prime = {
-        sync.enable = true;
+        offload = {
+          enable = true;
+          enableOffloadCmd = true;
+          offloadCmdMainProgram = "prime-run";
+        };
         nvidiaBusId = "PCI:1:0:0";
         amdgpuBusId = "PCI:34:0:0";
       };
