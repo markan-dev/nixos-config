@@ -59,10 +59,6 @@ in
         line_height = "standard";
         default_width = 960;
 
-        env = {
-          TERM = global.cmd.terminal;
-        };
-
         detect_venv = {
           on = {
             directories = [
