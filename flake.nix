@@ -1,6 +1,6 @@
 { lib, ... }:
 {
-  description = "nixos config";
+  description = "nixos-config";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
