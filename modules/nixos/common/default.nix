@@ -1,4 +1,9 @@
-{ lib, config, ... }:
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 let
   cfg = config.custom.common;
 in
@@ -14,6 +19,12 @@ in
   config = lib.mkIf cfg.enable {
     security.polkit.enable = true;
     nixpkgs.config.allowUnfree = true;
+
+    fonts.packages = with pkgs; [
+      liberation_ttf
+      nerd-fonts.jetbrains-mono
+      noto-fonts
+    ];
 
     environment.sessionVariables = {
       NIXOS_OZONE_WL = 1;

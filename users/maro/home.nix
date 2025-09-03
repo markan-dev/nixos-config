@@ -27,7 +27,6 @@ in
     libqalculate
     libreoffice-fresh
     nano
-    nerd-fonts.jetbrains-mono
     wiremix
     wl-clip-persist
     zathura
