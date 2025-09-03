@@ -25,14 +25,9 @@ in
     programs.zed-editor.enable = true;
 
     home.packages = with pkgs; [
-      package-version-server
-
       nil
       nixd
-
-      nodejs
-
-      inputs.fenix.packages.${system}.complete.toolchain
+      package-version-server
     ];
 
     home.sessionVariables = {
