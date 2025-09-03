@@ -38,9 +38,9 @@
               ];
             };
           };
-          isHost = name: type: name != "common" && type == "directory";
           mkSystems = systems: systems |> map mkSystem |> listToAttrs;
+          isDir = _: type: type == "directory";
         in
-        mkSystems (./hosts |> readDir |> nixpkgs.lib.filterAttrs isHost |> attrNames);
+        mkSystems (./hosts |> readDir |> nixpkgs.lib.filterAttrs isDir |> attrNames);
     };
 }

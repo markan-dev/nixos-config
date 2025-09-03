@@ -4,7 +4,7 @@
   ];
 
   custom = {
-    graphics.nvidia = true;
+    graphics.nvidia.enable = true;
 
     common = {
       enable = true;

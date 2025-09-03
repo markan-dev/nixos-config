@@ -7,6 +7,10 @@ in
     enable = lib.mkEnableOption "common";
   };
 
+  imports = [
+    ./disko.nix
+  ];
+
   config = lib.mkIf cfg.enable {
     security.polkit.enable = true;
     nixpkgs.config.allowUnfree = true;
