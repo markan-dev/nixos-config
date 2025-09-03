@@ -39,8 +39,8 @@
             };
           };
           isHost = name: type: name != "common" && type == "directory";
-          mkSystems = systems: systems |> lib.filterAttrs isHost |> map mkSystem |> builtins.listToAttrs;
+          mkSystems = systems: systems |> map mkSystem |> builtins.listToAttrs;
         in
-        mkSystems (./hosts |> builtins.readDir |> builtins.attrNames);
+        mkSystems (./hosts |> builtins.readDir |> lib.filterAttrs isHost);
     };
 }
