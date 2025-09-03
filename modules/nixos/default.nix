@@ -37,4 +37,6 @@ in
     time.timeZone = cfg.timeZone;
     networking.hostName = cfg.hostName;
   };
+
+  system.stateVersion = "25.05";
 }

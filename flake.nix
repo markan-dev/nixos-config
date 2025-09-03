@@ -1,3 +1,4 @@
+{ lib, ... }:
 {
   description = "nixos config";
 
@@ -37,7 +38,8 @@
               ];
             };
           };
-          mkSystems = systems: systems |> map mkSystem |> builtins.listToAttrs;
+          isHost = name: type: name != "common" && type == "directory";
+          mkSystems = systems: systems |> lib.filterAttrs isHost |> map mkSystem |> builtins.listToAttrs;
         in
         mkSystems (./hosts |> builtins.readDir |> builtins.attrNames);
     };
