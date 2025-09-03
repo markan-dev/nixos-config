@@ -19,6 +19,7 @@ in
       tlp = {
         enable = true;
         settings =
+          with builtins;
           let
             createBatteryTreshold = maxCapacity: name: {
               "START_CHARGE_THRESH_${name}" = lib.max (maxCapacity - 9) battery.criticalCapacity;
@@ -26,7 +27,7 @@ in
             };
             createBatteryTresholds =
               names: maxCapacity:
-              names |> map (createBatteryTreshold maxCapacity) |> builtins.foldl' (acc: elem: acc // elem) { };
+              names |> map (createBatteryTreshold maxCapacity) |> foldl' (acc: elem: acc // elem) { };
             mkOptimization =
               prefix:
               {
@@ -39,7 +40,7 @@ in
               };
             mkOptimizations =
               optimizations:
-              optimizations |> lib.mapAttrsToList mkOptimization |> builtins.foldl' (acc: elem: acc // elem) { };
+              optimizations |> lib.mapAttrsToList mkOptimization |> foldl' (acc: elem: acc // elem) { };
           in
           {
             RESTORE_THRESHOLDS_ON_BAT = 1;

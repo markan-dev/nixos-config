@@ -11,8 +11,8 @@ in
 
   config = lib.mkIf cfg.enable {
     xdg.desktopEntries =
-      with cmd;
-      builtins.mapAttrs mkDesktopEntry {
+      with cmd builtins;
+      mapAttrs mkDesktopEntry {
         "documentViewer" = documentViewer;
         "audioPlayer" = audioPlayer;
         "videoPlayer" = videoPlayer;

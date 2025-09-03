@@ -1,5 +1,3 @@
-# common
-
 # fonts
 
 # nvidia

@@ -11,9 +11,9 @@ in
 {
   config = lib.mkIf cfg.enable {
     home.packages =
+      with builtins;
       let
-        mkTemplateParams =
-          params: params |> lib.mapAttrsToList (n: v: "${n}=${v}") |> builtins.concatStringsSep "&";
+        mkTemplateParams = params: params |> lib.mapAttrsToList (n: v: "${n}=${v}") |> concatStringsSep "&";
         mkSearchEngines =
           engines:
           lib.mapAttrsToList (
@@ -33,7 +33,7 @@ in
           ) engines;
         mkExtensions =
           extensions:
-          builtins.mapAttrs (
+          mapAttrs (
             _:
             {
               urlId,

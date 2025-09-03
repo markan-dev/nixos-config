@@ -56,59 +56,61 @@ let
   );
 in
 {
-  config = lib.mkIf cfg.enable {
-    programs.yazi.keymap.mgr.prepend_keymap = builtins.concatLists [
-      (mkMotionBinds (lib.range 1 9))
-      (mkPluginBinds {
-        C = "chmod";
-        M = "mount";
-      })
-      (mkGoToBinds (
-        {
-          m = {
-            dir = "/run/media/${config.home.username}";
-            desc = "Media";
+  config =
+    with builtins;
+    lib.mkIf cfg.enable {
+      programs.yazi.keymap.mgr.prepend_keymap = concatLists [
+        (mkMotionBinds (lib.range 1 9))
+        (mkPluginBinds {
+          C = "chmod";
+          M = "mount";
+        })
+        (mkGoToBinds (
+          {
+            m = {
+              dir = "/run/media/${config.home.username}";
+              desc = "Media";
+            };
+            t = {
+              dir = "~/.local/share/Trash/files";
+              desc = "Trash";
+            };
+          }
+          // cfg.goToBinds
+        ))
+        (mkSudoBinds {
+          p = {
+            cmd = "paste";
           };
-          t = {
-            dir = "~/.local/share/Trash/files";
-            desc = "Trash";
+          P = {
+            cmd = "paste --force";
+            desc = "force paste";
           };
-        }
-        // cfg.goToBinds
-      ))
-      (mkSudoBinds {
-        p = {
-          cmd = "paste";
-        };
-        P = {
-          cmd = "paste --force";
-          desc = "force paste";
-        };
-        r = {
-          cmd = "rename";
-        };
-        "-" = {
-          cmd = "link";
-        };
-        _ = {
-          cmd = "link --relative";
-          desc = "relative link";
-        };
-        "<C-->" = {
-          cmd = "hardlink";
-        };
-        a = {
-          cmd = "mk";
-        };
-        d = {
-          cmd = "remove";
-          desc = "trash";
-        };
-        D = {
-          cmd = "remove --permanently";
-          desc = "delete";
-        };
-      })
-    ];
-  };
+          r = {
+            cmd = "rename";
+          };
+          "-" = {
+            cmd = "link";
+          };
+          _ = {
+            cmd = "link --relative";
+            desc = "relative link";
+          };
+          "<C-->" = {
+            cmd = "hardlink";
+          };
+          a = {
+            cmd = "mk";
+          };
+          d = {
+            cmd = "remove";
+            desc = "trash";
+          };
+          D = {
+            cmd = "remove --permanently";
+            desc = "delete";
+          };
+        })
+      ];
+    };
 }

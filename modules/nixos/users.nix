@@ -9,6 +9,7 @@
 
   config = {
     users =
+      with builtins;
       let
         mkUser = name: {
           inherit name;
@@ -21,7 +22,7 @@
         };
       in
       {
-        users = config.custom.users |> map mkUser |> builtins.listToAttrs;
+        users = config.custom.users |> map mkUser |> listToAttrs;
       };
   };
 }

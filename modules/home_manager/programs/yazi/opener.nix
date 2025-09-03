@@ -1,11 +1,12 @@
 { lib, config, ... }:
+with builtins;
 let
   cfg = config.custom.programs.yazi;
   cmd = config.custom.global.cmd;
 
   mkOpeners =
     openers:
-    builtins.mapAttrs (
+    mapAttrs (
       _:
       { cmd, desc }:
       [

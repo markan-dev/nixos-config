@@ -13,7 +13,7 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home-manager = {
+    home-manager = with builtins; {
       extraSpecialArgs = { inherit inputs; };
       useUserPackages = true;
       useGlobalPkgs = true;
@@ -32,7 +32,7 @@ in
             };
           };
         in
-        config.custom.users |> map mkUser |> builtins.listToAttrs;
+        config.custom.users |> map mkUser |> listToAttrs;
     };
   };
 }

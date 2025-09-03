@@ -4,6 +4,7 @@
   pkgs,
   ...
 }:
+with builtins;
 let
   cfg = config.custom.global;
   mkScript =
@@ -20,7 +21,7 @@ let
         bashOptions = options;
       }
     );
-  mkScripts = builtins.mapAttrs mkScript;
+  mkScripts = mapAttrs mkScript;
   mkFunctionsRunner =
     functions:
     lib.concatLines (
@@ -29,7 +30,7 @@ let
       ++ [ "esac" ]
     );
   mkIcon = icon: ''"${icon}"'';
-  mkIcons = icons: icons |> map mkIcon |> builtins.concatStringsSep " ";
+  mkIcons = icons: icons |> map mkIcon |> concatStringsSep " ";
   icons = {
     brightness = mkIcons [
       "    "

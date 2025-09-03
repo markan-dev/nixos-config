@@ -23,6 +23,7 @@
 
   outputs =
     { nixpkgs, ... }@inputs:
+    with builtins;
     {
       nixosConfigurations =
         let
@@ -38,8 +39,8 @@
             };
           };
           isHost = name: type: name != "common" && type == "directory";
-          mkSystems = systems: systems |> map mkSystem |> builtins.listToAttrs;
+          mkSystems = systems: systems |> map mkSystem |> listToAttrs;
         in
-        mkSystems (./hosts |> builtins.readDir |> nixpkgs.lib.filterAttrs isHost |> builtins.attrNames);
+        mkSystems (./hosts |> readDir |> nixpkgs.lib.filterAttrs isHost |> attrNames);
     };
 }

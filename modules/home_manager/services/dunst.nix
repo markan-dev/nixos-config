@@ -13,6 +13,7 @@ in
   };
   config = lib.mkIf cfg.enable {
     services.dunst =
+      with builtins;
       let
         width = 400;
         mkColorRule = category: color: {
@@ -23,7 +24,7 @@ in
             highlight = "#${color}";
           };
         };
-        mkColorRules = rules: rules |> lib.mapAttrsToList mkColorRule |> builtins.listToAttrs;
+        mkColorRules = rules: rules |> lib.mapAttrsToList mkColorRule |> listToAttrs;
       in
       {
         enable = true;
