@@ -21,12 +21,14 @@ in
   ];
 
   config = lib.mkIf cfg.enable {
-    programs.zed-editor.enable = true;
+    programs.zed-editor = {
+      enable = true;
 
-    home.packages = with pkgs; [
-      nil
-      nixd
-      package-version-server
-    ];
+      extraPackages = with pkgs; [
+        package-version-server
+        nil
+        nixd
+      ];
+    };
   };
 }

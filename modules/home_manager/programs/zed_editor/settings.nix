@@ -5,12 +5,12 @@
 }:
 let
   cfg = config.custom.programs.zed-editor;
-  fontFamily = config.custom.global.fontFamily;
+  global = config.custom.global;
 in
 {
   config = lib.mkIf cfg.enable {
     programs.zed-editor.userSettings = {
-      buffer_font_family = fontFamily;
+      buffer_font_family = global.fontFamily;
       buffer_font_size = 17;
       buffer_line_height = "standard";
       cursor_shape = "block";
@@ -24,7 +24,7 @@ in
       show_signature_help_after_edits = true;
       soft_wrap = "preferred_line_length";
       tab_size = 4;
-      ui_font_family = fontFamily;
+      ui_font_family = global.fontFamily;
       ui_font_size = 18;
       use_smartcase_search = true;
       vertical_scroll_margin = 20;
@@ -45,6 +45,8 @@ in
         };
       };
 
+      load_direnv = "shell_hook";
+
       diagnostics = {
         include_warnings = true;
         inline.enabled = true;
@@ -52,10 +54,26 @@ in
 
       terminal = {
         dock = "right";
-        font_family = fontFamily;
+        font_family = global.fontFamily;
         font_size = 17;
         line_height = "standard";
         default_width = 960;
+
+        env = {
+          TERM = global.cmd.terminal;
+        };
+
+        detect_venv = {
+          on = {
+            directories = [
+              ".env"
+              "env"
+              ".venv"
+              "venv"
+            ];
+            activate_script = "default";
+          };
+        };
       };
 
       project_panel = {

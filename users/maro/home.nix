@@ -125,6 +125,10 @@ in
         enable = true;
 
         goToBinds = {
+          f = {
+            dir = cfg.flakeDir;
+            desc = "Flake";
+          };
           p.dir = "~/Pictures";
           s.dir = "~/School";
           w.dir = "~/Work";

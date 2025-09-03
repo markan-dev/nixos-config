@@ -1,5 +1,8 @@
-# rust devShell
+# devShells
 
-# npm and vite devShell
+- rust
+- nix
+- nodejs
+- python
 
-# nix module zed snippet
+# zed snippets

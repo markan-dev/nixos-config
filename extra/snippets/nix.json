@@ -1,0 +1,19 @@
+{
+    "module": {
+        "body": [
+            "{ lib, config, ... }:",
+            "let",
+            "  cfg = config.custom.programs.${1:name};",
+            "in",
+            "{",
+            "  options.custom.${1:name} = {",
+            "    enable = lib.mkEnableOption \"${1:name}\";",
+            "  };",
+            "",
+            "  config = lib.mkIf cfg.enable {",
+            "    $2",
+            "  };",
+            "}"
+        ]
+    }
+}

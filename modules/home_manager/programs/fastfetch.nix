@@ -21,7 +21,6 @@ in
         modules = [
           "title"
           "separator"
-          "break"
           "os"
           "host"
           "uptime"
@@ -33,7 +32,6 @@ in
           "memory"
           "disk"
           "battery"
-          "break"
           "break"
           "colors"
         ];
