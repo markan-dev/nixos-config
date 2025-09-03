@@ -2,6 +2,7 @@
   lib,
   config,
   pkgs,
+  inputs,
   ...
 }:
 let
@@ -24,9 +25,18 @@ in
     programs.zed-editor.enable = true;
 
     home.packages = with pkgs; [
+      package-version-server
+
       nil
       nixd
-      package-version-server
+
+      nodejs
+
+      inputs.fenix.packages.${system}.complete.toolchain
     ];
+
+    home.sessionVariables = {
+      RUST_SRC_PATH = "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}";
+    };
   };
 }

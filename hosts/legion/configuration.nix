@@ -13,7 +13,7 @@
 
     hyprland =
       let
-        internal = "eDP-1";
+        internal = "eDP-2";
         external = "DP-3";
       in
       {

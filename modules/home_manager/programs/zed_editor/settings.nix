@@ -32,7 +32,7 @@ in
 
       lsp = {
         rust-analyzer.initialization_options = {
-          rustfmt.extraArgs = [ "+nightly" ];
+          rustfmt.extraArgs = [ "--unstable-features" ];
           check.command = "clippy";
         };
         nil = {
