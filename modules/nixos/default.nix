@@ -1,9 +1,4 @@
-{
-  lib,
-  config,
-  inputs,
-  ...
-}:
+{ lib, config, ... }:
 let
   cfg = config.custom;
 in
@@ -25,9 +20,9 @@ in
   };
 
   imports = [
-    inputs.home-manager.nixosModules.default
+    ./common
+    ./graphics
     ./home_manager.nix
-    ./misc.nix
     ./programs
     ./services
     ./users.nix

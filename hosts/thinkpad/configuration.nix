@@ -1,18 +1,12 @@
 {
   imports = [
-    ../common
     ./hardware-configuration.nix
   ];
 
   custom = {
-    battery = {
-      criticalCapacity = 10;
-      maxCapacity = 80;
-
-      names = [
-        "BAT0"
-        "BAT1"
-      ];
+    common = {
+      enable = true;
+      disko = true;
     };
 
     hyprland =
@@ -49,9 +43,20 @@
         };
       };
 
+    battery = {
+      criticalCapacity = 10;
+      maxCapacity = 80;
+
+      names = [
+        "BAT0"
+        "BAT1"
+      ];
+    };
+
     services = {
       tlp = {
         enable = true;
+
         optimizations = {
           CPU_BOOST = {
             ac = 1;

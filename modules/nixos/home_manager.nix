@@ -12,6 +12,10 @@ in
     enable = lib.mkEnableOption "homeManager";
   };
 
+  imports = [
+    inputs.home-manager.nixosModules.default
+  ];
+
   config = lib.mkIf cfg.enable {
     home-manager = with builtins; {
       extraSpecialArgs = { inherit inputs; };

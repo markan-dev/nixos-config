@@ -1,10 +1,16 @@
 {
   imports = [
-    ../common
     ./hardware-configuration.nix
   ];
 
   custom = {
+    graphics.nvidia = true;
+
+    common = {
+      enable = true;
+      disko = true;
+    };
+
     hyprland =
       let
         internal = "eDP-1";
