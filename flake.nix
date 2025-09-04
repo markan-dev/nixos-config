@@ -55,9 +55,10 @@
       in {
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            nixd
             alejandra
             lua-language-server
+            nixd
+            package-version-server
           ];
         };
       });

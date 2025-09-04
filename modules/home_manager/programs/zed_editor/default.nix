@@ -20,6 +20,10 @@ in {
   config = lib.mkIf cfg.enable {
     programs.zed-editor.enable = true;
 
+    home.file.".config/zed/snippets" = {
+      source = ./snippets;
+    };
+
     programs.direnv = {
       enable = true;
       silent = true;
