@@ -11,7 +11,6 @@ in {
     username = lib.mkOption {};
     nixBuildCores = lib.mkOption {default = 1;};
     homeDir = lib.mkOption {default = "/home/${cfg.username}";};
-    interactiveShellInit = lib.mkOption {default = [];};
   };
 
   imports = [

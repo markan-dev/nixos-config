@@ -7,14 +7,15 @@
 in {
   options.custom.programs.fish = {
     enable = lib.mkEnableOption "fish";
+    init = lib.mkOption {default = [];};
   };
 
   config = lib.mkIf cfg.enable {
-    custom.interactiveShellInit = ["set fish_greeting"];
+    custom.programs.fish.init = ["set fish_greeting"];
+
     programs.fish = {
       enable = true;
-
-      interactiveShellInit = lib.concatLines config.custom.interactiveShellInit;
+      interactiveShellInit = lib.concatLines cfg.init;
 
       loginShellInit = ''
         if uwsm check may-start
