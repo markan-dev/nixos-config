@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }: let
   cfg = config.custom.programs.zed-editor;
@@ -18,7 +19,13 @@ in {
   ];
 
   config = lib.mkIf cfg.enable {
-    programs.zed-editor.enable = true;
+    programs.zed-editor = {
+      enable = true;
+
+      extraPackages = with pkgs; [
+        package-version-server
+      ];
+    };
 
     home.file.".config/zed/snippets" = {
       source = ./snippets;

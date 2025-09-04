@@ -59,7 +59,6 @@
             lua-language-server
             nil
             nixd
-            package-version-server
           ];
         };
       });
