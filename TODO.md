@@ -2,5 +2,3 @@
 
 - nodejs
 - python
-
-# zed snippets
