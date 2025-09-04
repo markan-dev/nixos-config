@@ -23,10 +23,14 @@
   };
 
   outputs = {nixpkgs, ...} @ inputs:
-    with builtins;
-    let
-    systems = [ "x86_64-linux" ];
-    mkSystem = name: {
+    with builtins; let
+      systems = [
+        "x86_64-linux"
+      ];
+
+      isDir = _: type: type == "directory";
+
+      mkSystem = name: {
         inherit name;
         value = nixpkgs.lib.nixosSystem {
           specialArgs = {inherit inputs;};
@@ -37,16 +41,6 @@
           ];
         };
       };
-      mkDevShell = system: {
-          ${system}.default = pkgs.mkShell {
-          buildInputs = with nixpkgs; [
-              nixd
-              alejandra
-              lua-language-server
-          ];
-          };
-      };
-      isDir = _: type: type == "directory";
     in {
       nixosConfigurations =
         ./hosts
@@ -56,6 +50,16 @@
         |> map mkSystem
         |> listToAttrs;
 
-        devShells = nixpkgs.lib.genAttrs systems mkDevShell;
+      devShells = nixpkgs.lib.genAttrs systems (system: let
+        pkgs = nixpkgs.legacyPackages.${system};
+      in {
+        default = pkgs.mkShell {
+          buildInputs = with pkgs; [
+            nixd
+            alejandra
+            lua-language-server
+          ];
+        };
+      });
     };
 }
