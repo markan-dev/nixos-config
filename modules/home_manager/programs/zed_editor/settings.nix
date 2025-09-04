@@ -30,7 +30,6 @@ in {
 
       languages = {
         Nix = {
-          language_servers = ["nixd"];
           formatter = {
             external = {
               command = "alejandra";

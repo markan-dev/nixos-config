@@ -57,6 +57,7 @@
           buildInputs = with pkgs; [
             alejandra
             lua-language-server
+            nil
             nixd
             package-version-server
           ];
