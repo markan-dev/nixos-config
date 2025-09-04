@@ -1,11 +1,5 @@
-writeTOML
-
-genAttrs
-
 # devShells
 
-- rust
-- nix
 - nodejs
 - python
 
