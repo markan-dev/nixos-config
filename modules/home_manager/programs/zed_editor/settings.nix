@@ -44,6 +44,10 @@ in {
           rustfmt.extraArgs = ["--unstable-features"];
           check.command = "clippy";
         };
+        nil.settings.flake = {
+          autoArchive = true;
+          autoEvalInputs = true;
+        };
       };
 
       load_direnv = "direct";
