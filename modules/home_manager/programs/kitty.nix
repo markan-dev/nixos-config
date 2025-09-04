@@ -2,12 +2,10 @@
   lib,
   config,
   ...
-}:
-let
+}: let
   cfg = config.custom.programs.kitty;
   global = config.custom.global;
-in
-{
+in {
   options.custom.programs.kitty = {
     enable = lib.mkEnableOption "kitty";
   };

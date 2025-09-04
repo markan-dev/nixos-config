@@ -3,15 +3,13 @@
   config,
   osConfig,
   ...
-}:
-let
+}: let
   cfg = config.custom.hyprland // osConfig.custom.hyprland;
   global = config.custom.global;
   mkWorkspaceMonitor = id: output: "${id}, monitor:${output}";
   mkWorkspaceMonitors = monitors: lib.mapAttrsToList mkWorkspaceMonitor monitors;
   mkAutoStartEntry = id: cmd: "[workspace ${id} silent] ${cmd}";
-in
-{
+in {
   config = lib.mkIf cfg.enable {
     wayland.windowManager.hyprland.settings = with config.colorScheme.palette; {
       cursor.no_hardware_cursors = true;
@@ -24,11 +22,9 @@ in
         "col.active_border" = "rgb(${base0D})";
         "col.inactive_border" = "rgb(${base04})";
         gaps_in = toString (global.gap / 2);
-        gaps_out =
-          let
-            gap' = toString global.gap;
-          in
-          "0, ${gap'}, ${gap'}, ${gap'}";
+        gaps_out = let
+          gap' = toString global.gap;
+        in "0, ${gap'}, ${gap'}, ${gap'}";
         border_size = global.border.size;
         resize_on_border = true;
         allow_tearing = true;

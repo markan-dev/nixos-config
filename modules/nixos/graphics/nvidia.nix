@@ -1,8 +1,10 @@
-{ lib, config, ... }:
-let
-  cfg = config.custom.graphics.nvidia;
-in
 {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.graphics.nvidia;
+in {
   options.custom.graphics.nvidia = {
     enable = lib.mkEnableOption "nvidia";
   };
@@ -11,6 +13,11 @@ in
     services.xserver.videoDrivers = [
       "nvidia"
       "amdgpu"
+    ];
+
+    custom.unfreePackages = [
+      "nvidia-settings"
+      "nvidia-x11"
     ];
 
     hardware.nvidia = {

@@ -2,15 +2,13 @@
   lib,
   config,
   ...
-}:
-let
+}: let
   cfg = config.custom.services.tlp;
   battery = config.custom.battery;
-in
-{
+in {
   options.custom.services.tlp = {
     enable = lib.mkEnableOption "tlp";
-    optimizations = lib.mkOption { default = { }; };
+    optimizations = lib.mkOption {default = {};};
   };
 
   config = lib.mkIf cfg.enable {
@@ -18,30 +16,29 @@ in
       power-profiles-daemon.enable = lib.mkForce false;
       tlp = {
         enable = true;
-        settings =
-          with builtins;
-          let
-            createBatteryTreshold = maxCapacity: name: {
-              "START_CHARGE_THRESH_${name}" = lib.max (maxCapacity - 9) battery.criticalCapacity;
-              "STOP_CHARGE_THRESH_${name}" = maxCapacity + 1;
-            };
-            createBatteryTresholds =
-              names: maxCapacity:
-              names |> map (createBatteryTreshold maxCapacity) |> foldl' (acc: elem: acc // elem) { };
-            mkOptimization =
-              prefix:
-              {
-                ac,
-                bat,
-              }:
-              {
-                "${prefix}_ON_AC" = ac;
-                "${prefix}_ON_BAT" = bat;
-              };
-            mkOptimizations =
-              optimizations:
-              optimizations |> lib.mapAttrsToList mkOptimization |> foldl' (acc: elem: acc // elem) { };
-          in
+        settings = with builtins; let
+          createBatteryTreshold = maxCapacity: name: {
+            "START_CHARGE_THRESH_${name}" = lib.max (maxCapacity - 9) battery.criticalCapacity;
+            "STOP_CHARGE_THRESH_${name}" = maxCapacity + 1;
+          };
+          createBatteryTresholds = names: maxCapacity:
+            names
+            |> map (createBatteryTreshold maxCapacity)
+            |> foldl' (acc: elem: acc // elem) {};
+
+          mkOptimization = prefix: {
+            ac,
+            bat,
+          }: {
+            "${prefix}_ON_AC" = ac;
+            "${prefix}_ON_BAT" = bat;
+          };
+
+          mkOptimizations = optimizations:
+            optimizations
+            |> lib.mapAttrsToList mkOptimization
+            |> foldl' (acc: elem: acc // elem) {};
+        in
           {
             RESTORE_THRESHOLDS_ON_BAT = 1;
           }

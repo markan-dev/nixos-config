@@ -3,15 +3,13 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   cfg = config.custom.pointerCursor;
-in
-{
+in {
   options.custom.pointerCursor = {
     enable = lib.mkEnableOption "pointerCursor";
-    package = lib.mkOption { default = pkgs.bibata-cursors; };
-    name = lib.mkOption { };
+    package = lib.mkOption {default = pkgs.bibata-cursors;};
+    name = lib.mkOption {};
   };
 
   config = lib.mkIf cfg.enable {

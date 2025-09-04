@@ -1,9 +1,11 @@
-{ lib, config, ... }:
-let
+{
+  lib,
+  config,
+  ...
+}: let
   cfg = config.custom.programs.zen-browser;
   global = config.custom.global;
-in
-{
+in {
   config = lib.mkIf cfg.enable {
     home.file.".zen/${cfg.profileName}/chrome/userChrome.css".text = with config.colorScheme.palette; ''
       :root {

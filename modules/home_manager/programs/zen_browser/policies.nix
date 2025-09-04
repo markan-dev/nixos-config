@@ -4,41 +4,37 @@
   inputs,
   pkgs,
   ...
-}:
-let
+}: let
   cfg = config.custom.programs.zen-browser;
-in
-{
+in {
   config = lib.mkIf cfg.enable {
-    home.packages =
-      with builtins;
-      let
-        mkTemplateParams = params: params |> lib.mapAttrsToList (n: v: "${n}=${v}") |> concatStringsSep "&";
-        mkSearchEngines =
-          engines:
-          lib.mapAttrsToList (
-            name:
-            {
-              icon,
-              template,
-              params,
-              alias,
-            }:
-            {
-              Name = name;
-              URLTemplate = "${template}?${mkTemplateParams params}";
-              IconURL = icon;
-              Alias = alias;
-            }
-          ) engines;
-        mkExtensions =
-          extensions:
-          mapAttrs (
-            _:
-            {
-              urlId,
-              pin ? false,
-            }:
+    home.packages = with builtins; let
+      mkTemplateParams = params:
+        params
+        |> lib.mapAttrsToList (n: v: "${n}=${v}")
+        |> concatStringsSep "&";
+
+      mkSearchEngines = engines:
+        lib.mapAttrsToList (
+          name: {
+            icon,
+            template,
+            params,
+            alias,
+          }: {
+            Name = name;
+            URLTemplate = "${template}?${mkTemplateParams params}";
+            IconURL = icon;
+            Alias = alias;
+          }
+        )
+        engines;
+      mkExtensions = extensions:
+        mapAttrs (
+          _: {
+            urlId,
+            pin ? false,
+          }:
             {
               install_url = "https://addons.mozilla.org/en-US/firefox/downloads/latest/${urlId}/latest.xpi";
               installation_mode = "force_installed";
@@ -47,11 +43,12 @@ in
             // lib.optionalAttrs pin {
               default_area = "navbar";
             }
-          ) extensions;
-      in
-      [
-        (pkgs.wrapFirefox inputs.zen-browser.packages.${pkgs.system}.zen-browser-unwrapped {
-          extraPolicies = {
+        )
+        extensions;
+    in [
+      (pkgs.wrapFirefox inputs.zen-browser.packages.${pkgs.system}.zen-browser-unwrapped {
+        extraPolicies =
+          {
             AutofillAddressEnabled = true;
             AutofillCreditCardEnabled = false;
             Cookies.Behavior = "reject-tracker-and-partition-foreign";
@@ -103,34 +100,35 @@ in
               ];
             };
             SearchSuggestEnabled = true;
-            Preferences = {
-              "browser.aboutConfig.showWarning" = false;
-              "browser.cache.offline.enable" = false;
-              "browser.display.document_color_use" = 0;
-              "browser.gesture.swipe.left" = "";
-              "browser.gesture.swipe.right" = "";
-              "browser.newtabpage.activity-stream.default.sites" = "";
-              "browser.search.region" = "US";
-              "browser.search.separatePrivateDefault" = false;
-              "browser.search.suggest.enabled.private" = true;
-              "browser.tabs.warnOnClose" = false;
-              "browser.translations.automaticallyPopup" = false;
-              "browser.urlbar.speculativeConnect.enable" = false;
-              "cookiebanners.service.mode" = 2;
-              "cookiebanners.service.mode.privateBrowsing" = 2;
-              "dom.battery.enabled" = false;
-              "dom.event.clipboardevents.enabled" = false;
-              "media.navigator.enabled" = false;
-              "media.videocontrols.picture-in-picture.enabled" = false;
-              "media.webspeech.synth.dont_notify_on_error" = true;
-              "network.cookie.cookieBehavior" = 1;
-              "privacy.donottrackheader.enabled" = true;
-              "privacy.firstparty.isolate" = true;
-              "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-            }
-            // lib.optionalAttrs cfg.dns.enable {
-              "network.trr.mode" = 3;
-            };
+            Preferences =
+              {
+                "browser.aboutConfig.showWarning" = false;
+                "browser.cache.offline.enable" = false;
+                "browser.display.document_color_use" = 0;
+                "browser.gesture.swipe.left" = "";
+                "browser.gesture.swipe.right" = "";
+                "browser.newtabpage.activity-stream.default.sites" = "";
+                "browser.search.region" = "US";
+                "browser.search.separatePrivateDefault" = false;
+                "browser.search.suggest.enabled.private" = true;
+                "browser.tabs.warnOnClose" = false;
+                "browser.translations.automaticallyPopup" = false;
+                "browser.urlbar.speculativeConnect.enable" = false;
+                "cookiebanners.service.mode" = 2;
+                "cookiebanners.service.mode.privateBrowsing" = 2;
+                "dom.battery.enabled" = false;
+                "dom.event.clipboardevents.enabled" = false;
+                "media.navigator.enabled" = false;
+                "media.videocontrols.picture-in-picture.enabled" = false;
+                "media.webspeech.synth.dont_notify_on_error" = true;
+                "network.cookie.cookieBehavior" = 1;
+                "privacy.donottrackheader.enabled" = true;
+                "privacy.firstparty.isolate" = true;
+                "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+              }
+              // lib.optionalAttrs cfg.dns.enable {
+                "network.trr.mode" = 3;
+              };
           }
           // lib.optionalAttrs cfg.dns.enable {
             DNSOverHTTPS = {
@@ -138,7 +136,7 @@ in
               ProviderURL = cfg.dns.provider;
             };
           };
-        })
-      ];
+      })
+    ];
   };
 }

@@ -1,8 +1,10 @@
-{ lib, config, ... }:
-let
-  cfg = config.custom.programs.zen-browser;
-in
 {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.zen-browser;
+in {
   config = lib.mkIf cfg.enable {
     home.file.".zen/profiles.ini".text = ''
       [General]

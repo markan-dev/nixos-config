@@ -3,15 +3,13 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   cfg = config.custom.programs.termfilechooser;
   cmd = config.custom.global.cmd;
-in
-{
+in {
   options.custom.programs.termfilechooser = {
     enable = lib.mkEnableOption "termfilechooser";
-    defaultDir = lib.mkOption { };
+    defaultDir = lib.mkOption {};
   };
 
   config = lib.mkIf cfg.enable {

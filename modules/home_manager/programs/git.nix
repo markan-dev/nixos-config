@@ -1,12 +1,14 @@
-{ lib, config, ... }:
-let
-  cfg = config.custom.programs.git;
-in
 {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.git;
+in {
   options.custom.programs.git = {
     enable = lib.mkEnableOption "git";
-    username = lib.mkOption { };
-    email = lib.mkOption { };
+    username = lib.mkOption {};
+    email = lib.mkOption {};
   };
 
   config = lib.mkIf cfg.enable {

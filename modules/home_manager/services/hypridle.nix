@@ -3,12 +3,10 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   cfg = config.custom.services.hypridle;
   cmd = config.custom.global.cmd;
-in
-{
+in {
   options.custom.services.hypridle = {
     enable = lib.mkEnableOption "hypridle";
   };
@@ -23,36 +21,34 @@ in
           after_sleep_cmd = "hyprctl dispatch dpms on";
         };
 
-        listener =
-          let
-            brightnessctl = lib.getExe pkgs.brightnessctl;
-          in
-          [
-            {
-              timeout = 150;
-              on-timeout = "${brightnessctl} -s set 10";
-              on-resume = "${brightnessctl} -r";
-            }
-            {
-              timeout = 150;
-              on-timeout = "${brightnessctl} -sd rgb:kbd_backlight set 0";
-              on-resume = "${brightnessctl} -rd rgb:kbd_backlight";
-            }
-            {
-              timeout = 300;
-              on-timeout = "loginctl lock-session";
-            }
+        listener = let
+          brightnessctl = lib.getExe pkgs.brightnessctl;
+        in [
+          {
+            timeout = 150;
+            on-timeout = "${brightnessctl} -s set 10";
+            on-resume = "${brightnessctl} -r";
+          }
+          {
+            timeout = 150;
+            on-timeout = "${brightnessctl} -sd rgb:kbd_backlight set 0";
+            on-resume = "${brightnessctl} -rd rgb:kbd_backlight";
+          }
+          {
+            timeout = 300;
+            on-timeout = "loginctl lock-session";
+          }
 
-            {
-              timeout = 330;
-              on-timeout = "hyprctl dispatch dpms off";
-              on-resume = "hyprctl dispatch dpms on && brightnessctl -r";
-            }
-            {
-              timeout = 1800;
-              on-timeout = "systemctl suspend";
-            }
-          ];
+          {
+            timeout = 330;
+            on-timeout = "hyprctl dispatch dpms off";
+            on-resume = "hyprctl dispatch dpms on && brightnessctl -r";
+          }
+          {
+            timeout = 1800;
+            on-timeout = "systemctl suspend";
+          }
+        ];
       };
     };
   };

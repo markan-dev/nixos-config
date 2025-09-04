@@ -1,27 +1,29 @@
-{ lib, config, ... }:
-with builtins;
-let
+{
+  lib,
+  config,
+  ...
+}:
+with builtins; let
   cfg = config.custom.programs.yazi;
   cmd = config.custom.global.cmd;
 
-  mkOpeners =
-    openers:
+  mkOpeners = openers:
     mapAttrs (
-      _:
-      { cmd, desc }:
-      [
+      _: {
+        cmd,
+        desc,
+      }: [
         {
           inherit desc;
           run = ''${cmd} "$@"'';
           orphan = true;
         }
       ]
-    ) openers;
-in
-{
+    )
+    openers;
+in {
   config = lib.mkIf cfg.enable {
-    programs.yazi.settings.opener =
-      with cmd;
+    programs.yazi.settings.opener = with cmd;
       mkOpeners {
         play = {
           cmd = defaultAppOpener;

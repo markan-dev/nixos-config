@@ -3,11 +3,9 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   cfg = config.custom.services.printing;
-in
-{
+in {
   options.custom.services.printing = {
     enable = lib.mkEnableOption "printing";
   };

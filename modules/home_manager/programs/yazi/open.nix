@@ -1,8 +1,10 @@
-{ lib, config, ... }:
-let
-  cfg = config.custom.programs.yazi;
-in
 {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.yazi;
+in {
   config = lib.mkIf cfg.enable {
     programs.yazi.settings.open.append_rules = [
       {

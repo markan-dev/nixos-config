@@ -1,19 +1,19 @@
-{ lib, config, ... }:
-let
+{
+  lib,
+  config,
+  ...
+}: let
   cfg = config.custom.defaultApps;
   cmd = config.custom.global.cmd;
-  mkDesktopEntry = name: exec: { inherit name exec; };
-in
-{
+  mkDesktopEntry = name: exec: {inherit name exec;};
+in {
   options.custom.defaultApps = {
     enable = lib.mkEnableOption "defaultApps";
   };
 
-  config =
-    with builtins;
+  config = with builtins;
     lib.mkIf cfg.enable {
-      xdg.desktopEntries =
-        with cmd;
+      xdg.desktopEntries = with cmd;
         mapAttrs mkDesktopEntry {
           "documentViewer" = documentViewer;
           "audioPlayer" = audioPlayer;

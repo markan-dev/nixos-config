@@ -1,8 +1,10 @@
-{ lib, config, ... }:
-let
-  cfg = config.custom.programs.zed-editor;
-in
 {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.zed-editor;
+in {
   config = lib.mkIf cfg.enable {
     programs.zed-editor.userKeymaps = [
       {

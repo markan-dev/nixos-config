@@ -1,8 +1,10 @@
-{ lib, config, ... }:
-let
-  cfg = config.custom.programs.wofi;
-in
 {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.wofi;
+in {
   options.custom.programs.wofi = {
     enable = lib.mkEnableOption "wofi";
   };

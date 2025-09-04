@@ -4,6 +4,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nix-colors.url = "github:misterio77/nix-colors";
+    flake-utils.url = "github:numtide/flake-utils";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -19,33 +20,42 @@
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    fenix = {
-      url = "github:nix-community/fenix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs =
-    { nixpkgs, ... }@inputs:
+  outputs = {nixpkgs, ...} @ inputs:
     with builtins;
-    {
-      nixosConfigurations =
-        let
-          mkSystem = name: {
-            inherit name;
-            value = nixpkgs.lib.nixosSystem {
-              specialArgs = { inherit inputs; };
-              modules = [
-                ./modules/nixos
-                ./hosts/${name}/configuration.nix
-                { custom.hostName = name; }
-              ];
-            };
+    let
+    systems = [ "x86_64-linux" ];
+    mkSystem = name: {
+        inherit name;
+        value = nixpkgs.lib.nixosSystem {
+          specialArgs = {inherit inputs;};
+          modules = [
+            ./modules/nixos
+            ./hosts/${name}/configuration.nix
+            {custom.hostName = name;}
+          ];
+        };
+      };
+      mkDevShell = system: {
+          ${system}.default = pkgs.mkShell {
+          buildInputs = with nixpkgs; [
+              nixd
+              alejandra
+              lua-language-server
+          ];
           };
-          mkSystems = systems: systems |> map mkSystem |> listToAttrs;
-          isDir = _: type: type == "directory";
-        in
-        mkSystems (./hosts |> readDir |> nixpkgs.lib.filterAttrs isDir |> attrNames);
+      };
+      isDir = _: type: type == "directory";
+    in {
+      nixosConfigurations =
+        ./hosts
+        |> readDir
+        |> nixpkgs.lib.filterAttrs isDir
+        |> attrNames
+        |> map mkSystem
+        |> listToAttrs;
+
+        devShells = nixpkgs.lib.genAttrs systems mkDevShell;
     };
 }

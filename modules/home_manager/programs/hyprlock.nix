@@ -1,9 +1,11 @@
-{ lib, config, ... }:
-let
+{
+  lib,
+  config,
+  ...
+}: let
   cfg = config.custom.programs.hyprlock;
   global = config.custom.global;
-in
-{
+in {
   options.custom.programs.hyprlock = {
     enable = lib.mkEnableOption "hyprlock";
   };
@@ -62,7 +64,6 @@ in
           valign = "center";
         };
       };
-
     };
   };
 }

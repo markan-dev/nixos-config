@@ -3,13 +3,11 @@
   config,
   osConfig,
   ...
-}:
-let
+}: let
   cfg = config.custom.programs.waybar;
   cmd = config.custom.global.cmd;
   battery = osConfig.custom.battery;
-in
-{
+in {
   config = lib.mkIf cfg.enable {
     programs.waybar.settings = {
       mainBar = {

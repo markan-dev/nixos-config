@@ -2,20 +2,18 @@
   lib,
   config,
   ...
-}:
-let
+}: let
   cfg = config.custom.programs.zed-editor;
-in
-{
+in {
   config = lib.mkIf cfg.enable {
     programs.zed-editor.extensions = [
-      "html"
-      "toml"
-      "nix"
       "emmet"
       "git-firefly"
+      "html"
       "lua"
+      "nix"
       "pylsp"
+      "toml"
     ];
   };
 }

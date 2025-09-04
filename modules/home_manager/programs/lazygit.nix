@@ -1,8 +1,10 @@
-{ lib, config, ... }:
-let
-  cfg = config.custom.programs.lazygit;
-in
 {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.lazygit;
+in {
   options.custom.programs.lazygit = {
     enable = lib.mkEnableOption "lazygit";
   };

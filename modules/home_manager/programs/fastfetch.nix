@@ -3,11 +3,9 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   cfg = config.custom.programs.fastfetch;
-in
-{
+in {
   options.custom.programs.fastfetch = {
     enable = lib.mkEnableOption "fastfetch";
   };

@@ -3,11 +3,9 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   cfg = config.custom.darkTheme;
-in
-{
+in {
   options.custom.darkTheme = {
     enable = lib.mkEnableOption "darkTheme";
   };

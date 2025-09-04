@@ -3,11 +3,9 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   cfg = config.custom.programs.hyprpicker;
-in
-{
+in {
   options.custom.programs.hyprpicker = {
     enable = lib.mkEnableOption "hyprpicker";
   };

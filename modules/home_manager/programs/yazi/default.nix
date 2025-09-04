@@ -1,11 +1,13 @@
-{ lib, config, ... }:
-let
-  cfg = config.custom.programs.yazi;
-in
 {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.yazi;
+in {
   options.custom.programs.yazi = {
     enable = lib.mkEnableOption "yazi";
-    goToBinds = lib.mkOption { };
+    goToBinds = lib.mkOption {};
   };
 
   imports = [

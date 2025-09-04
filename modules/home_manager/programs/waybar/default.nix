@@ -1,9 +1,11 @@
-{ lib, config, ... }:
-let
+{
+  lib,
+  config,
+  ...
+}: let
   cfg = config.custom.programs.waybar;
   hyprland_cfg = config.wayland.windowManager.hyprland;
-in
-{
+in {
   options.custom.programs.waybar = {
     enable = lib.mkEnableOption "waybar";
   };

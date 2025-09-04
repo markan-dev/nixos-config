@@ -1,8 +1,10 @@
-{ lib, config, ... }:
-let
-  cfg = config.custom.services.udiskie;
-in
 {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.services.udiskie;
+in {
   options.custom.services.udiskie = {
     enable = lib.mkEnableOption "udiskie";
   };

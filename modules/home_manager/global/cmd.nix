@@ -1,15 +1,11 @@
-{ config, ... }:
-let
+{config, ...}: let
   cfg = config.custom.global;
-in
-{
-  custom.global.cmd =
-    let
-      terminal = "kitty";
-      toggle = program: "pkill ${program} || ${program}";
-    in
-    with cfg.scripts;
-    {
+in {
+  custom.global.cmd = let
+    terminal = "kitty";
+    toggle = program: "pkill ${program} || ${program}";
+  in
+    with cfg.scripts; {
       inherit terminal;
       appLauncher = "${toggle "wofi"}";
       audioController = "${terminal} wiremix -m 100 --enforce-max-volume -v output";

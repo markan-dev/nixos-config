@@ -4,15 +4,13 @@
   inputs,
   osConfig,
   ...
-}:
-let
+}: let
   cfg = config.custom;
-in
-{
+in {
   options.custom = {
-    username = lib.mkOption { };
-    nixBuildCores = lib.mkOption { default = 1; };
-    homeDir = lib.mkOption { default = "/home/${cfg.username}"; };
+    username = lib.mkOption {};
+    nixBuildCores = lib.mkOption {default = 1;};
+    homeDir = lib.mkOption {default = "/home/${cfg.username}";};
   };
 
   imports = [

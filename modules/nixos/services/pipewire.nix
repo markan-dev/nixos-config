@@ -1,8 +1,10 @@
-{ lib, config, ... }:
-let
-  cfg = config.custom.services.pipewire;
-in
 {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.services.pipewire;
+in {
   options.custom.services.pipewire = {
     enable = lib.mkEnableOption "pipewire";
   };

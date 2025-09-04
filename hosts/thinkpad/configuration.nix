@@ -9,39 +9,36 @@
       disko = true;
     };
 
-    hyprland =
-      let
-        internal = "eDP-1";
-        external = "DP-1";
-      in
-      {
+    hyprland = let
+      internal = "eDP-1";
+      external = "DP-1";
+    in {
+      monitors = [
+        {
+          output = internal;
+          mode = "preferred";
+          position = "0x0";
+        }
+        {
+          output = external;
+          mode = "preferred";
+          position = "-1920x0";
+        }
+        {
+          output = "";
+          mode = "preferred";
+          position = "auto-right";
+        }
+      ];
 
-        monitors = [
-          {
-            output = internal;
-            mode = "preferred";
-            position = "0x0";
-          }
-          {
-            output = external;
-            mode = "preferred";
-            position = "-1920x0";
-          }
-          {
-            output = "";
-            mode = "preferred";
-            position = "auto-right";
-          }
-        ];
-
-        workspaceMonitors = {
-          "1" = external;
-          "2" = external;
-          "3" = external;
-          "4" = external;
-          "5" = internal;
-        };
+      workspaceMonitors = {
+        "1" = external;
+        "2" = external;
+        "3" = external;
+        "4" = external;
+        "5" = internal;
       };
+    };
 
     battery = {
       criticalCapacity = 10;

@@ -1,9 +1,11 @@
-{ lib, config, ... }:
-let
+{
+  lib,
+  config,
+  ...
+}: let
   cfg = config.custom.nixShellAliases;
   cmd = config.custom.global.cmd;
-in
-{
+in {
   options.custom.nixShellAliases = {
     enable = lib.mkEnableOption "nixShellAliases";
   };

@@ -3,11 +3,9 @@
   config,
   inputs,
   ...
-}:
-let
+}: let
   cfg = config.custom.global;
-in
-{
+in {
   colorScheme = inputs.nix-colors.colorSchemes.onedark;
 
   home.packages = with pkgs; [
@@ -17,15 +15,13 @@ in
   custom = {
     common.enable = true;
 
-    global =
-      let
-        flakeDir = "${config.home.homeDirectory}/nixos-config";
-      in
-      {
-        inherit flakeDir;
-        fontFamily = "JetBrainsMono Nerd Font";
-        wallpaperPath = "${flakeDir}/files/wallpaper.webp";
-      };
+    global = let
+      flakeDir = "${config.home.homeDirectory}/nixos-config";
+    in {
+      inherit flakeDir;
+      fontFamily = "JetBrainsMono Nerd Font";
+      wallpaperPath = "${flakeDir}/files/wallpaper.webp";
+    };
 
     hyprland = {
       enable = true;

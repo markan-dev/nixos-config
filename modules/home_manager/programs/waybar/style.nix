@@ -1,9 +1,11 @@
-{ lib, config, ... }:
-let
+{
+  lib,
+  config,
+  ...
+}: let
   cfg = config.custom.programs.waybar;
   global = config.custom.global;
-in
-{
+in {
   config = lib.mkIf cfg.enable {
     programs.waybar.style = with config.colorScheme.palette; ''
       #workspaces button.active {

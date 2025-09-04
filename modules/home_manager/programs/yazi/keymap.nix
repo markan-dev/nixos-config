@@ -2,8 +2,7 @@
   lib,
   config,
   ...
-}:
-let
+}: let
   cfg = config.custom.programs.yazi;
 
   mkMotionBind = on: {
@@ -16,12 +15,10 @@ let
   mkBinds = creator: binds: lib.mapAttrsToList creator binds;
 
   mkGoToBinds = mkBinds (
-    key:
-    {
+    key: {
       dir,
       desc ? dir,
-    }:
-    {
+    }: {
       on = [
         "g"
         key
@@ -32,12 +29,10 @@ let
   );
 
   mkSudoBinds = mkBinds (
-    key:
-    {
+    key: {
       cmd,
       desc ? cmd,
-    }:
-    {
+    }: {
       on = [
         "R"
         key
@@ -54,10 +49,8 @@ let
       desc = "Open ${name} plugin";
     }
   );
-in
-{
-  config =
-    with builtins;
+in {
+  config = with builtins;
     lib.mkIf cfg.enable {
       programs.yazi.keymap.mgr.prepend_keymap = concatLists [
         (mkMotionBinds (lib.range 1 9))

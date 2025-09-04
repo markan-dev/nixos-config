@@ -1,11 +1,13 @@
-{ lib, config, ... }:
-let
-  cfg = config.custom.programs.networkmanager;
-in
 {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.networkmanager;
+in {
   options.custom.programs.networkmanager = {
     enable = lib.mkEnableOption "networkmanager";
-    iwd = lib.mkOption { default = false; };
+    iwd = lib.mkOption {default = false;};
   };
 
   config =

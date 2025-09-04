@@ -2,11 +2,9 @@
   lib,
   config,
   ...
-}:
-let
+}: let
   cfg = config.custom.programs.zed-editor;
-in
-{
+in {
   config = lib.mkIf cfg.enable {
     programs.zed-editor.userSettings = {
       theme = "One Dark";

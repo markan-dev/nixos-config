@@ -3,11 +3,9 @@
   inputs,
   config,
   ...
-}:
-let
+}: let
   cfg = config.custom.homeManager;
-in
-{
+in {
   options.custom.homeManager = {
     enable = lib.mkEnableOption "homeManager";
   };
@@ -18,24 +16,23 @@ in
 
   config = lib.mkIf cfg.enable {
     home-manager = with builtins; {
-      extraSpecialArgs = { inherit inputs; };
+      extraSpecialArgs = {inherit inputs;};
       useUserPackages = true;
       useGlobalPkgs = true;
-      users =
-        let
-          mkUser = username: {
-            name = username;
-            value = {
-              imports = [
-                ../../users/${username}/home.nix
-                ../home_manager
-              ];
-              custom = {
-                inherit username;
-              };
+      users = let
+        mkUser = username: {
+          name = username;
+          value = {
+            imports = [
+              ../../users/${username}/home.nix
+              ../home_manager
+            ];
+            custom = {
+              inherit username;
             };
           };
-        in
+        };
+      in
         config.custom.users |> map mkUser |> listToAttrs;
     };
   };

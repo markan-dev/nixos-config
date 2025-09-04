@@ -3,11 +3,9 @@
   config,
   inputs,
   ...
-}:
-let
+}: let
   enable = config.custom.common.disko;
-in
-{
+in {
   options.custom.common.disko = lib.mkEnableOption "disko";
 
   imports = [
@@ -34,7 +32,7 @@ in
                   type = "filesystem";
                   format = "vfat";
                   mountpoint = "/boot";
-                  mountOptions = [ "umask=0077" ];
+                  mountOptions = ["umask=0077"];
                 };
               };
               root = {

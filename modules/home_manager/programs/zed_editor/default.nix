@@ -1,13 +1,10 @@
 {
   lib,
   config,
-  pkgs,
   ...
-}:
-let
+}: let
   cfg = config.custom.programs.zed-editor;
-in
-{
+in {
   options.custom.programs.zed-editor = {
     enable = lib.mkEnableOption "zed-editor";
   };
@@ -21,14 +18,16 @@ in
   ];
 
   config = lib.mkIf cfg.enable {
-    programs.zed-editor = {
-      enable = true;
+    programs.zed-editor.enable = true;
 
-      extraPackages = with pkgs; [
-        package-version-server
-        nil
-        nixd
-      ];
+    programs.direnv = {
+      enable = true;
+      silent = true;
+      config = {
+        whitelist.prefix = [
+          config.home.homeDirectory
+        ];
+      };
     };
   };
 }

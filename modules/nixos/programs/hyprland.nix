@@ -1,8 +1,10 @@
-{ lib, config, ... }:
-let
-  cfg = config.custom.programs.hyprland;
-in
 {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.hyprland;
+in {
   options.custom.programs.hyprland = {
     enable = lib.mkEnableOption "hyprland";
   };

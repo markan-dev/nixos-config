@@ -1,9 +1,11 @@
-{ lib, config, ... }:
-let
+{
+  lib,
+  config,
+  ...
+}: let
   cfg = config.custom.programs.wofi;
   global = config.custom.global;
-in
-{
+in {
   config = lib.mkIf cfg.enable {
     programs.wofi.style = with config.colorScheme.palette; ''
       window {

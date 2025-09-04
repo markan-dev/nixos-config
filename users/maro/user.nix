@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   isNormalUser = true;
   extraGroups = [
     "wheel"

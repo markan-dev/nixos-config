@@ -3,11 +3,9 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   cfg = config.custom.programs.yazi;
-in
-{
+in {
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
       nushell

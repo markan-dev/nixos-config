@@ -1,16 +1,15 @@
-{ lib, ... }:
-{
+{lib, ...}: {
   options.custom.programs.zen-browser = {
     enable = lib.mkEnableOption "zen-browser";
-    clearCookies = lib.mkOption { default = false; };
-    defaultSearchEngine = lib.mkOption { };
-    extensions = lib.mkOption { default = { }; };
-    profileName = lib.mkOption { default = "default"; };
-    searchEngines = lib.mkOption { default = { }; };
-    devMode = lib.mkOption { default = false; };
+    clearCookies = lib.mkOption {default = false;};
+    defaultSearchEngine = lib.mkOption {};
+    extensions = lib.mkOption {default = {};};
+    profileName = lib.mkOption {default = "default";};
+    searchEngines = lib.mkOption {default = {};};
+    devMode = lib.mkOption {default = false;};
     dns = {
       enable = lib.mkEnableOption "dns";
-      provider = lib.mkOption { };
+      provider = lib.mkOption {};
     };
   };
 

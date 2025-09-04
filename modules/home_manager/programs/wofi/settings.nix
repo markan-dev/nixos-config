@@ -1,9 +1,11 @@
-{ lib, config, ... }:
-let
+{
+  lib,
+  config,
+  ...
+}: let
   cfg = config.custom.programs.wofi;
   hyprland_cfg = config.wayland.windowManager.hyprland;
-in
-{
+in {
   config = lib.mkIf cfg.enable {
     programs.wofi.settings = {
       height = 350;
@@ -18,13 +20,11 @@ in
       prompt = "Run";
     };
 
-    wayland.windowManager.hyprland.settings.windowrule =
-      with config.colorScheme.palette;
+    wayland.windowManager.hyprland.settings.windowrule = with config.colorScheme.palette;
       lib.mkIf hyprland_cfg.enable [
         "bordercolor rgb(${base04}), class:^(wofi)$"
         "stayfocused, class:^(wofi)$"
         "animation gnomed, class:^(wofi)$"
       ];
   };
-
 }
