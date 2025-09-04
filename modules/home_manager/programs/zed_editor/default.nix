@@ -31,8 +31,6 @@ in {
       source = ./snippets;
     };
 
-    custom.programs.fish.init = ["direnv hook fish | source"];
-
     programs.direnv = {
       enable = true;
       silent = true;
