@@ -24,6 +24,8 @@ in {
       source = ./snippets;
     };
 
+    custom.interactiveShellInit = ["direnv hook fish | source"];
+
     programs.direnv = {
       enable = true;
       silent = true;

@@ -10,12 +10,11 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
+    custom.interactiveShellInit = ["set fish_greeting"];
     programs.fish = {
       enable = true;
 
-      interactiveShellInit = ''
-        set fish_greeting
-      '';
+      interactiveShellInit = lib.concatLines config.custom.interactiveShellInit;
 
       loginShellInit = ''
         if uwsm check may-start
