@@ -4,6 +4,7 @@
   ...
 }: let
   cfg = config.custom.programs.element-desktop;
+  global = config.custom.global;
 in {
   options.custom.programs.element-desktop = {
     enable = lib.mkEnableOption "element-desktop";
@@ -21,6 +22,10 @@ in {
           {
             name = "custom-${themeName}";
             is_dark = true;
+            fonts = {
+              general = global.fontFamily;
+              monospace = global.fontFamily;
+            };
             colors = with config.colorScheme.palette; {
               accent-color = "#${base00}";
               primary-color = "#${base0D}";
