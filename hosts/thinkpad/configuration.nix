@@ -17,12 +17,12 @@
         {
           output = internal;
           mode = "preferred";
-          position = "0x0";
+          position = "auto";
         }
         {
           output = external;
           mode = "preferred";
-          position = "-1920x0";
+          position = "auto-left";
         }
         {
           output = "";

@@ -12,19 +12,19 @@
     };
 
     hyprland = let
-      internal = "eDP-1";
-      external = "DP-1";
+      internal = "eDP-2";
+      external = "DP-3";
     in {
       monitors = [
         {
           output = internal;
           mode = "highrr";
-          position = "0x0";
+          position = "auto";
         }
         {
           output = external;
           mode = "highrr";
-          position = "-1920x0";
+          position = "auto-left";
         }
         {
           output = "";
