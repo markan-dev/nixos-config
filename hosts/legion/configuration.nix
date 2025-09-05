@@ -7,8 +7,8 @@
     common.enable = true;
 
     hyprland = let
-      internal = "eDP-2";
-      external = "DP-3";
+      internal = "eDP-1";
+      external = "DP-1";
     in {
       monitors = [
         {
