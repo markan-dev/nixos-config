@@ -14,7 +14,7 @@ in {
       calculator = "${terminal} qalc -s autocalc";
       collectGarbage = "${system_utils} collect_garbage";
       colorPicker = "${toggle "hyprpicker"} -a";
-      createDevShell = "cp -r ${cfg.flakeDir}/files/dev_shell_flake/ .";
+      createDevShell = "cp -rT ${cfg.flakeDir}/files/dev_shell_flake/ .";
       createZip = "${yazi_utils} create_zip";
       decreaseBrightness = "${system_utils} change_brightness -5";
       decreaseVolume = "${system_utils} change_volume -5";
