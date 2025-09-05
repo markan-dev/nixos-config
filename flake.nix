@@ -50,17 +50,16 @@
         |> map mkSystem
         |> listToAttrs;
 
-      devShells = nixpkgs.lib.genAttrs systems (system: let
-        pkgs = nixpkgs.legacyPackages.${system};
-      in {
-        default = pkgs.mkShell {
-          buildInputs = with pkgs; [
-            alejandra
-            lua-language-server
-            nil
-            nixd
-          ];
-        };
-      });
+      devShells = nixpkgs.lib.genAttrs systems (
+        system: let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in {
+          default = pkgs.mkShell {
+            buildInputs = with pkgs; [
+              lua-language-server
+            ];
+          };
+        }
+      );
     };
 }
