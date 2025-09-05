@@ -14,28 +14,30 @@ in {
       enable = true;
 
       settings = let
-        theme = {
-          name = "custom-theme";
-          is_dark = true;
-          colors = with config.colorScheme.palette; {
-            accent-color = "#${base00}";
-            primary-color = "#${base0D}";
-            warning-color = "#${base08}";
-            sidebar-color = "#${base01}";
-            roomlist-background-color = "#${base00}";
-            roomlist-text-color = "#ffffff";
-            roomlist-text-secondary-color = "#${base00}";
-            roomlist-highlights-color = "#${base0D}";
-            roomlist-separator-color = "#${base07}";
-            timeline-background-color = "#${base00}";
-            timeline-text-color = "#ffffff";
-            timeline-text-secondary-color = "#${base07}";
-            timeline-highlights-color = "#${base00}";
-          };
-        };
+        themeName = "theme";
       in {
-        default_theme = "theme";
-        setting_defaults.custom_themes = [theme];
+        default_theme = themeName;
+        setting_defaults.custom_themes = [
+          {
+            name = "custom-${themeName}";
+            is_dark = true;
+            colors = with config.colorScheme.palette; {
+              accent-color = "#${base00}";
+              primary-color = "#${base0D}";
+              warning-color = "#${base08}";
+              sidebar-color = "#${base01}";
+              roomlist-background-color = "#${base00}";
+              roomlist-text-color = "#${base07}";
+              roomlist-text-secondary-color = "#${base00}";
+              roomlist-highlights-color = "#${base04}";
+              roomlist-separator-color = "#${base04}";
+              timeline-background-color = "#${base00}";
+              timeline-text-color = "#${base07}";
+              timeline-text-secondary-color = "#${base05}";
+              timeline-highlights-color = "#${base00}";
+            };
+          }
+        ];
       };
     };
   };
