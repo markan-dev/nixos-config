@@ -13,6 +13,10 @@ in {
       "lua"
       "nix"
       "pylsp"
+      "python-refactoring"
+      "python-requirements"
+      "python-snippets"
+      "rust-snippets"
       "toml"
     ];
   };

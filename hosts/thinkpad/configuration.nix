@@ -4,10 +4,7 @@
   ];
 
   custom = {
-    common = {
-      enable = true;
-      disko = true;
-    };
+    common.enable = true;
 
     hyprland = let
       internal = "eDP-1";
@@ -38,16 +35,6 @@
         "4" = external;
         "5" = internal;
       };
-    };
-
-    battery = {
-      criticalCapacity = 10;
-      maxCapacity = 80;
-
-      names = [
-        "BAT0"
-        "BAT1"
-      ];
     };
   };
 }

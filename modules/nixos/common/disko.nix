@@ -4,15 +4,13 @@
   inputs,
   ...
 }: let
-  enable = config.custom.common.disko;
+  cfg = config.custom.common;
 in {
-  options.custom.common.disko = lib.mkEnableOption "disko";
-
   imports = [
     inputs.disko.nixosModules.disko
   ];
 
-  config = lib.mkIf enable {
+  config = lib.mkIf cfg.enable {
     disko.devices = {
       disk = {
         main = {
