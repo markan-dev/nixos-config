@@ -23,6 +23,9 @@ in {
       enable = true;
 
       extraPackages = with pkgs; [
+        alejandra
+        nil
+        nixd
         package-version-server
       ];
     };
