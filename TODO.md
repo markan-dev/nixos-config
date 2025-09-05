@@ -1,4 +1,0 @@
-# devShells
-
-- nodejs
-- python
