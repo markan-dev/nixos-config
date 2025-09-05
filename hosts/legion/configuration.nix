@@ -5,6 +5,17 @@
 
   custom = {
     common.enable = true;
+    graphics.nvidia = {
+      enable = false;
+      prime = {
+        enable = true;
+
+        buses = {
+          nvidia = "PCI:1:0:0";
+          amdgpu = "PCI:34:0:0";
+        };
+      };
+    };
 
     hyprland = let
       internal = "eDP-1";

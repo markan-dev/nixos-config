@@ -7,11 +7,9 @@
 in {
   options.custom.graphics.nvidia = {
     enable = lib.mkEnableOption "nvidia";
-    fineGrained = lib.mkEnableOption "fineGrained";
 
     prime = {
       enable = lib.mkEnableOption "prime";
-      offload = lib.mkEnableOption "offload";
 
       buses = {
         amdgpu = lib.mkOption {default = "";};
@@ -42,7 +40,7 @@ in {
       hardware.nvidia = {
         modesetting.enable = true;
         powerManagement.enable = false;
-        powerManagement.finegrained = cfg.prime.offload;
+        powerManagement.finegrained = config.hardware.nvidia.prime.offload.enable;
         open = true;
 
         prime = with cfg.prime;
@@ -50,13 +48,23 @@ in {
             amdgpuBusId = buses.amdgpu;
             intelBusId = buses.intel;
             nvidiaBusId = buses.nvidia;
+            sync.enable = true;
+          };
+      };
 
-            offload = lib.optionalAttrs offload {
-              enable = true;
-              enableOffloadCmd = true;
+      specialisation = {
+        on-the-go.configuration = {
+          system.nixos.tags = ["on-the-go"];
+
+          hardware.nvidia.prime = {
+            sync.enable = lib.mkForce false;
+            offload = {
+              enable = lib.mkForce true;
+              enableOffloadCmd = lib.mkForce true;
               offloadCmdMainProgram = "prime-run";
             };
           };
+        };
       };
     };
 }
