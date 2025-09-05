@@ -15,34 +15,36 @@ in {
       enable = true;
 
       settings = let
-        themeName = "theme";
+        themeName = "custom-theme";
       in {
         default_theme = themeName;
-        setting_defaults.custom_themes = [
-          {
-            name = "custom-${themeName}";
-            is_dark = true;
-            fonts = {
-              general = global.fontFamily;
-              monospace = global.fontFamily;
-            };
-            colors = with config.colorScheme.palette; {
-              accent-color = "#${base00}";
-              primary-color = "#${base0D}";
-              warning-color = "#${base08}";
-              sidebar-color = "#${base01}";
-              roomlist-background-color = "#${base00}";
-              roomlist-text-color = "#eeeeee";
-              roomlist-text-secondary-color = "#${base07}";
-              roomlist-highlights-color = "#${base01}";
-              roomlist-separator-color = "#${base04}";
-              timeline-background-color = "#${base00}";
-              timeline-text-color = "#eeeeee";
-              timeline-text-secondary-color = "#${base07}";
-              timeline-highlights-color = "#${base00}";
-            };
-          }
-        ];
+        setting_defaults = {
+          custom_themes = [
+            {
+              name = themeName;
+              is_dark = true;
+              fonts = {
+                general = global.fontFamily;
+                monospace = global.fontFamily;
+              };
+              colors = with config.colorScheme.palette; {
+                accent-color = "#${base00}";
+                primary-color = "#${base0D}";
+                warning-color = "#${base08}";
+                sidebar-color = "#${base01}";
+                roomlist-background-color = "#${base00}";
+                roomlist-text-color = "#eeeeee";
+                roomlist-text-secondary-color = "#${base07}";
+                roomlist-highlights-color = "#${base01}";
+                roomlist-separator-color = "#${base04}";
+                timeline-background-color = "#${base00}";
+                timeline-text-color = "#eeeeee";
+                timeline-text-secondary-color = "#${base07}";
+                timeline-highlights-color = "#${base00}";
+              };
+            }
+          ];
+        };
       };
     };
   };
