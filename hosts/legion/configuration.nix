@@ -5,6 +5,7 @@
 
   custom = {
     common.enable = true;
+
     graphics.nvidia = {
       enable = false;
       prime = {

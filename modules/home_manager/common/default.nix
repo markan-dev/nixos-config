@@ -29,7 +29,6 @@ in {
 
     programs = {
       bottom.enable = true;
-      element-desktop.enable = true;
       feh.enable = true;
       mpv.enable = true;
     };
@@ -45,6 +44,7 @@ in {
       shellAliases.enable = true;
 
       programs = {
+        element-desktop.enable = true;
         fastfetch.enable = true;
         fish.enable = true;
         hyprlock.enable = true;

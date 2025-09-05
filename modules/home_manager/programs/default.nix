@@ -1,5 +1,6 @@
 {
   imports = [
+    ./element_desktop.nix
     ./fastfetch.nix
     ./fish.nix
     ./git.nix
