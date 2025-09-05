@@ -27,13 +27,13 @@ in {
               warning-color = "#${base08}";
               sidebar-color = "#${base01}";
               roomlist-background-color = "#${base00}";
-              roomlist-text-color = "#${base07}";
-              roomlist-text-secondary-color = "#${base00}";
-              roomlist-highlights-color = "#${base04}";
+              roomlist-text-color = "#eeeeee";
+              roomlist-text-secondary-color = "#${base07}";
+              roomlist-highlights-color = "#${base01}";
               roomlist-separator-color = "#${base04}";
               timeline-background-color = "#${base00}";
-              timeline-text-color = "#${base07}";
-              timeline-text-secondary-color = "#${base05}";
+              timeline-text-color = "#eeeeee";
+              timeline-text-secondary-color = "#${base07}";
               timeline-highlights-color = "#${base00}";
             };
           }
