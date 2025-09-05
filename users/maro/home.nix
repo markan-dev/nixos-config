@@ -10,6 +10,7 @@ in {
 
   home.packages = with pkgs; [
     android-studio
+    parted
   ];
 
   custom = {
