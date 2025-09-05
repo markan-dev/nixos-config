@@ -10,9 +10,7 @@
             "    enable = lib.mkEnableOption \"${1:name}\";",
             "  };",
             "",
-            "  config = lib.mkIf cfg.enable {",
-            "    $2",
-            "  };",
+            "  config = lib.mkIf cfg.enable {$2};",
             "}"
         ]
     }
