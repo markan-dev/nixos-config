@@ -42,7 +42,7 @@ in {
       darkTheme.enable = true;
       defaultApps.enable = true;
       nixBuildCores = 0;
-      nixShellAliases.enable = true;
+      shellAliases.enable = true;
 
       programs = {
         fastfetch.enable = true;

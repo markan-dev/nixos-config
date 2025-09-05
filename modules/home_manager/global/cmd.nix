@@ -9,6 +9,7 @@ in {
       inherit terminal;
       appLauncher = "${toggle "wofi"}";
       audioController = "${terminal} wiremix -m 100 --enforce-max-volume -v output";
+      createDevShell = "cp -r ${cfg.flakeDir}/files/dev_shell_flake/* .";
       audioPlayer = "mpv";
       bluetoothCli = "${terminal} bluetui";
       calculator = "${terminal} qalc -s autocalc";
