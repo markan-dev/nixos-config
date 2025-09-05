@@ -4,17 +4,6 @@
   ];
 
   custom = {
-    graphics.nvidia = {
-      enable = true;
-      prime = {
-        enable = true;
-        offload = true;
-        buses = {
-          nvidia = "PCI:1:0:0";
-          amdgpu = "PCI:34:0:0";
-        };
-      };
-    };
     common.enable = true;
 
     hyprland = let
