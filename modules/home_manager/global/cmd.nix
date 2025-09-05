@@ -9,11 +9,12 @@ in {
       inherit terminal;
       appLauncher = "${toggle "wofi"}";
       audioController = "${terminal} wiremix -m 100 --enforce-max-volume -v output";
-      createDevShell = "cp -r ${cfg.flakeDir}/files/dev_shell_flake/* .";
       audioPlayer = "mpv";
       bluetoothCli = "${terminal} bluetui";
       calculator = "${terminal} qalc -s autocalc";
       collectGarbage = "${system_utils} collect_garbage";
+      colorPicker = "${toggle "hyprpicker"} -a";
+      createDevShell = "cp -r ${cfg.flakeDir}/files/dev_shell_flake/ .";
       createZip = "${yazi_utils} create_zip";
       decreaseBrightness = "${system_utils} change_brightness -5";
       decreaseVolume = "${system_utils} change_volume -5";
@@ -43,7 +44,6 @@ in {
       systemInfo = "${terminal} --hold fastfetch";
       systemMonitor = "${terminal} btm -e";
       takeScreenshot = "${screenshot_utils} screenshot";
-      colorPicker = "${toggle "hyprpicker"} -a";
       toggleGameMode = "${system_utils} toggle_gamemode";
       toggleMicMute = "${system_utils} toggle_mic_mute";
       toggleMute = "${system_utils} toggle_mute";
