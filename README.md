@@ -8,13 +8,21 @@
 
 1. Download Nix OS [minimal ISO](https://nixos.org/download).
 
-2. Boot it and run:
+2. Flash it to a USB drive:
+
+```bash
+sudo dd if=<path_to_nix_iso> of=<path_to_usb_drive> status=progress
+```
+
+> **Note** You can find the USB drive by using the command `lsblk`.
+
+3. Boot it and run:
 
 ```bash
 sh -c 'bash <(curl -s https://codeberg.org/supersas/nixos-config/raw/branch/main/files/installation/install.sh) <hostname> <partition_name>'
 ```
 
-> **Note** Replace `<hostname>` and `<partition_name>` with your preferred values, you can list partitions with `lsblk`.
+> **Note** Replace `<hostname>` and `<partition_name>` with your preferred values.
 
 4. Reboot after installation:
 
