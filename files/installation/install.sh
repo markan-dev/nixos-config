@@ -10,8 +10,7 @@ install() {
     host_name="$1"
     partition_name="$2"
 
-    nix shell nixpkgs#disko
-    sudo disko --experimental-features "nix-command flakes" --mode disko --flake "$flake" --disk main "$partition_name"
+    sudo nix run github:nix-community/disko -- --mode disko --flake "$flake" --disk main "$partition_name"
     sudo nixos-install --experimental-features "nix-command flakes pipe-operators" --no-channel-copy --no-root-password --flake "$flake"
 }
 
