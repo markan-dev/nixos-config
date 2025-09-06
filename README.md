@@ -29,15 +29,15 @@ reboot
 - **Username**: `maro`
 - **Password**: `maro`
 
-6. Open a **terminal** - `SUPER + 3` and set your password:
+6. Open a **terminal** (`SUPER + 3`), and set your password:
 
 ```bash
 passwd $USER
 ```
 
-7. Open **Element Desktop** - `SUPER + 4`, log in, then go to: **Settings > Apperance > Theme** and set it to `custom-theme`
+7. Open **Element Desktop** (`SUPER + 4`), log in, then go to: **Settings > Apperance > Theme** and set it to `custom-theme`
 
-8. Optionally generate a **SSH key**:
+8. Optionally generate an **SSH key**:
 
 ```bash
 ssh-keygen -t ed25519 -a 100
