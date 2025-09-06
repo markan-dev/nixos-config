@@ -20,7 +20,7 @@ in {
     in {
       inherit flakeDir;
       fontFamily = "JetBrainsMono Nerd Font";
-      wallpaperPath = "${flakeDir}/files/wallpaper.webp";
+      wallpaperPath = "${flakeDir}/files/wallpapers/lake.jpg";
     };
 
     hyprland = {
