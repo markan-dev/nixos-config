@@ -92,7 +92,7 @@ in {
 
           pid=$(hyprctl activewindow | grep pid | awk '{print $2}')
 
-          if [ -n "$pid" ]; then
+          if [ "$pid" ]; then
             kill "$pid"
             show_kill "Killed window with pid: $pid"
           else
@@ -336,7 +336,7 @@ in {
 
           title=$(query_player "previous" "metadata title")
 
-          if [ -n "$title" ]; then
+          if [ "$title" ]; then
             show_player "$title" ${icons.player.previous}
           fi
         }
@@ -346,7 +346,7 @@ in {
 
           title=$(query_player "next" "metadata title")
 
-          if [ -n "$title" ]; then
+          if [ "$title" ]; then
             show_player ${icons.player.next} "$title"
           fi
         }
@@ -387,7 +387,7 @@ in {
           prompt="Take a screenshot"
           options=("output" "window" "region")
           mode=$(printf '%s\n' "''${options[@]}" | wofi --prompt "$prompt" --show dmenu)
-          [ -n "$mode" ] && hyprshot -m "$mode"
+          [ "$mode" ] && hyprshot -m "$mode"
         }
 
         screenshot() {
