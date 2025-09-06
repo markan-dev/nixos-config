@@ -8,7 +8,7 @@ Nixos-config is a nix flake with system configurations organized with custom mod
 
 ### Installation
 
-1. Download Nix OS [minimal ISO](https://nixos.org/download/#minimal-iso-image).
+1. Download Nix OS [minimal ISO](https://nixos.org/download).
 
 2. Then boot it and run:
 
