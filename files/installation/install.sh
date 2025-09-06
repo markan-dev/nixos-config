@@ -1,23 +1,12 @@
 #!/usr/bin/env bash
 
+host_name="$1"
+partition_name="$2"
 
-install() {
-    local flake
-    local host_name
-    local partition
+if [ "$host_name" ] && [ "$partition_name" ]; then
+    sudo mount -o remount,size=20G,noatime /nix/.rw-store
 
-    flake="https://codeberg.org/supersas/nixos-config"
-    host_name="$1"
-    partition="$2"
-
-    sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --option experimental-features "pipe-operators" -m destroy,format,mount "$flake/raw/branch/main/hosts/$host_name/disko-config.nix"
-
-    # sudo nixos-install --option experimental-features "nix-command flakes pipe-operators" --no-channel-copy --no-root-password --flake "git+$flake#$host_name"
-}
-
-
-if [ "$1" ] && [ "$2" ]; then
-    install "$1" "$2"
+    sudo nix --experimental-features 'nix-command flakes' run 'github:nix-community/disko/latest#disko-install' -- --option experimental-features 'flakes pipe-operators' --flake "git+https://codeberg.org/supersas/nixos-config#$host_name" --disk main $partition_name
 else
-    echo "Usage: ./install.sh <host_name> <partition>"
+    echo "Usage: ./install.sh <host_name> <partition_name>"
 fi
