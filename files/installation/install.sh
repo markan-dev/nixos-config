@@ -9,7 +9,7 @@ if [ "$host_name" ] && [ "$partition_name" ]; then
 
     nix shell nixpkgs#disko
     sudo disko --mode disko --option experimental-features "flakes pipe-operators" --flake "$flake" --disk main "$partition_name"
-    sudo nixos-install --no-channel-copy --no-root-password --flake "$flake"
+    sudo nixos-install --experimental-features "flakes pipe-operators" --no-channel-copy --no-root-password --flake "$flake"
 else
     echo "Usage: ./install.sh <host_name> <partition_name>"
 fi
