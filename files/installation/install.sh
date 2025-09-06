@@ -11,7 +11,7 @@ install() {
     partition_name="$2"
 
     sudo nix run github:nix-community/disko -- --mode disko --flake "$flake" --disk main "$partition_name"
-    sudo nixos-install --experimental-features "nix-command flakes pipe-operators" --no-channel-copy --no-root-password --flake "$flake"
+    sudo nixos-install --extra-experimental-features "nix-command flakes pipe-operators" --no-channel-copy --no-root-password --flake "$flake"
 }
 
 
