@@ -49,6 +49,12 @@ passwd $USER
 ssh-keygen -t ed25519 -a 100
 ```
 
+9. Clone this repository to home directory:
+
+```bash
+git clone https://codeberg.org/supersas/nixos-config ~/nixos-config
+```
+
 ## License
 
 This project is licensed under the `MIT` License. See the [LICENSE](LICENSE) file for details.
