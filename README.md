@@ -29,7 +29,9 @@ reboot
 - **Username**: `maro`
 - **Password**: `maro`
 
-5. Set your password:
+5. Open Teminal with `SUPER + 3`
+
+6. Set your password:
 
 ```bash
 passwd $USER
