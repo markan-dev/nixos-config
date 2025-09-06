@@ -28,9 +28,18 @@
         "x86_64-linux"
       ];
 
-      isDir = _: type: type == "directory";
+      getDirNames = dir:
+        dir
+        |> readDir
+        |> nixpkgs.lib.filterAttrs (_: type: type == "directory")
+        |> attrNames;
 
-      mkSystem = name: {
+      mkDiskoConfig = name: {
+        inherit name;
+        value = import ./disko/${name}/disko_config.nix;
+      };
+
+      mkSystemConfig = name: {
         inherit name;
         value = nixpkgs.lib.nixosSystem {
           specialArgs = {inherit inputs;};
@@ -44,10 +53,14 @@
     in {
       nixosConfigurations =
         ./hosts
-        |> readDir
-        |> nixpkgs.lib.filterAttrs isDir
-        |> attrNames
-        |> map mkSystem
+        |> getDirNames
+        |> map mkSystemConfig
+        |> listToAttrs;
+
+      diskoConfigurations =
+        ./disko
+        |> getDirNames
+        |> map mkDiskoConfig
         |> listToAttrs;
 
       devShells = nixpkgs.lib.genAttrs systems (
