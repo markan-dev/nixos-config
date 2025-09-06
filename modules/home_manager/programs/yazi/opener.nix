@@ -49,6 +49,18 @@ in {
           cmd = graphicEditor;
           desc = "Graphic Editor";
         };
+        video_player = {
+          cmd = videoPlayer;
+          desc = "Video Player";
+        };
+        audio_player = {
+          cmd = audioPlayer;
+          desc = "Audio Player";
+        };
+        image_viewer = {
+          cmd = imageViewer;
+          desc = "Image Viewer";
+        };
         git = {
           cmd = gitCli;
           desc = "Lazygit";
@@ -57,7 +69,7 @@ in {
           cmd = terminal;
           desc = "Terminal";
         };
-        zip = {
+        create_zip = {
           cmd = createZip;
           desc = "Create Zip";
         };

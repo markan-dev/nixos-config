@@ -24,9 +24,17 @@ in {
         use = "terminal";
       }
       {
+        mime = "inode/directory";
+        use = [
+          "image_viewer"
+          "audio_player"
+          "video_player"
+        ];
+      }
+      {
         mime = "*";
         use = [
-          "zip"
+          "create_zip"
           "terminal"
           "git"
         ];

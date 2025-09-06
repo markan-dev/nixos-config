@@ -30,7 +30,7 @@ in {
       killActive = "${system_utils} kill_active";
       lockScreen = "pidof hyprlock || hyprlock";
       matrixCli = "element-desktop";
-      musicPlayer = "${terminal} mpv";
+      audioPlayer = "${terminal} mpv";
       networkManager = "${terminal} impala";
       nextTrack = "${system_utils} next_track";
       playPauseTrack = "${system_utils} play_pause_track";
