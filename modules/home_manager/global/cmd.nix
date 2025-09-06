@@ -9,7 +9,7 @@ in {
       inherit terminal;
       appLauncher = "${toggle "wofi"}";
       audioController = "${terminal} wiremix -m 100 --enforce-max-volume -v output";
-      musicPlayer = "rmpc";
+      musicPlayer = "${terminal} rmpc";
       bluetoothCli = "${terminal} bluetui";
       calculator = "${terminal} qalc -s autocalc";
       collectGarbage = "${system_utils} collect_garbage";
