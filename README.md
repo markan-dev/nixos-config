@@ -37,7 +37,7 @@ passwd $USER
 
 7. Open **Element Desktop** - `SUPER + 4`, log in, then go to: **Settings > Apperance > Theme** and set it to `custom-theme`
 
-8. Optionally generate a SSH key:
+8. Optionally generate a **SSH key**:
 
 ```bash
 ssh-keygen -t ed25519 -a 100
