@@ -1,15 +1,23 @@
 #!/usr/bin/env bash
 
-host_name="$1"
-partition_name="$2"
 
-if [ "$host_name" ] && [ "$partition_name" ]; then
+install() {
     local flake
+    local host_name
+    local partition_name
+
     flake="git+https://codeberg.org/supersas/nixos-config#$host_name"
+    host_name="$1"
+    partition_name="$2"
 
     nix shell nixpkgs#disko
     sudo disko --mode disko --flake "$flake" --disk main "$partition_name"
-    sudo nixos-install --experimental-features "nix-command flakes pipe-operators" --no-channel-copy --no-root-password --flake "$flake"
+    sudo nixos-install --extra-experimental-features "nix-command flakes pipe-operators" --no-channel-copy --no-root-password --flake "$flake"
+}
+
+
+if [ "$1" ] && [ "$2" ]; then
+    install "$1" "$2"
 else
     echo "Usage: ./install.sh <host_name> <partition_name>"
 fi
