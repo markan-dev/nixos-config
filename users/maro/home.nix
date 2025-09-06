@@ -70,22 +70,31 @@ in {
           "78272b6fa58f4a1abaac99321d503a20@proton.me" = {
             urlId = "proton-pass";
             pin = true;
+            privateMode = true;
           };
           "uBlock0@raymondhill.net" = {
             urlId = "ublock-origin";
             pin = true;
+            privateMode = true;
           };
           "7esoorv3@alefvanoon.anonaddy.me" = {
             urlId = "libredirect";
             pin = true;
+            privateMode = true;
           };
           "CanvasBlocker@kkapsner.de" = {
             urlId = "canvasblocker";
             pin = true;
+            privateMode = true;
           };
           "2.0@disconnect.me" = {
             urlId = "disconnect";
             pin = true;
+            privateMode = true;
+          };
+          "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = {
+            urlId = "vimium-ff";
+            privateMode = true;
           };
         };
 

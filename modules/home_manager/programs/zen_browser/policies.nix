@@ -34,11 +34,12 @@ in {
           _: {
             urlId,
             pin ? false,
+            privateMode ? false,
           }:
             {
               install_url = "https://addons.mozilla.org/en-US/firefox/downloads/latest/${urlId}/latest.xpi";
               installation_mode = "force_installed";
-              private_browsing = true;
+              private_browsing = privateMode;
             }
             // lib.optionalAttrs pin {
               default_area = "navbar";
