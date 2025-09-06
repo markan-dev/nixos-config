@@ -4,20 +4,20 @@
 install() {
     local flake
     local host_name
-    local partition_name
+    local partition
 
     host_name="$1"
-    partition_name="$2"
-    flake="git+https://codeberg.org/supersas/nixos-config#$host_name"
+    partition="$2"
+    flake="git+https://codeberg.org/supersas/nixos-config"
 
-    sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --option experimental-features "pipe-operators" -m destroy,format,mount -f "$flake"
+    sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --option experimental-features "pipe-operators" -m destroy,format,mount "$flake/raw/branch/main/hosts/$host_name/disko_config.nix"
 
-    # sudo nixos-install --option experimental-features "nix-command flakes pipe-operators" --no-channel-copy --no-root-password --flake "$flake"
+    # sudo nixos-install --option experimental-features "nix-command flakes pipe-operators" --no-channel-copy --no-root-password --flake "$flake#$host_name"
 }
 
 
 if [ "$1" ] && [ "$2" ]; then
     install "$1" "$2"
 else
-    echo "Usage: ./install.sh <host_name> <partition_name>"
+    echo "Usage: ./install.sh <host_name> <partition>"
 fi
