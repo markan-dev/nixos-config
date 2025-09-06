@@ -8,13 +8,31 @@ Nixos-config is a nix flake with system configurations organized with custom mod
 
 ### Installation
 
-Download Nix OS minimal ISO.
+1. Download Nix OS [minimal ISO](https://nixos.org/download/#minimal-iso-image).
 
-Then boot it and run:
+2. Then boot it and run:
 
 ```bash
-sudo mount -o remount,size=20G,noatime /nix/.rw-store
-sudo nix --experimental-features 'nix-command flakes' run 'github:nix-community/disko/latest#disko-install' -- --option experimental-features 'flakes pipe-operators' --flake 'git+https://codeberg.org/supersas/nixos-config' --disk main <partition_name>
+sh -c 'bash <(curl -s https://codeberg.org/supersas/nixos-config/raw/branch/main/files/installation/install.sh) <partition_name>'
+```
+
+> **Note** Replace `<partition_name>` with your system partition name, you can list them with `lsblk`.
+
+3. Reboot after installation:
+
+```bash
+reboot
+```
+
+4. Log in:
+
+- **Username**: `maro`
+- **Password**: `maro`
+
+5. Set your password:
+
+```bash
+passwd $USER
 ```
 
 ## License
