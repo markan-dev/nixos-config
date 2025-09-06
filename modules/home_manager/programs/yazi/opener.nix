@@ -61,17 +61,17 @@ in {
           cmd = imageViewer;
           desc = "Image Viewer";
         };
-        git = {
-          cmd = gitCli;
-          desc = "Lazygit";
-        };
         terminal = {
           cmd = terminal;
           desc = "Terminal";
         };
+        git_cli = {
+          cmd = gitCli;
+          desc = "Git CLI";
+        };
         create_zip = {
           cmd = createZip;
-          desc = "Create Zip";
+          desc = "Create ZIP";
         };
         execute = {
           cmd = "";
