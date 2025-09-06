@@ -16,7 +16,7 @@ in {
       xdg.desktopEntries = with cmd;
         mapAttrs mkDesktopEntry {
           "documentViewer" = documentViewer;
-          "audioPlayer" = audioPlayer;
+          "musicPlayer" = musicPlayer;
           "videoPlayer" = videoPlayer;
           "editor" = editor;
           "fileExplorer" = fileExplorer;
@@ -28,7 +28,7 @@ in {
         enable = true;
         defaultApplications = {
           "application/pdf" = "documentViewer.desktop";
-          "audio/*" = "audioPlayer.desktop";
+          "audio/*" = "musicPlayer.desktop";
           "video/*" = "videoPlayer.desktop";
           "image/*" = "imageViewer.desktop";
           "text/*" = "editor.desktop";

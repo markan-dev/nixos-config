@@ -21,7 +21,9 @@ in {
       impala
       libqalculate
       libreoffice-fresh
+      mpd
       nano
+      rmpc
       wiremix
       wl-clip-persist
       zathura
