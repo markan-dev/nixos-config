@@ -2,7 +2,7 @@
 
 ## Overview
 
-Nixos-config is a nix flake with system configurations organized with custom modules.
+Nixos-config is a nix flake with system configurations organized with modules.
 
 ### Structure
 
