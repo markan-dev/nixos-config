@@ -13,10 +13,10 @@ Nixos-config is a nix flake with system configurations organized with custom mod
 2. Then boot it and run:
 
 ```bash
-sh -c 'bash <(curl -s https://codeberg.org/supersas/nixos-config/raw/branch/main/files/installation/install.sh) <partition_name>'
+sh -c 'bash <(curl -s https://codeberg.org/supersas/nixos-config/raw/branch/main/files/installation/install.sh) <hostname> <partition_name>'
 ```
 
-> **Note** Replace `<partition_name>` with your system partition name, you can list them with `lsblk`.
+> **Note** Replace `<hostname>` `<partition_name>` with your preffered values, you can list partitions with `lsblk`.
 
 3. Reboot after installation:
 
