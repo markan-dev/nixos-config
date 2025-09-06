@@ -34,8 +34,8 @@ in {
       {
         mime = "*";
         use = [
-          "terminal"
           "git_cli"
+          "terminal"
           "create_zip"
         ];
       }
