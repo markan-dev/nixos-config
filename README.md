@@ -1,10 +1,8 @@
-# Nixos-config
+# Nixos Config
 
 ## Overview
 
-Nixos-config is a nix flake with system configuration organized with modules.
-
-### Structure
+**Nixos Config** is a **Nix flake** with system configuration organized with modules.
 
 ### Installation
 
@@ -16,7 +14,7 @@ Nixos-config is a nix flake with system configuration organized with modules.
 sh -c 'bash <(curl -s https://codeberg.org/supersas/nixos-config/raw/branch/main/files/installation/install.sh) <hostname> <partition_name>'
 ```
 
-> **Note** Replace `<hostname>` `<partition_name>` with your preffered values, you can list partitions with `lsblk`.
+> **Note** Replace `<hostname>` and `<partition_name>` with your preferred values, you can list partitions with `lsblk`.
 
 4. Reboot after installation:
 
@@ -35,7 +33,7 @@ reboot
 passwd $USER
 ```
 
-7. Open **Element Desktop** (`SUPER + 4`), log in, then go to: **Settings > Apperance > Theme** and set it to `custom-theme`
+7. Open **Element Desktop** (`SUPER + 4`), log in, then go to: **Settings > Apperance > Theme** and set it to `custom-theme`.
 
 8. Optionally generate an **SSH key**:
 
