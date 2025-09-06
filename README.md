@@ -24,7 +24,7 @@ sh -c 'bash <(curl -s https://codeberg.org/supersas/nixos-config/raw/branch/main
 
 > **Note** Replace `<hostname>` and `<partition_name>` with your preferred values. See available hosts [here](hosts).
 
-4. Reboot after installation:
+4. Reboot the system after installation:
 
 ```bash
 reboot
