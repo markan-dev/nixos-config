@@ -8,8 +8,8 @@ if [ "$host_name" ] && [ "$partition_name" ]; then
     flake="git+https://codeberg.org/supersas/nixos-config#$host_name"
 
     nix shell nixpkgs#disko
-    sudo disko --mode disko --option experimental-features "nix-command flakes" --flake "$flake" --disk main "$partition_name"
-    sudo nixos-install --experimental-features "flakes pipe-operators" --no-channel-copy --no-root-password --flake "$flake"
+    sudo disko --mode disko --flake "$flake" --disk main "$partition_name"
+    sudo nixos-install --experimental-features "nix-command flakes pipe-operators" --no-channel-copy --no-root-password --flake "$flake"
 else
     echo "Usage: ./install.sh <host_name> <partition_name>"
 fi
