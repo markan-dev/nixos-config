@@ -11,7 +11,7 @@ install() {
     flake="git+https://codeberg.org/supersas/nixos-config#$host_name"
 
     sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko -- --mode disko --flake "$flake" --disk main "$partition_name"
-    sudo nixos-install --option experimental-features "nix-command flakes pipe-operators" --no-channel-copy --no-root-password --flake "$flake"
+    # sudo nixos-install --option experimental-features "nix-command flakes pipe-operators" --no-channel-copy --no-root-password --flake "$flake"
 }
 
 
