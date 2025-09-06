@@ -4,7 +4,6 @@
   ...
 }: let
   cfg = config.custom.programs.waybar;
-  hyprland_cfg = config.wayland.windowManager.hyprland;
 in {
   options.custom.programs.waybar = {
     enable = lib.mkEnableOption "waybar";
@@ -17,7 +16,7 @@ in {
 
   config = lib.mkIf cfg.enable {
     programs.waybar.enable = true;
-    wayland.windowManager.hyprland.settings.exec-once = lib.mkIf hyprland_cfg.enable [
+    wayland.windowManager.hyprland.settings.exec-once = [
       "waybar"
     ];
   };

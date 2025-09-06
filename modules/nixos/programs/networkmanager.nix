@@ -10,14 +10,14 @@ in {
     iwd = lib.mkOption {default = false;};
   };
 
-  config =
-    lib.mkIf cfg.enable {
-      networking.networkmanager.enable = true;
-    }
-    // lib.mkIf cfg.iwd {
-      networking = {
+  config = lib.mkIf cfg.enable {
+    networking =
+      {
+        networkmanager.enable = true;
+      }
+      // lib.optionalAttrs cfg.iwd {
         wireless.iwd.enable = true;
         networkmanager.wifi.backend = "iwd";
       };
-    };
+  };
 }

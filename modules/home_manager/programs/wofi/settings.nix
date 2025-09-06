@@ -4,7 +4,6 @@
   ...
 }: let
   cfg = config.custom.programs.wofi;
-  hyprland_cfg = config.wayland.windowManager.hyprland;
 in {
   config = lib.mkIf cfg.enable {
     programs.wofi.settings = {
@@ -20,11 +19,10 @@ in {
       prompt = "Run";
     };
 
-    wayland.windowManager.hyprland.settings.windowrule = with config.colorScheme.palette;
-      lib.mkIf hyprland_cfg.enable [
-        "bordercolor rgb(${base04}), class:^(wofi)$"
-        "stayfocused, class:^(wofi)$"
-        "animation gnomed, class:^(wofi)$"
-      ];
+    wayland.windowManager.hyprland.settings.windowrule = with config.colorScheme.palette; [
+      "bordercolor rgb(${base04}), class:^(wofi)$"
+      "stayfocused, class:^(wofi)$"
+      "animation gnomed, class:^(wofi)$"
+    ];
   };
 }
