@@ -22,7 +22,7 @@ sudo dd if=<path_to_nix_iso> of=<path_to_usb_drive> status=progress
 sh -c 'bash <(curl -s https://codeberg.org/supersas/nixos-config/raw/branch/main/files/installation/install.sh) <hostname> <partition_name>'
 ```
 
-> **Note** Replace `<hostname>` and `<partition_name>` with your preferred values.
+> **Note** Replace `<hostname>` and `<partition_name>` with your preferred values. See available hosts [here](hosts).
 
 4. Reboot after installation:
 
