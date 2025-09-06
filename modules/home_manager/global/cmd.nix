@@ -9,7 +9,6 @@ in {
       inherit terminal;
       appLauncher = "${toggle "wofi"}";
       audioController = "${terminal} wiremix -m 100 --enforce-max-volume -v output";
-      musicPlayer = "${terminal} rmpc";
       bluetoothCli = "${terminal} bluetui";
       calculator = "${terminal} qalc -s autocalc";
       collectGarbage = "${system_utils} collect_garbage";
@@ -31,6 +30,7 @@ in {
       killActive = "${system_utils} kill_active";
       lockScreen = "pidof hyprlock || hyprlock";
       matrixCli = "element-desktop";
+      musicPlayer = "${terminal} mpv";
       networkManager = "${terminal} impala";
       nextTrack = "${system_utils} next_track";
       playPauseTrack = "${system_utils} play_pause_track";
