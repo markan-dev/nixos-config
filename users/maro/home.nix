@@ -10,6 +10,7 @@ in {
 
   home.packages = with pkgs; [
     android-studio
+    nerd-fonts.jetbrains-mono
   ];
 
   custom = {
@@ -23,41 +24,33 @@ in {
       wallpaperPath = "${flakeDir}/files/wallpapers/watchtower.jpg";
     };
 
-    hyprland = {
-      enable = true;
-
-      binds = {
-        enable = true;
-        vimMode = true;
-      };
-
-      autostartApps = with cfg.cmd; {
-        "1" = workEditor;
-        "2" = webBrowser;
-        "3" = terminal;
-        "4" = matrixCli;
-      };
-
-      input = {
-        layout = "pl";
-        options = "caps:escape";
-        disableTouchpadWhileTyping = false;
-      };
-    };
-
     userDirs = [
       "Work"
       "School"
     ];
 
-    pointerCursor = {
-      enable = true;
-      name = "Bibata-Modern-Ice";
-    };
-
     programs = {
+      hyprland = {
+        binds = {
+          enable = true;
+          vimMode = true;
+        };
+
+        autostartApps = with cfg.cmd; {
+          "1" = workEditor;
+          "2" = webBrowser;
+          "3" = terminal;
+          "4" = matrixCli;
+        };
+
+        input = {
+          layout = "pl";
+          options = "caps:escape";
+          disableTouchpadWhileTyping = false;
+        };
+      };
+
       zen-browser = {
-        enable = true;
         clearCookies = true;
         defaultSearchEngine = "Startpage";
 
@@ -121,14 +114,11 @@ in {
       };
 
       git = {
-        enable = true;
         email = "marek.kandulski@proton.me";
         username = "supersas";
       };
 
       yazi = {
-        enable = true;
-
         goToBinds = {
           f = {
             dir = cfg.flakeDir;

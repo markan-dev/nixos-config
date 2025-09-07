@@ -1,12 +1,10 @@
 {
   lib,
   config,
-  osConfig,
   ...
 }: let
   cfg = config.custom.programs.waybar;
   cmd = config.custom.global.cmd;
-  battery = osConfig.custom.battery;
 in {
   config = lib.mkIf cfg.enable {
     programs.waybar.settings = {
@@ -94,8 +92,8 @@ in {
         };
 
         battery = {
-          states.critical = battery.criticalCapacity;
-          full-at = battery.maxCapacity;
+          states.critical = 10;
+          full-at = cfg.batteryMaxCapacity;
           format = "{icon}  {capacity}%";
           format-charging = "{icon}󱐋  {capacity}%";
           format-critical = "󰂎!";

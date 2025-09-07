@@ -9,7 +9,7 @@ in {
   options.custom.pointerCursor = {
     enable = lib.mkEnableOption "pointerCursor";
     package = lib.mkOption {default = pkgs.bibata-cursors;};
-    name = lib.mkOption {};
+    name = lib.mkOption {default = "Bibata-Modern-Ice";};
   };
 
   config = lib.mkIf cfg.enable {

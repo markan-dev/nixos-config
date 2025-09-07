@@ -4,7 +4,8 @@
   osConfig,
   ...
 }: let
-  cfg = config.custom.hyprland // osConfig.custom.hyprland;
+  cfg = config.custom.programs.hyprland;
+  osCfg = osConfig.custom.programs.hyprland;
   global = config.custom.global;
   mkWorkspaceMonitor = id: output: "${id}, monitor:${output}";
   mkWorkspaceMonitors = monitors: lib.mapAttrsToList mkWorkspaceMonitor monitors;
@@ -15,8 +16,8 @@ in {
       cursor.no_hardware_cursors = true;
       ecosystem.no_update_news = true;
       master.new_status = "master";
-      monitorv2 = cfg.monitors;
-      workspace = mkWorkspaceMonitors cfg.workspaceMonitors;
+      monitorv2 = osCfg.monitors;
+      workspace = mkWorkspaceMonitors osCfg.workspaceMonitors;
 
       general = {
         "col.active_border" = "rgb(${base0D})";

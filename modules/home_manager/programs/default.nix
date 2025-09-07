@@ -4,6 +4,7 @@
     ./fastfetch.nix
     ./fish.nix
     ./git.nix
+    ./hyprland
     ./hyprlock.nix
     ./hyprpicker.nix
     ./kitty.nix

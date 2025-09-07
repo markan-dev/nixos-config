@@ -7,7 +7,7 @@
 in {
   options.custom.programs.yazi = {
     enable = lib.mkEnableOption "yazi";
-    goToBinds = lib.mkOption {};
+    goToBinds = lib.mkOption {default = {};};
   };
 
   imports = [

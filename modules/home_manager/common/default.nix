@@ -41,12 +41,15 @@ in {
       darkTheme.enable = true;
       defaultApps.enable = true;
       nixBuildCores = 0;
+      pointerCursor.enable = true;
       shellAliases.enable = true;
 
       programs = {
         element-desktop.enable = true;
         fastfetch.enable = true;
         fish.enable = true;
+        git.enable = true;
+        hyprland.enable = true;
         hyprlock.enable = true;
         hyprpicker.enable = true;
         kitty.enable = true;
@@ -55,7 +58,9 @@ in {
         termfilechooser.enable = true;
         waybar.enable = true;
         wofi.enable = true;
+        yazi.enable = true;
         zed-editor.enable = true;
+        zen-browser.enable = true;
       };
 
       services = {

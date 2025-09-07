@@ -3,16 +3,16 @@
   config,
   ...
 }: let
-  cfg = config.custom.hyprland;
+  cfg = config.custom.programs.hyprland;
 in {
-  options.custom.hyprland = {
+  options.custom.programs.hyprland = {
     enable = lib.mkEnableOption "hyprland";
     autostartApps = lib.mkOption {default = {};};
     defaultWorkspace = lib.mkOption {default = 1;};
     screenshotDir = lib.mkOption {default = "${config.home.homeDirectory}/Pictures/screenshots";};
 
     input = {
-      layout = lib.mkOption {};
+      layout = lib.mkOption {default = "en";};
       repeat = {
         delay = lib.mkOption {
           default = 200;

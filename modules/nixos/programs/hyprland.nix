@@ -7,6 +7,8 @@
 in {
   options.custom.programs.hyprland = {
     enable = lib.mkEnableOption "hyprland";
+    monitors = lib.mkOption {default = {};};
+    workspaceMonitors = lib.mkOption {default = {};};
   };
 
   config.programs.hyprland = lib.mkIf cfg.enable {

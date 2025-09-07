@@ -7,8 +7,8 @@
 in {
   options.custom.programs.git = {
     enable = lib.mkEnableOption "git";
-    username = lib.mkOption {};
-    email = lib.mkOption {};
+    username = lib.mkOption {default = "";};
+    email = lib.mkOption {default = "";};
   };
 
   config = lib.mkIf cfg.enable {

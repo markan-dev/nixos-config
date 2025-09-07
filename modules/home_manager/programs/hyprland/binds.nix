@@ -3,7 +3,7 @@
   config,
   ...
 }: let
-  cfg = config.custom.hyprland.binds;
+  cfg = config.custom.programs.hyprland.binds;
   cmd = config.custom.global.cmd;
   directionKeys =
     if cfg.vimMode

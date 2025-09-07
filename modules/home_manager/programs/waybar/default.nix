@@ -7,6 +7,7 @@
 in {
   options.custom.programs.waybar = {
     enable = lib.mkEnableOption "waybar";
+    batteryMaxCapacity = lib.mkOption {default = 100;};
   };
 
   imports = [

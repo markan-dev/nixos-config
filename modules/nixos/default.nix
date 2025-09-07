@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }: let
   cfg = config.custom;
@@ -9,17 +10,6 @@ in {
     hostName = lib.mkOption {};
     timeZone = lib.mkOption {};
     unfreePackages = lib.mkOption {default = [];};
-
-    hyprland = {
-      monitors = lib.mkOption {};
-      workspaceMonitors = lib.mkOption {};
-    };
-
-    battery = {
-      criticalCapacity = lib.mkOption {default = 10;};
-      maxCapacity = lib.mkOption {default = 100;};
-      names = lib.mkOption {default = [];};
-    };
   };
 
   imports = [
@@ -37,5 +27,23 @@ in {
     system.stateVersion = "25.05";
 
     nixpkgs.config.allowUnfreePredicate = pkg: elem (lib.getName pkg) cfg.unfreePackages;
+
+    environment.sessionVariables = {
+      NIXOS_OZONE_WL = 1;
+    };
+
+    fonts.packages = with pkgs; [
+      liberation_ttf
+      noto-fonts
+    ];
+
+    nix.settings = {
+      experimental-features = [
+        "nix-command"
+        "flakes"
+        "pipe-operators"
+      ];
+      auto-optimise-store = true;
+    };
   };
 }
