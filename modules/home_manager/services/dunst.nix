@@ -50,6 +50,10 @@ in {
             progress_bar_max_width = width - 4 * global.gap;
             show_indicators = false;
             stack_duplicates = false;
+            mouse_left_click = [
+              "do_action"
+              "remove_current"
+            ];
           };
 
           urgency_low = {
