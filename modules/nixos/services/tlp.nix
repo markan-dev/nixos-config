@@ -31,7 +31,6 @@ in {
           createBatteryTresholds = {
             names,
             maxCapacity,
-            ...
           }:
             names
             |> map (createBatteryTreshold maxCapacity)
@@ -54,9 +53,7 @@ in {
             RESTORE_THRESHOLDS_ON_BAT = 1;
           }
           // mkOptimizations cfg.optimizations
-          // lib.optionalAttrs cfg.battery.enable (
-            createBatteryTresholds cfg.battery
-          );
+          // createBatteryTresholds cfg.battery;
       };
     };
   };
