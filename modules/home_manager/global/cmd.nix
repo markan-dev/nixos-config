@@ -37,7 +37,7 @@ in {
       rebuild = "${system_utils} rebuild";
       reload = "${system_utils} reload";
       reveal = "${yazi_utils} reveal";
-      screenshotMenu = "${home_utils} menu";
+      screenshotMenu = "${home_utils} screenshot_menu";
       stopTrack = "${player_utils} stop";
       sudoEditor = "sudo ${terminal} nano";
       systemInfo = "${terminal} --hold fastfetch";

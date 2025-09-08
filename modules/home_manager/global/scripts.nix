@@ -489,9 +489,9 @@ in {
       export = [
         "kill_active"
         "lock_screen"
-        "menu"
         "pick_color"
         "screenshot"
+        "screenshot_menu"
       ];
 
       deps = with pkgs; [
