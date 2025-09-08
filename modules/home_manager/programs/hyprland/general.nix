@@ -27,7 +27,7 @@ in {
       workspace = mkWorkspaceMonitors osCfg.workspaceMonitors;
 
       general = {
-        "col.active_border" = "rgb(${base0D}) rgb(${base0E}) 45deg";
+        "col.active_border" = "rgb(${base0D}) rgb(${base0E}) 90deg";
         "col.inactive_border" = "rgb(${base04})";
         gaps_in = toString (global.gap / 2);
         gaps_out = let
