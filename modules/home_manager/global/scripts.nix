@@ -71,6 +71,9 @@ in {
 
     system_utils = let
       rebuild = "sudo nixos-rebuild switch --show-trace --flake ${cfg.flakeDir}";
+
+      mkGamemodeArgs = args:
+        args |> map (arg: "keyword ${arg};\\") |> lib.concatLines;
     in {
       text = ''
         show_system() {
@@ -124,19 +127,21 @@ in {
           local gamemode
           local message
 
-          gamemode=$(hyprctl getoption animations:enabled | awk 'NR==1{print $2}'
-          )
+          gamemode=$(hyprctl getoption animations:enabled \
+            | awk 'NR==1{print $2}')
+
           if [ "$gamemode" = 1 ]; then
-            hyprctl --batch "\
-            keyword animations:enabled 0;\
-            keyword animation borderangle,0; \
-            keyword decoration:shadow:enabled 0;\
-            keyword decoration:blur:enabled 0;\
-            keyword decoration:fullscreen_opacity 1;\
-            keyword general:gaps_in 0;\
-            keyword general:gaps_out 0;\
-            keyword general:border_size 1;\
-            keyword decoration:rounding 0"
+            hyprctl --batch "${
+          mkGamemodeArgs [
+            "animations:enabled 0"
+            "decoration:shadow:enabled 0"
+            "decoration:blur:enabled 0"
+            "general:gaps_in 0"
+            "general:gaps_out 0"
+            "general:border_size 1"
+            "decoration:rounding 0"
+          ]
+        }"
             pkill waybar
             message="enabled"
           else
