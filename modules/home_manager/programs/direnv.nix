@@ -15,7 +15,8 @@ in {
       enable = true;
       silent = true;
       nix-direnv.enable = true;
-      config.whitelist.prefix = cfg.whitelist;
+      config.whitelist.prefix =
+        map (dir: "${config.home.homeDirectory}/${dir}") cfg.whitelist;
     };
   };
 }
