@@ -26,7 +26,7 @@ in {
       imageViewer = "feh -d -.";
       increaseBrightness = "${brightness_utils} change 5";
       increaseVolume = "${audio_utils} change 5";
-      killActive = "${kill_utils} kill_active";
+      killActive = "${home_utils} kill_active";
       lockScreen = "${home_utils} lock_screen";
       matrixCli = "element-desktop";
       audioPlayer = "${terminal} mpv";

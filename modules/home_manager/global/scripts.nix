@@ -440,7 +440,7 @@ in {
         ];
       };
 
-    kill_utils = {
+    home_utils = {
       text = ''
         show_kill() {
           notify-send -u normal -c kill "Kill" "$1"
@@ -458,15 +458,7 @@ in {
             show_kill "There is no window to kill"
           fi
         }
-      '';
 
-      export = [
-        "kill_active"
-      ];
-    };
-
-    home_utils = {
-      text = ''
         screenshot_menu() {
           local prompt
           local options
@@ -495,6 +487,7 @@ in {
       '';
 
       export = [
+        "kill_active"
         "lock_screen"
         "menu"
         "pick_color"
