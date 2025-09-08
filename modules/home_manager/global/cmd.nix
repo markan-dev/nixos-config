@@ -3,20 +3,19 @@
 in {
   custom.global.cmd = let
     terminal = "kitty";
-    toggle = program: "pkill ${program} || ${program}";
   in
     with cfg.scripts; {
       inherit terminal;
-      appLauncher = "${toggle "wofi"}";
+      appLauncher = "${utils} toggle wofi";
       audioController = "${terminal} wiremix -m 100 --enforce-max-volume -v output";
       bluetoothCli = "${terminal} bluetui";
       calculator = "${terminal} qalc -s autocalc";
       collectGarbage = "${system_utils} collect_garbage";
-      colorPicker = "${toggle "hyprpicker"} -a";
-      createDevShell = "cp -rT ${cfg.flakeDir}/files/dev_shell_flake/ .";
+      colorPicker = "${system_utils} pick_color";
+      createDevShell = "";
       createZip = "${yazi_utils} create_zip";
-      decreaseBrightness = "${system_utils} change_brightness -5";
-      decreaseVolume = "${system_utils} change_volume -5";
+      decreaseBrightness = "${brightness_utils} change -5";
+      decreaseVolume = "${audio_utils} change -5";
       defaultAppOpener = "handlr open";
       diskUsageAnalyzer = "${terminal} dua i /";
       documentViewer = "zathura";
@@ -25,29 +24,29 @@ in {
       gitCli = "${terminal} lazygit";
       graphicEditor = "gimp";
       imageViewer = "feh -d -.";
-      increaseBrightness = "${system_utils} change_brightness 5";
-      increaseVolume = "${system_utils} change_volume 5";
-      killActive = "${system_utils} kill_active";
-      lockScreen = "pidof hyprlock || hyprlock";
+      increaseBrightness = "${brightness_utils} change 5";
+      increaseVolume = "${audio_utils} change 5";
+      killActive = "${kill_utils} kill_active";
+      lockScreen = "${system_utils} lock_screen";
       matrixCli = "element-desktop";
       audioPlayer = "${terminal} mpv";
       networkManager = "${terminal} impala";
-      nextTrack = "${system_utils} next_track";
-      playPauseTrack = "${system_utils} play_pause_track";
-      previousTrack = "${system_utils} previous_track";
+      nextTrack = "${player_utils} next";
+      playPauseTrack = "${player_utils} play_pause";
+      previousTrack = "${player_utils} previous";
       rebuild = "${system_utils} rebuild";
       reload = "${system_utils} reload";
       reveal = "${yazi_utils} reveal";
       screenshotMenu = "${screenshot_utils} menu";
-      stopTrack = "${system_utils} stop_track";
+      stopTrack = "${player_utils} stop";
       sudoEditor = "sudo ${terminal} nano";
       systemInfo = "${terminal} --hold fastfetch";
       systemMonitor = "${terminal} btm -e";
       takeScreenshot = "${screenshot_utils} screenshot";
       toggleGameMode = "${system_utils} toggle_gamemode";
-      toggleMicMute = "${system_utils} toggle_mic_mute";
-      toggleMute = "${system_utils} toggle_mute";
-      toggleNightLight = "${toggle "hyprsunset"} -t 3000";
+      toggleMicMute = "${audio_utils} toggle_mic_mute";
+      toggleMute = "${audio_utils} toggle_mute";
+      toggleNightLight = "${utils} toggle hyprsunset -t 3000";
       upgrade = "${system_utils} upgrade";
       videoPlayer = "mpv";
       webBrowser = "zen";

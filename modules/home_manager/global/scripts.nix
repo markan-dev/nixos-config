@@ -6,53 +6,39 @@
 }:
 with builtins; let
   cfg = config.custom.global;
-  mkScript = name: {
-    text,
-    deps ? [],
-    options ? [],
-  }:
-    lib.getExe (
-      pkgs.writeShellApplication {
-        inherit name text;
-        runtimeInputs = deps;
-        bashOptions = options;
-      }
-    );
-  mkScripts = mapAttrs mkScript;
-  mkFunctionsRunner = functions:
+  utils = cfg.scripts.utils;
+
+  mkScriptExport = functions:
     lib.concatLines (
       [''case "''${1:-}" in'']
       ++ map (name: ''${name}) shift; ${name} "$@" ;;'') functions
       ++ ["esac"]
     );
+
+  mkScript = name: {
+    text,
+    export ? [],
+    deps ? [],
+    options ? [],
+  }:
+    lib.getExe (
+      pkgs.writeShellApplication {
+        inherit name;
+        text = lib.concatLines [
+          text
+          (mkScriptExport export)
+        ];
+        runtimeInputs = deps;
+        bashOptions = options;
+      }
+    );
+  mkScripts = mapAttrs mkScript;
+
   mkIcon = icon: ''"${icon}"'';
-  mkIcons = icons: icons |> map mkIcon |> concatStringsSep " ";
-  icons = {
-    brightness = mkIcons [
-      "    "
-      "    "
-      "    "
-      "    "
-      "    "
-    ];
-    audio = {
-      volume = mkIcons [
-        "   "
-        "    "
-        "      "
-      ];
-      muted = mkIcon "      Muted";
-      mic = mkIcon "   ";
-      micMuted = mkIcon "      Muted";
-    };
-    player = {
-      playing = mkIcon "   Playing";
-      paused = mkIcon "   Paused";
-      previous = mkIcon "     Previous";
-      next = mkIcon "     Next";
-      stopped = mkIcon "   Stopped";
-    };
-  };
+  mkIcons = mapAttrs (_: v:
+    if isList v
+    then v |> map mkIcon |> concatStringsSep " "
+    else mkIcon v);
 in {
   custom.global.scripts = mkScripts {
     yazi_utils = with cfg.cmd; {
@@ -71,35 +57,22 @@ in {
           cd "$dir" || exit
           ${terminal} -T "Creating zip archive" zip -r "$file_name.zip" "$file_name"
         }
-
-        ${mkFunctionsRunner [
-          "create_zip"
-          "reveal"
-        ]}
       '';
-      deps = with pkgs; [zip];
+
+      export = [
+        "create_zip"
+        "reveal"
+      ];
+
+      deps = with pkgs; [
+        zip
+      ];
     };
+
     system_utils = let
       rebuild = "sudo nixos-rebuild switch --show-trace --flake ${cfg.flakeDir}";
     in {
       text = ''
-        show_kill() {
-          notify-send -u normal -c kill "Kill" "$1"
-        }
-
-        kill_active() {
-          local pid
-
-          pid=$(hyprctl activewindow | grep pid | awk '{print $2}')
-
-          if [ "$pid" ]; then
-            kill "$pid"
-            show_kill "Killed window with pid: $pid"
-          else
-            show_kill "There is no window to kill"
-          fi
-        }
-
         show_system() {
           notify-send -u normal -c system "System" "$1"
         }
@@ -110,6 +83,17 @@ in {
           else
             show_system "Garbage collection failed"
           fi
+        }
+
+        lock_screen() {
+          pidof hyprlock || hyprlock
+        }
+
+        pick_color() {
+          local color
+
+          color=$(${utils} toggle hyprpicker -a)
+          [ "$color" ] && ${utils} show "Color saved" "Color copied to clipboard"
         }
 
         rebuild() {
@@ -172,32 +156,117 @@ in {
           fi
           show_gamemode "$message"
         }
+      '';
 
-        show_progress() {
-          local category
-          local label
-          local value
-          local icons
-          local icon_count
-          local index
-          local icon
+      export = [
+        "collect_garbage"
+        "lock_screen"
+        "pick_color"
+        "rebuild"
+        "reload"
+        "toggle_gamemode"
+        "upgrade"
+      ];
 
-          category=$1
-          label=$2
-          value=$3
-          icons=("''${@:4}")
-          icon_count=''${#icons[@]}
-          index=$(( value * icon_count / 100 ))
+      deps = with pkgs; [
+        swaybg
+        waybar
+      ];
+    };
 
-          ((index == icon_count)) && index=$(( icon_count - 1 ))
-          ((value == 0)) && value=1
-
-          icon=''${icons[index]}
-
-          notify-send -u low -c "$category" -h string:x-dunst-stack-tag:overwrite "$icon$label" -h int:value:"$value"
+    audio_utils = let
+      icons = mkIcons {
+        volume = [
+          "   "
+          "    "
+          "      "
+        ];
+        muted = "      Muted";
+        mic = "   ";
+        micMuted = "      Muted";
+      };
+    in {
+      text = ''
+        get_volume() {
+          wpctl get-volume "$1" | awk '{printf("%d", $2 * 100)}'
         }
 
-        change_brightness() {
+        change() {
+          local by
+          local suffix
+          local value
+
+          by=$1
+
+          if ((by < 0)); then
+            suffix="-"
+          else
+            suffix="+"
+          fi
+
+          wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ "''${by/#-}%$suffix"
+          value=$(get_volume @DEFAULT_AUDIO_SINK@)
+          ${utils} show_progress "audio" "$value%" "$value" ${icons.volume}
+        }
+
+        toggle_mic_mute() {
+          local muted
+          local value
+
+          pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+          muted=$(pactl get-source-mute @DEFAULT_SOURCE@ | awk '{print $2}')
+          value=$(get_volume @DEFAULT_AUDIO_SOURCE@)
+
+          if [ "$muted" = "yes" ]; then
+            ${utils} show_progress "audio" "" "$value" ${icons.micMuted}
+          else
+            ${utils} show_progress "audio" "$value%" "$value" ${icons.mic}
+          fi
+        }
+
+        toggle_mute() {
+          local muted
+          local value
+
+          pactl set-sink-mute @DEFAULT_SINK@ toggle
+
+          muted=$(pactl get-sink-mute @DEFAULT_SINK@ | awk '{print $2}')
+          value=$(get_volume @DEFAULT_AUDIO_SINK@)
+
+          if [ "$muted" = "yes" ]; then
+            ${utils} show_progress "audio" "" "$value" ${icons.muted}
+          else
+            ${utils} show_progress "audio" "$value%" "$value" ${icons.volume}
+          fi
+        }
+      '';
+
+      export = [
+        "change"
+        "toggle_mute"
+        "toggle_mic_mute"
+      ];
+
+      deps = with pkgs; [
+        pulseaudio
+        wireplumber
+      ];
+    };
+
+    brightness_utils = let
+      icons = mkIcons {
+        light = [
+          "    "
+          "    "
+          "    "
+          "    "
+          "    "
+        ];
+      };
+    in {
+      text = ''
+        change() {
           local prefix
           local suffix
           local by
@@ -215,168 +284,195 @@ in {
 
           value=$(( ($(brightnessctl g) * 101 - 1) / $(brightnessctl m) ))
 
-          show_progress "brightness" "$value%" "$value" ${icons.brightness}
+          ${utils} show_progress "brightness" "$value%" "$value" ${icons.light}
         }
-
-        get_volume() {
-          wpctl get-volume "$1" | awk '{printf("%d", $2 * 100)}'
-        }
-
-        change_volume() {
-          local by
-          local suffix
-          local value
-
-          by=$1
-
-          if ((by < 0)); then
-            suffix="-"
-          else
-            suffix="+"
-          fi
-
-          wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ "''${by/#-}%$suffix"
-          value=$(get_volume @DEFAULT_AUDIO_SINK@)
-          show_progress "audio" "$value%" "$value" ${icons.audio.volume}
-        }
-
-        toggle_mic_mute() {
-          local muted
-          local value
-
-          pactl set-source-mute @DEFAULT_SOURCE@ toggle
-
-          muted=$(pactl get-source-mute @DEFAULT_SOURCE@ | awk '{print $2}')
-          value=$(get_volume @DEFAULT_AUDIO_SOURCE@)
-
-          if [ "$muted" = "yes" ]; then
-            show_progress "audio" "" "$value" ${icons.audio.micMuted}
-          else
-            show_progress "audio" "$value%" "$value" ${icons.audio.mic}
-          fi
-        }
-
-        toggle_mute() {
-          local muted
-          local value
-
-          pactl set-sink-mute @DEFAULT_SINK@ toggle
-
-          muted=$(pactl get-sink-mute @DEFAULT_SINK@ | awk '{print $2}')
-          value=$(get_volume @DEFAULT_AUDIO_SINK@)
-
-          if [ "$muted" = "yes" ]; then
-            show_progress "audio" "" "$value" ${icons.audio.muted}
-          else
-            show_progress "audio" "$value%" "$value" ${icons.audio.volume}
-          fi
-        }
-
-        show_player() {
-          local message
-          local title
-
-          message=$1
-          title=$2
-
-          notify-send -u low -c "player" -h string:x-dunst-stack-tag:custom "$title" "$message"
-        }
-
-        query_player() {
-          local action
-          local getter
-          local value
-          local count
-          local new_value
-
-          action=$1
-          getter=$2
-          value=$(sh -c "playerctl $getter")
-          count=0
-
-          sh -c "playerctl $action"
-
-          while ((count < 20)); do
-            new_value=$(sh -c "playerctl $getter")
-            if [ "$new_value" != "$value" ]; then
-              echo "$new_value"
-              break
-            fi
-            sleep 0.1
-            count=$((count + 1))
-          done
-        }
-
-        play_pause_track() {
-          local status
-          local title
-
-          status=$(query_player "play-pause" "status")
-          title=$(playerctl metadata title)
-
-          if [ "$status" = "Playing" ]; then
-            show_player "$title" ${icons.player.playing}
-          elif [ "$status" = "Paused" ]; then
-            show_player "$title" ${icons.player.paused}
-          fi
-        }
-
-        stop_track() {
-          local status
-
-          status=$(playerctl status)
-
-          [ "$status" = "Playing" ] || exit
-          playerctl stop
-          show_player "" ${icons.player.stopped}
-        }
-
-        previous_track() {
-          local title
-
-          title=$(query_player "previous" "metadata title")
-
-          if [ "$title" ]; then
-            show_player "$title" ${icons.player.previous}
-          fi
-        }
-
-        next_track() {
-          local title
-
-          title=$(query_player "next" "metadata title")
-
-          if [ "$title" ]; then
-            show_player ${icons.player.next} "$title"
-          fi
-        }
-
-        ${mkFunctionsRunner [
-          "change_brightness"
-          "change_volume"
-          "collect_garbage"
-          "kill_active"
-          "next_track"
-          "play_pause_track"
-          "previous_track"
-          "rebuild"
-          "reload"
-          "stop_track"
-          "toggle_gamemode"
-          "toggle_mic_mute"
-          "toggle_mute"
-          "upgrade"
-        ]}
       '';
+
+      export = [
+        "change"
+      ];
+
       deps = with pkgs; [
         brightnessctl
-        playerctl
-        pulseaudio
-        swaybg
-        waybar
-        wireplumber
       ];
     };
+
+    utils = {
+      text = ''
+        get_icon() {
+          local value
+          local icons
+          local icon
+
+          value=$1
+          icons=("''${@:2}")
+
+          icon_count=''${#icons[@]}
+          index=$(( value * icon_count / 100 ))
+          ((index == icon_count)) && index=$(( icon_count - 1 ))
+
+          echo "''${icons[index]}"
+        }
+
+        show_progress() {
+          local category
+          local label
+          local value
+          local icon
+
+          category=$1
+          label=$2
+          value=$3
+          icon=$(get_icon "$value" "''${@:4}")
+          ((value == 0)) && value=1
+
+          notify-send -u low -c "$category" -h string:x-dunst-stack-tag:overwrite "$icon$label" -h int:value:"$value"
+        }
+
+        toggle() {
+          pkill "$1" || "$@"
+        }
+
+        show() {
+          notify-send -u normal "$1" "$2"
+        }
+      '';
+
+      export = [
+        "show"
+        "show_progress"
+        "toggle"
+      ];
+    };
+
+    player_utils = let
+      icons = mkIcons {
+        playing = "   Playing";
+        paused = "   Paused";
+        previous = "     Previous";
+        next = "     Next";
+        stopped = "   Stopped";
+      };
+    in
+      with cfg.cmd; {
+        text = ''
+          show_player() {
+            local message
+            local title
+
+            message=$1
+            title=$2
+
+            notify-send -u low -c "player" -h string:x-dunst-stack-tag:custom "$title" "$message"
+          }
+
+          query_player() {
+            local action
+            local getter
+            local value
+            local count
+            local new_value
+
+            action=$1
+            getter=$2
+            value=$(sh -c "playerctl $getter")
+            count=0
+
+            sh -c "playerctl $action"
+
+            while ((count < 20)); do
+              new_value=$(sh -c "playerctl $getter")
+              if [ "$new_value" != "$value" ]; then
+                echo "$new_value"
+                break
+              fi
+              sleep 0.1
+              count=$((count + 1))
+            done
+          }
+
+          play_pause() {
+            local status
+            local title
+
+            status=$(query_player "play-pause" "status")
+            title=$(playerctl metadata title)
+
+            if [ "$status" = "Playing" ]; then
+              show_player "$title" ${icons.playing}
+            elif [ "$status" = "Paused" ]; then
+              show_player "$title" ${icons.paused}
+            fi
+          }
+
+          stop() {
+            local status
+
+            status=$(playerctl status)
+
+            [ "$status" = "Playing" ] || exit
+            playerctl stop
+            show_player "" ${icons.stopped}
+          }
+
+          previous() {
+            local title
+
+            title=$(query_player "previous" "metadata title")
+
+            if [ "$title" ]; then
+              show_player "$title" ${icons.previous}
+            fi
+          }
+
+          next() {
+            local title
+
+            title=$(query_player "next" "metadata title")
+
+            if [ "$title" ]; then
+              show_player ${icons.next} "$title"
+            fi
+          }
+        '';
+
+        export = [
+          "next"
+          "play_pause"
+          "previous"
+          "stop"
+        ];
+
+        deps = with pkgs; [
+          playerctl
+        ];
+      };
+
+    kill_utils = {
+      text = ''
+        show_kill() {
+          notify-send -u normal -c kill "Kill" "$1"
+        }
+
+        kill_active() {
+          local pid
+
+          pid=$(hyprctl activewindow | grep pid | awk '{print $2}')
+
+          if [ "$pid" ]; then
+            kill "$pid"
+            show_kill "Killed window with pid: $pid"
+          else
+            show_kill "There is no window to kill"
+          fi
+        }
+      '';
+
+      export = [
+        "kill_active"
+      ];
+    };
+
     screenshot_utils = {
       text = ''
         menu() {
@@ -393,12 +489,13 @@ in {
         screenshot() {
           hyprshot -z -m active -m window --clipboard-only
         }
-
-        ${mkFunctionsRunner [
-          "menu"
-          "screenshot"
-        ]}
       '';
+
+      export = [
+        "menu"
+        "screenshot"
+      ];
+
       deps = with pkgs; [
         hyprshot
         wofi
