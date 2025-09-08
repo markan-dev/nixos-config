@@ -85,17 +85,6 @@ in {
           fi
         }
 
-        lock_screen() {
-          pidof hyprlock || hyprlock
-        }
-
-        pick_color() {
-          local color
-
-          color=$(${utils} toggle hyprpicker -a)
-          [ "$color" ] && ${utils} show "Color saved" "Color copied to clipboard"
-        }
-
         rebuild() {
           if ${rebuild}; then
             reload_config
@@ -160,8 +149,6 @@ in {
 
       export = [
         "collect_garbage"
-        "lock_screen"
-        "pick_color"
         "rebuild"
         "reload"
         "toggle_gamemode"
@@ -473,9 +460,9 @@ in {
       ];
     };
 
-    screenshot_utils = {
+    home_utils = {
       text = ''
-        menu() {
+        screenshot_menu() {
           local prompt
           local options
           local mode
@@ -489,14 +476,29 @@ in {
         screenshot() {
           hyprshot -z -m active -m window --clipboard-only
         }
+
+        lock_screen() {
+          pidof hyprlock || hyprlock
+        }
+
+        pick_color() {
+          local color
+
+          color=$(${utils} toggle hyprpicker -a)
+          [ "$color" ] && ${utils} show "Color saved" "Color copied to clipboard"
+        }
       '';
 
       export = [
+        "lock_screen"
         "menu"
+        "pick_color"
         "screenshot"
       ];
 
       deps = with pkgs; [
+        hyprlock
+        hyprpicker
         hyprshot
         wofi
       ];
