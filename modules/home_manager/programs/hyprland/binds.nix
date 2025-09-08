@@ -57,20 +57,18 @@ in {
       bind = with builtins; let
         resizeWindowStep = toString cfg.resizeWindowStep;
 
-        mkWorkspaceBind = id:
-          concatLists [
-            (withMod "${cfg.mainMod}" [
-              "${id}, workspace, ${id}"
-            ])
-            (withMod "${cfg.mainMod} SHIFT" [
-              "${id}, movetoworkspace, ${id}"
-            ])
-          ];
-
         mkWorkspaceBinds = workspaceIds:
           workspaceIds
           |> map toString
-          |> map mkWorkspaceBind
+          |> map (id:
+            concatLists [
+              (withMod "${cfg.mainMod}" [
+                "${id}, workspace, ${id}"
+              ])
+              (withMod "${cfg.mainMod} SHIFT" [
+                "${id}, movetoworkspace, ${id}"
+              ])
+            ])
           |> concatLists;
 
         mkDirectionalBind = direction: key: let

@@ -17,8 +17,10 @@ in {
           else if isInt c || isFloat c
           then toString c
           else ''"${c}"'';
-      mkPreference = n: v: ''user_pref("${n}", ${stringify v});'';
-      mkPreferences = prefs: prefs |> lib.mapAttrsToList mkPreference |> lib.concatLines;
+      mkPreferences = prefs:
+        prefs
+        |> lib.mapAttrsToList (n: v: ''user_pref("${n}", ${stringify v});'')
+        |> lib.concatLines;
     in
       with config.colorScheme.palette;
         mkPreferences {

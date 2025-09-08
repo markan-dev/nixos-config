@@ -7,15 +7,18 @@
   cfg = config.custom.programs.hyprland;
   osCfg = osConfig.custom.programs.hyprland;
   global = config.custom.global;
-  mkMonitor = output: {
+
+  mkMonitors = lib.mapAttrsToList (output: {
     mode ? "preferred",
     position ? "auto",
   }: {
     inherit output mode position;
-  };
-  mkMonitors = lib.mapAttrsToList mkMonitor;
-  mkWorkspaceMonitor = id: output: "${id}, monitor:${output}";
-  mkWorkspaceMonitors = lib.mapAttrsToList mkWorkspaceMonitor;
+  });
+
+  mkWorkspaceMonitors = lib.mapAttrsToList (
+    id: output: "${id}, monitor:${output}"
+  );
+
   mkAutoStartEntry = id: cmd: "[workspace ${id} silent] ${cmd}";
 in {
   config = lib.mkIf cfg.enable {

@@ -5,12 +5,14 @@
 }: let
   cfg = config.custom.programs.yazi;
 
-  mkMotionBind = on: {
-    inherit on;
-    run = "plugin relative-motions ${on}";
-    desc = "Move in relative steps";
-  };
-  mkMotionBinds = keys: keys |> map toString |> map mkMotionBind;
+  mkMotionBinds = keys:
+    keys
+    |> map toString
+    |> map (on: {
+      inherit on;
+      run = "plugin relative-motions ${on}";
+      desc = "Move in relative steps";
+    });
 
   mkBinds = creator: binds: lib.mapAttrsToList creator binds;
 
@@ -19,10 +21,7 @@
       dir,
       desc ? dir,
     }: {
-      on = [
-        "g"
-        key
-      ];
+      on = ["g" key];
       run = "cd ${dir}";
       desc = "Go ${desc}";
     }
@@ -33,10 +32,7 @@
       cmd,
       desc ? cmd,
     }: {
-      on = [
-        "R"
-        key
-      ];
+      on = ["R" key];
       run = "plugin sudo -- ${cmd}";
       desc = "sudo ${desc}";
     }

@@ -12,24 +12,24 @@ in {
       enable = lib.mkEnableOption "prime";
 
       buses = {
-        amdgpu = lib.mkOption {default = "";};
-        intel = lib.mkOption {default = "";};
-        nvidia = lib.mkOption {default = "";};
+        amdgpu = lib.mkOption {default = null;};
+        intel = lib.mkOption {default = null;};
+        nvidia = lib.mkOption {default = null;};
       };
     };
   };
 
   config = with builtins; let
-    mkVideoDrivers = drivers:
-      drivers
-      |> lib.filterAttrs (_: enabled: enabled)
+    mkVideoDrivers = buses:
+      buses
+      |> lib.filterAttrs (_: bus: !isNull bus)
       |> attrNames;
   in
     lib.mkIf cfg.enable {
       services.xserver.videoDrivers = mkVideoDrivers {
-        nvidia = cfg.prime.buses.nvidia != "";
-        modesetting = cfg.prime.buses.intel != "";
-        amdgpu = cfg.prime.buses.amdgpu != "";
+        nvidia = cfg.prime.buses.nvidia;
+        modesetting = cfg.prime.buses.intel;
+        amdgpu = cfg.prime.buses.amdgpu;
       };
 
       custom.unfreePackages = [

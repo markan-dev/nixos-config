@@ -12,17 +12,16 @@ in {
   config = lib.mkIf cfg.enable {
     services.dunst = with builtins; let
       width = 400;
-      mkColorRule = category: color: {
-        name = "rule_${category}";
-        value = {
-          inherit category;
-          foreground = "#${color}";
-          highlight = "#${color}";
-        };
-      };
       mkColorRules = rules:
         rules
-        |> lib.mapAttrsToList mkColorRule
+        |> lib.mapAttrsToList (category: color: {
+          name = "rule_${category}";
+          value = {
+            inherit category;
+            foreground = "#${color}";
+            highlight = "#${color}";
+          };
+        })
         |> listToAttrs;
     in {
       enable = true;
