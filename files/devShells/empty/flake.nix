@@ -13,7 +13,7 @@
         pkgs = nixpkgs.legacyPackages.${system};
       in {
         default = pkgs.mkShell {
-          buildInputs = with pkgs; [];
+          buildInputs = [];
         };
       }
     );
