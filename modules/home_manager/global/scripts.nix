@@ -8,12 +8,14 @@ with builtins; let
   cfg = config.custom.global;
   utils = cfg.scripts.utils;
 
-  mkScriptExport = functions:
-    lib.concatLines (
-      [''case "''${1:-}" in'']
-      ++ map (name: ''${name}) shift; ${name} "$@" ;;'') functions
-      ++ ["esac"]
-    );
+  mkScriptExport = name: "  " + ''${name}) ${name} "$@";;'';
+  mkScriptExports = names: ''
+    name=$1
+    shift
+    case "$name" in
+    ${names |> map mkScriptExport |> concatStringsSep "\n"}
+    esac
+  '';
 
   mkScript = name: {
     text,
@@ -26,7 +28,7 @@ with builtins; let
         inherit name;
         text = lib.concatLines [
           text
-          (mkScriptExport export)
+          (mkScriptExports export)
         ];
         runtimeInputs = deps;
         bashOptions = options;
@@ -73,7 +75,7 @@ in {
       rebuild = "sudo nixos-rebuild switch --show-trace --flake ${cfg.flakeDir}";
 
       mkGamemodeArgs = args:
-        args |> map (arg: "keyword ${arg};\\") |> lib.concatLines;
+        args |> map (arg: "      keyword ${arg};") |> concatStringsSep "\n";
     in {
       text = ''
         show_system() {
@@ -132,7 +134,8 @@ in {
 
           if [ "$gamemode" = 1 ]; then
             hyprctl --batch "${
-          mkGamemodeArgs [
+          "\n"
+          + mkGamemodeArgs [
             "animations:enabled 0"
             "decoration:shadow:enabled 0"
             "decoration:blur:enabled 0"
