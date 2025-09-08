@@ -12,7 +12,7 @@ in {
       calculator = "${terminal} qalc -s autocalc";
       collectGarbage = "${system_utils} collect_garbage";
       colorPicker = "${home_utils} pick_color";
-      createDevShell = "";
+      initDevShell = "${home_utils} init_dev_shell";
       createZip = "${yazi_utils} create_zip";
       decreaseBrightness = "${brightness_utils} change -5";
       decreaseVolume = "${audio_utils} change -5";

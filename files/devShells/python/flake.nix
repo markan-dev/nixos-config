@@ -11,6 +11,10 @@
     devShells = nixpkgs.lib.genAttrs systems (
       system: let
         pkgs = nixpkgs.legacyPackages.${system};
+
+        requirements = [
+          "cst_lsp"
+        ];
       in {
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
@@ -24,7 +28,7 @@
             if [ ! -d "pyproject.toml" ]; then
                 uv init
             fi
-            uv add -r requirements.txt
+            uv add ${nixpkgs.lib.concatLines requirements}
             source .venv/bin/activate
           '';
         };

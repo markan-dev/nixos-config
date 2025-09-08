@@ -14,7 +14,7 @@ in {
     home.shellAliases = with cmd; {
       inherit rebuild upgrade;
       collect_garbage = collectGarbage;
-      create_dev_shell = createDevShell;
+      init_dev_shell = initDevShell;
     };
   };
 }

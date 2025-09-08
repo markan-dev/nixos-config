@@ -28,8 +28,6 @@
         "x86_64-linux"
       ];
 
-      isDir = _: type: type == "directory";
-
       mkSystem = name: {
         inherit name;
         value = nixpkgs.lib.nixosSystem {
@@ -45,7 +43,7 @@
       nixosConfigurations =
         ./hosts
         |> readDir
-        |> nixpkgs.lib.filterAttrs isDir
+        |> nixpkgs.lib.filterAttrs (_: type: type == "directory")
         |> attrNames
         |> map mkSystem
         |> listToAttrs;

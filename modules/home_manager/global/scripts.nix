@@ -8,16 +8,17 @@ with builtins; let
   cfg = config.custom.global;
   utils = cfg.scripts.utils;
 
-  mkScriptExport = name: "  " + ''${name}) ${name} "$@";;'';
   mkScriptExports = names: ''
     name=$1
     shift
     case "$name" in
-    ${names |> map mkScriptExport |> concatStringsSep "\n"}
+    ${names
+      |> map (name: "  " + ''${name}) ${name} "$@";;'')
+      |> concatStringsSep "\n"}
     esac
   '';
 
-  mkScript = name: {
+  mkScripts = mapAttrs (name: {
     text,
     export ? [],
     deps ? [],
@@ -26,21 +27,19 @@ with builtins; let
     lib.getExe (
       pkgs.writeShellApplication {
         inherit name;
-        text = lib.concatLines [
-          text
-          (mkScriptExports export)
-        ];
+        text = text + (mkScriptExports export);
         runtimeInputs = deps;
         bashOptions = options;
       }
-    );
-  mkScripts = mapAttrs mkScript;
+    ));
 
-  mkIcon = icon: ''"${icon}"'';
+  quoteString = icon: ''"${icon}"'';
+  quoteList = list: list |> map quoteString |> concatStringsSep " ";
+
   mkIcons = mapAttrs (_: v:
     if isList v
-    then v |> map mkIcon |> concatStringsSep " "
-    else mkIcon v);
+    then quoteList v
+    else quoteString v);
 in {
   custom.global.scripts = mkScripts {
     yazi_utils = with cfg.cmd; {
@@ -443,36 +442,10 @@ in {
         ];
       };
 
-    home_utils = {
+    home_utils = let
+      devShellsDir = "${cfg.flakeDir}/files/devShells";
+    in {
       text = ''
-        show_kill() {
-          notify-send -u normal -c kill "Kill" "$1"
-        }
-
-        kill_active() {
-          local pid
-
-          pid=$(hyprctl activewindow | grep pid | awk '{print $2}')
-
-          if [ "$pid" ]; then
-            kill "$pid"
-            show_kill "Killed window with pid: $pid"
-          else
-            show_kill "There is no window to kill"
-          fi
-        }
-
-        screenshot_menu() {
-          local prompt
-          local options
-          local mode
-
-          prompt="Take a screenshot"
-          options=("output" "window" "region")
-          mode=$(printf '%s\n' "''${options[@]}" | wofi --prompt "$prompt" --show dmenu)
-          [ "$mode" ] && hyprshot -m "$mode"
-        }
-
         screenshot() {
           hyprshot -z -m active -m window --clipboard-only
         }
@@ -490,9 +463,58 @@ in {
             ${utils} show "Color saved" "Color copied to clipboard"
           fi
         }
+
+        show_kill() {
+          notify-send -u normal -c kill "Kill" "$1"
+        }
+
+        kill_active() {
+          local pid
+
+          pid=$(hyprctl activewindow | grep pid | awk '{print $2}')
+
+          if [ "$pid" ]; then
+            kill "$pid"
+            show_kill "Killed window with pid: $pid"
+          else
+            show_kill "There is no window to kill"
+          fi
+        }
+
+        select_option() {
+          printf '%s\n' "''${@:2}" | wofi --prompt "$1" --show dmenu
+        }
+
+        screenshot_menu() {
+          local mode
+
+          mode=$(select_option "Take a screenshot" "output" "window" "region")
+
+          if [ "$mode" ]; then
+            hyprshot -m "$mode"
+          fi
+        }
+
+        init_dev_shell() {
+          local template
+
+          template=$(select_option "Choose template" ${
+          ../../../files/devShells
+          |> readDir
+          |> lib.filterAttrs (_: type: type == "directory")
+          |> attrNames
+          |> quoteList
+        })
+
+          if [ "$template" ]; then
+            cp "${devShellsDir}/.envrc" .
+            cp "${devShellsDir}/$template/flake.nix" .
+          fi
+        }
       '';
 
       export = [
+        "init_dev_shell"
         "kill_active"
         "lock_screen"
         "pick_color"

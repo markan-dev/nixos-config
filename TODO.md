@@ -1,3 +1,3 @@
-create dev_shell
+mk{...} refactor
 
 proper configs
