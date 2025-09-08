@@ -57,7 +57,7 @@ in {
           format-on = "󰂯×";
           format-connected = " ";
           format-connected-battery = "   {device_battery_percentage}%";
-          format-off = "   off";
+          format-off = "󰂯  off";
           format-disabled = "󰂲";
           on-click = cmd.bluetoothCli;
           tooltip = false;
