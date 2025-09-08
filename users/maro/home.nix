@@ -50,6 +50,11 @@ in {
         };
       };
 
+      direnv.whitelist = [
+        "Work"
+        "School"
+      ];
+
       zen-browser = {
         clearCookies = true;
         defaultSearchEngine = "Startpage";

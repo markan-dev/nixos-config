@@ -31,15 +31,5 @@ in {
     };
 
     home.file.".config/zed/snippets".source = ./snippets;
-
-    programs.direnv = {
-      enable = true;
-      silent = true;
-      nix-direnv.enable = true;
-
-      config.whitelist.prefix = [
-        config.home.homeDirectory
-      ];
-    };
   };
 }

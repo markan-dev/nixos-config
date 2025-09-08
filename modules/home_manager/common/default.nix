@@ -45,6 +45,7 @@ in {
       shellAliases.enable = true;
 
       programs = {
+        direnv.enable = true;
         element-desktop.enable = true;
         fastfetch.enable = true;
         fish.enable = true;
