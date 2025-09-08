@@ -482,7 +482,10 @@ in {
           local color
 
           color=$(${utils} toggle hyprpicker -a)
-          [ "$color" ] && ${utils} show "Color saved" "Color copied to clipboard"
+
+          if [ "$color" ]; then
+            ${utils} show "Color saved" "Color copied to clipboard"
+          fi
         }
       '';
 
