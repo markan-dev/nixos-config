@@ -7,8 +7,15 @@
   cfg = config.custom.programs.hyprland;
   osCfg = osConfig.custom.programs.hyprland;
   global = config.custom.global;
+  mkMonitor = output: {
+    mode ? "preferred",
+    position ? "auto",
+  }: {
+    inherit output mode position;
+  };
+  mkMonitors = lib.mapAttrsToList mkMonitor;
   mkWorkspaceMonitor = id: output: "${id}, monitor:${output}";
-  mkWorkspaceMonitors = monitors: lib.mapAttrsToList mkWorkspaceMonitor monitors;
+  mkWorkspaceMonitors = lib.mapAttrsToList mkWorkspaceMonitor;
   mkAutoStartEntry = id: cmd: "[workspace ${id} silent] ${cmd}";
 in {
   config = lib.mkIf cfg.enable {
@@ -16,7 +23,7 @@ in {
       cursor.no_hardware_cursors = true;
       ecosystem.no_update_news = true;
       master.new_status = "master";
-      monitorv2 = osCfg.monitors;
+      monitorv2 = mkMonitors osCfg.monitors;
       workspace = mkWorkspaceMonitors osCfg.workspaceMonitors;
 
       general = {

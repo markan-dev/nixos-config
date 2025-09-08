@@ -27,24 +27,22 @@
       hyprland = let
         internal = "eDP-1";
         external = "DP-1";
+        mode = "highrr";
       in {
-        monitors = [
-          {
-            output = internal;
-            mode = "highrr";
+        monitors = {
+          ${internal} = {
+            inherit mode;
             position = "auto";
-          }
-          {
-            output = external;
-            mode = "highrr";
+          };
+          ${external} = {
+            inherit mode;
             position = "auto-left";
-          }
-          {
-            output = "";
-            mode = "highrr";
+          };
+          "" = {
+            inherit mode;
             position = "auto-right";
-          }
-        ];
+          };
+        };
 
         workspaceMonitors = {
           "1" = external;
