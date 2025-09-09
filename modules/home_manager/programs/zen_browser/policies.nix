@@ -39,7 +39,10 @@ in {
             install_url = "https://addons.mozilla.org/en-US/firefox/downloads/latest/${urlId}/latest.xpi";
             installation_mode = "force_installed";
             private_browsing = privateMode;
-            default_area = lib.optionalString pin "navbar";
+            default_area =
+              if pin
+              then "navbar"
+              else menupanel;
           }
         )
         extensions;
