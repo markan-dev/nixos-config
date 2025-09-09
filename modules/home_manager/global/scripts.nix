@@ -507,8 +507,11 @@ in {
         })
 
           if [ "$template" ]; then
+            echo "Selected template: $template"
             cp "${devShellsDir}/.envrc" .
             cp "${devShellsDir}/$template/flake.nix" .
+          else
+            echo "Canceled"
           fi
         }
       '';
