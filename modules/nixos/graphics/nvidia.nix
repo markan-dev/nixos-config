@@ -26,16 +26,16 @@ in {
       |> attrNames;
   in
     lib.mkIf cfg.enable {
+      custom.unfreePackages = [
+        "nvidia-settings"
+        "nvidia-x11"
+      ];
+
       services.xserver.videoDrivers = mkVideoDrivers {
         nvidia = cfg.prime.buses.nvidia;
         modesetting = cfg.prime.buses.intel;
         amdgpu = cfg.prime.buses.amdgpu;
       };
-
-      custom.unfreePackages = [
-        "nvidia-settings"
-        "nvidia-x11"
-      ];
 
       hardware.nvidia = {
         modesetting.enable = true;
