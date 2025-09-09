@@ -42,7 +42,7 @@ in {
             default_area =
               if pin
               then "navbar"
-              else menupanel;
+              else "menupanel";
           }
         )
         extensions;
