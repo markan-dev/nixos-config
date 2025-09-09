@@ -16,6 +16,7 @@ in {
       "python-refactoring"
       "python-requirements"
       "python-snippets"
+      "react-snippets"
       "rust-snippets"
       "toml"
     ];
