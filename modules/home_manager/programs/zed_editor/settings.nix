@@ -63,18 +63,6 @@ in {
         font_size = 17;
         line_height = "standard";
         default_width = 960;
-
-        detect_venv = {
-          on = {
-            directories = [
-              ".env"
-              "env"
-              ".venv"
-              "venv"
-            ];
-            activate_script = "default";
-          };
-        };
       };
 
       project_panel = {
