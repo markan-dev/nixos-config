@@ -10,11 +10,6 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    custom.unfreePackages = [
-      "steam"
-      "steam-unwrapped"
-    ];
-
     programs.steam = {
       enable = true;
       remotePlay.openFirewall = true;
