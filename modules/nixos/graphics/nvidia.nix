@@ -12,9 +12,9 @@ in {
       enable = lib.mkEnableOption "prime";
 
       buses = {
-        amdgpu = lib.mkOption {default = null;};
-        intel = lib.mkOption {default = null;};
-        nvidia = lib.mkOption {default = null;};
+        amdgpu = lib.mkOption {default = "";};
+        intel = lib.mkOption {default = "";};
+        nvidia = lib.mkOption {default = "";};
       };
     };
   };
@@ -22,7 +22,7 @@ in {
   config = with builtins; let
     mkVideoDrivers = buses:
       buses
-      |> lib.filterAttrs (_: bus: !isNull bus)
+      |> lib.filterAttrs (_: bus: bus != "")
       |> attrNames;
   in
     lib.mkIf cfg.enable {
