@@ -10,6 +10,7 @@
     ./hyprpicker.nix
     ./kitty.nix
     ./lazygit.nix
+    ./steam.nix
     ./swaybg.nix
     ./termfilechooser.nix
     ./waybar
