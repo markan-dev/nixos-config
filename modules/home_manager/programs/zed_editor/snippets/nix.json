@@ -7,7 +7,7 @@
             "in",
             "{",
             "  options.custom.${1:name} = {",
-            "    enable = lib.mkEnableOption \"${1:name}\";",
+            "    enable = lib.mkEnableOption \"${2:option_name}\";",
             "  };",
             "",
             "  config = lib.mkIf cfg.enable {$2};",
