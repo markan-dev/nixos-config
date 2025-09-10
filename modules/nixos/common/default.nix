@@ -14,7 +14,10 @@ in {
   ];
 
   config = lib.mkIf cfg.enable {
+    documentation.man.generateCaches = false;
+    programs.fish.enable = true;
     security.polkit.enable = true;
+    services.openssh.enable = true;
 
     boot.loader = {
       systemd-boot.enable = true;
@@ -28,15 +31,6 @@ in {
         enable = true;
         enable32Bit = true;
       };
-    };
-
-    programs = {
-      fish.enable = true;
-    };
-
-    services = {
-      openssh.enable = true;
-      udisks2.enable = true;
     };
 
     custom = {
@@ -54,6 +48,7 @@ in {
       services = {
         pipewire.enable = true;
         printing.enable = true;
+        udiskie.enable = true;
       };
     };
   };

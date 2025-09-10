@@ -22,6 +22,7 @@ in {
       libqalculate
       libreoffice-fresh
       nano
+      usbutils
       wiremix
       wl-clip-persist
       zathura
@@ -67,7 +68,6 @@ in {
       services = {
         dunst.enable = true;
         hypridle.enable = true;
-        udiskie.enable = true;
       };
     };
   };

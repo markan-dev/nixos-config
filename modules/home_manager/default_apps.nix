@@ -6,7 +6,10 @@
 with builtins; let
   cfg = config.custom.defaultApps;
   cmd = config.custom.global.cmd;
-  mkDesktopEntries = mapAttrs (name: exec: {inherit name exec;});
+  mkDesktopEntries = mapAttrs (name: exec: {
+    inherit name;
+    exec = "${exec} %U";
+  });
 in {
   options.custom.defaultApps = {
     enable = lib.mkEnableOption "defaultApps";

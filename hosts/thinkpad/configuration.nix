@@ -7,8 +7,11 @@
     common.enable = true;
     timeZone = "Europe/Warsaw";
     users = ["maro"];
+
     unfreePackages = [
       "android-studio-stable"
+      "steam"
+      "steam-unwrapped"
     ];
 
     programs = {
