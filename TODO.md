@@ -1,5 +1,3 @@
-steam
-
 # Enable option
 
 - fish
