@@ -41,6 +41,7 @@ in {
             history_length = 0;
             horizontal_padding = 2 * global.gap;
             icon_corner_radius = global.border.radius;
+            markup = "full";
             offset = "(${toString global.gap}, 0)";
             padding = 2 * global.gap;
             progress_bar_corner_radius = 2;

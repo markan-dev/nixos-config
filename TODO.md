@@ -1,3 +1,2 @@
 bluetooth
-colorPicker notification
-exec
+steam

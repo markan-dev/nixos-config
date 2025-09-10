@@ -454,13 +454,23 @@ in {
           pidof hyprlock || hyprlock
         }
 
+        invert_color() {
+          hex="''${1#'#'}"
+          r=$((16#''${hex:0:2}))
+          g=$((16#''${hex:2:2}))
+          b=$((16#''${hex:4:2}))
+          printf '#%02x%02x%02x\n' $((255-r)) $((255-g)) $((255-b))
+        }
+
         pick_color() {
           local color
+          local inverted
 
-          color=$(${utils} toggle hyprpicker -a)
+          color=$(${utils} toggle hyprpicker -a | grep "^#")
 
           if [ "$color" ]; then
-            ${utils} show "Color saved" "Color copied to clipboard"
+            inverted=$(invert_color "$color")
+            ${utils} show "Color saved" "<b><span background='$color' foreground='$inverted'>$color</span></b> copied to the clipboard"
           fi
         }
 
