@@ -49,8 +49,9 @@ in {
       custom.unfreePackages = [
         "steam"
         "steam-original"
-        "steam-unwrapped"
         "steam-run"
+        "steam-unwrapped"
+        "xow_dongle-firmware"
       ];
 
       boot.kernelPackages = pkgs.linuxPackages;
@@ -65,9 +66,7 @@ in {
         };
       };
       hardware.xone.enable = true;
-      services.getty.autologinUser = "your_user";
       environment = {
-        systemPackages = pkgs.mangohud;
         loginShellInit = ''
           [[ "$(tty)" = "/dev/tty2" ]] && ${gs}
         '';
