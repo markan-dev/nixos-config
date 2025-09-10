@@ -2,3 +2,4 @@
 
 - fish
 - hyprland
+- prism launcher
