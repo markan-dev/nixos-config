@@ -269,12 +269,12 @@ in {
           by=$1
 
           if ((by < 0)); then
-            local suffix="-"
+            suffix="-"
           else
-            local prefix="+"
+            prefix="+"
           fi
 
-          brightnessctl -n s "$prefix''${by/#-}%$suffix"
+          brightnessctl --min-value=10 s "$prefix''${by/#-}%$suffix"
 
           value=$(( ($(brightnessctl g) * 101 - 1) / $(brightnessctl m) ))
 
