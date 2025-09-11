@@ -21,7 +21,7 @@ in {
       documentViewer = "zathura";
       editor = "zeditor -n";
       fileExplorer = "${terminal} yazi";
-      gitCli = "${terminal} lazygit";
+      gitCli = "${terminal} lazygit -p";
       graphicEditor = "gimp";
       imageViewer = "feh -d -.";
       increaseBrightness = "${brightness_utils} change 5";
