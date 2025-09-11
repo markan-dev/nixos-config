@@ -10,13 +10,17 @@ in {
     whitelist = lib.mkOption {default = [];};
   };
 
-  config = lib.mkIf cfg.enable {
-    programs.direnv = {
-      enable = true;
-      silent = true;
-      nix-direnv.enable = true;
-      config.whitelist.prefix =
-        map (dir: "${config.home.homeDirectory}/${dir}") cfg.whitelist;
+  config = with builtins;
+    lib.mkIf cfg.enable {
+      programs.direnv = {
+        enable = true;
+        silent = true;
+        nix-direnv.enable = true;
+        config.whitelist.prefix = map (dir:
+          if substring 0 1 dir == "/"
+          then dir
+          else "${config.home.homeDirectory}/${dir}")
+        cfg.whitelist;
+      };
     };
-  };
 }
