@@ -20,9 +20,6 @@ in {
       hyprsunset
       impala
       libqalculate
-      libreoffice-fresh
-      nano
-      usbutils
       wiremix
       wl-clip-persist
       zathura

@@ -10,7 +10,9 @@ in {
 
   home.packages = with pkgs; [
     android-studio
+    libreoffice-fresh
     nerd-fonts.jetbrains-mono
+    usbutils
   ];
 
   custom = {
@@ -18,7 +20,7 @@ in {
 
     global = let
       flakeDir = "${config.home.homeDirectory}/nixos-config";
-    in {
+    in rec {
       inherit flakeDir;
       fontFamily = "JetBrainsMono Nerd Font";
       wallpaperPath = "${flakeDir}/files/wallpapers/watchtower.jpg";
