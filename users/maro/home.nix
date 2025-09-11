@@ -12,6 +12,7 @@ in {
     android-studio
     libreoffice-fresh
     nerd-fonts.jetbrains-mono
+    prismlauncher
     usbutils
   ];
 
