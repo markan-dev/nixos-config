@@ -21,7 +21,7 @@
 
   mkAutoStartEntry = id: cmd: "[workspace ${id} silent] ${cmd}";
 in {
-  config = lib.mkIf cfg.enable {
+  config = lib.mkIf osCfg.enable {
     wayland.windowManager.hyprland.settings = with config.colorScheme.palette; {
       cursor.no_hardware_cursors = true;
       ecosystem.no_update_news = true;

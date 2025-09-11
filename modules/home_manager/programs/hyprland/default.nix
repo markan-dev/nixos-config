@@ -1,12 +1,12 @@
 {
   lib,
   config,
+  osConfig,
   ...
 }: let
-  cfg = config.custom.programs.hyprland;
+  osCfg = osConfig.custom.programs.hyprland;
 in {
   options.custom.programs.hyprland = {
-    enable = lib.mkEnableOption "hyprland";
     autostartApps = lib.mkOption {default = {};};
     defaultWorkspace = lib.mkOption {default = 1;};
     screenshotDir = lib.mkOption {default = "${config.home.homeDirectory}/Pictures/screenshots";};
@@ -39,7 +39,7 @@ in {
     ./general.nix
   ];
 
-  config = lib.mkIf cfg.enable {
+  config = lib.mkIf osCfg.enable {
     wayland.windowManager.hyprland.enable = true;
   };
 }

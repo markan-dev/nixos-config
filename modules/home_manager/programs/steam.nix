@@ -3,9 +3,9 @@
   osConfig,
   ...
 }: let
-  cfg = osConfig.custom.programs.steam;
+  osCfg = osConfig.custom.programs.steam;
 in {
-  config = lib.mkIf cfg.enable {
+  config = lib.mkIf osCfg.enable {
     xdg.desktopEntries.steamPatched = {
       name = "Steam Patched";
       exec = "steam %U";

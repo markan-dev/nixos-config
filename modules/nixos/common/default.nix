@@ -14,10 +14,7 @@ in {
   ];
 
   config = lib.mkIf cfg.enable {
-    documentation.man.generateCaches = false;
-    programs.fish.enable = true;
     security.polkit.enable = true;
-    services.openssh.enable = true;
 
     boot.loader = {
       systemd-boot.enable = true;
@@ -37,6 +34,7 @@ in {
       homeManager.enable = true;
 
       programs = {
+        fish.enable = true;
         hyprland.enable = true;
 
         networkmanager = {

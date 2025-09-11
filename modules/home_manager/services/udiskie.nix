@@ -3,9 +3,9 @@
   osConfig,
   ...
 }: let
-  cfg = osConfig.custom.services.udiskie;
+  osCfg = osConfig.custom.services.udiskie;
 in {
-  config = lib.mkIf cfg.enable {
+  config = lib.mkIf osCfg.enable {
     services.udiskie = {
       enable = true;
       tray = "never";

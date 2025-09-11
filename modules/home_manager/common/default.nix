@@ -36,6 +36,7 @@ in {
 
     services = {
       polkit-gnome.enable = true;
+      ssh-agent.enable = true;
     };
 
     custom = {
@@ -51,7 +52,6 @@ in {
         fastfetch.enable = true;
         fish.enable = true;
         git.enable = true;
-        hyprland.enable = true;
         hyprlock.enable = true;
         hyprpicker.enable = true;
         kitty.enable = true;
