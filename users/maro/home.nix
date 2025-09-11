@@ -54,8 +54,9 @@ in {
       };
 
       direnv.whitelist = [
-        "Work"
         "School"
+        "Work"
+        cfg.flakeDir
       ];
 
       zen-browser = {
