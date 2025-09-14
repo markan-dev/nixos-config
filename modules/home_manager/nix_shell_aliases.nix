@@ -4,14 +4,14 @@
   ...
 }: let
   cfg = config.custom.shellAliases;
-  cmd = config.custom.global.cmd;
+  global = config.custom.global;
 in {
   options.custom.shellAliases = {
     enable = lib.mkEnableOption "shellAliases";
   };
 
   config = lib.mkIf cfg.enable {
-    home.shellAliases = with cmd; {
+    home.shellAliases = with global.cmd; {
       inherit rebuild upgrade;
       collect_garbage = collectGarbage;
       init_dev_shell = initDevShell;

@@ -5,7 +5,7 @@
   ...
 }: let
   cfg = config.custom.programs.swaybg;
-  wallpaperPath = config.custom.global.wallpaperPath;
+  global = config.custom.global;
 in {
   options.custom.programs.swaybg = {
     enable = lib.mkEnableOption "swaybg";
@@ -14,7 +14,7 @@ in {
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [swaybg];
     wayland.windowManager.hyprland.settings.exec-once = [
-      "swaybg -i ${wallpaperPath} --mode fill"
+      "swaybg -i ${global.wallpaperPath} --mode fill"
     ];
   };
 }

@@ -5,7 +5,7 @@
   ...
 }: let
   cfg = config.custom.services.hypridle;
-  cmd = config.custom.global.cmd;
+  global = config.custom.global;
 in {
   options.custom.services.hypridle = {
     enable = lib.mkEnableOption "hypridle";
@@ -16,7 +16,7 @@ in {
       enable = true;
       settings = {
         general = {
-          lock_cmd = cmd.lockScreen;
+          lock_cmd = global.cmd.lockScreen;
           before_sleep_cmd = "loginctl lock-session";
           after_sleep_cmd = "hyprctl dispatch dpms on";
         };

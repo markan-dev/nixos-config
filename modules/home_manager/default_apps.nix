@@ -5,7 +5,7 @@
 }:
 with builtins; let
   cfg = config.custom.defaultApps;
-  cmd = config.custom.global.cmd;
+  global = config.custom.global;
   mkDesktopEntries = mapAttrs (name: exec: {
     inherit name;
     exec = "${exec} %U";
@@ -16,7 +16,7 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    xdg.desktopEntries = with cmd;
+    xdg.desktopEntries = with global.cmd;
       mkDesktopEntries {
         "documentViewer" = documentViewer;
         "audioPlayer" = audioPlayer;

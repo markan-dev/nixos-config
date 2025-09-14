@@ -5,7 +5,7 @@
 }:
 with builtins; let
   cfg = config.custom.programs.yazi;
-  cmd = config.custom.global.cmd;
+  global = config.custom.global;
 
   mkOpeners = openers:
     mapAttrs (
@@ -23,7 +23,7 @@ with builtins; let
     openers;
 in {
   config = lib.mkIf cfg.enable {
-    programs.yazi.settings.opener = with cmd;
+    programs.yazi.settings.opener = with global.cmd;
       mkOpeners {
         play = {
           cmd = defaultAppOpener;

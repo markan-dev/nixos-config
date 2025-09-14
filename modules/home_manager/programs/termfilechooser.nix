@@ -5,7 +5,7 @@
   ...
 }: let
   cfg = config.custom.programs.termfilechooser;
-  cmd = config.custom.global.cmd;
+  global = config.custom.global;
 in {
   options.custom.programs.termfilechooser = {
     enable = lib.mkEnableOption "termfilechooser";
@@ -34,7 +34,7 @@ in {
       [filechooser]
       cmd = yazi-wrapper.sh
       default_dir = ${config.home.homeDirectory}
-      env = TERMCMD = ${cmd.terminal} -T "filechooser" -e
+      env = TERMCMD = ${global.cmd.terminal} -T "filechooser" -e
     '';
   };
 }
