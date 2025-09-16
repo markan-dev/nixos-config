@@ -21,6 +21,7 @@ in {
       impala
       libqalculate
       wiremix
+      wireplumber
       wl-clip-persist
       zathura
     ];
