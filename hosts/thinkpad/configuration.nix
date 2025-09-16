@@ -10,13 +10,9 @@
 
     unfreePackages = [
       "android-studio-stable"
-      "steam"
-      "steam-unwrapped"
     ];
 
     programs = {
-      steam.enable = true;
-
       hyprland = let
         internal = "eDP-1";
         external = "DP-1";
