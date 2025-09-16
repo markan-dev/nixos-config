@@ -15,6 +15,5 @@ in {
     enable = true;
     withUWSM = true;
     systemd.setPath.enable = true;
-    xwayland.enable = true;
   };
 }

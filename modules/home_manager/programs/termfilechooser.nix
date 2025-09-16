@@ -18,7 +18,6 @@ in {
 
       extraPortals = with pkgs; [
         xdg-desktop-portal-termfilechooser
-        xdg-desktop-portal-gtk
       ];
 
       config.common = {
