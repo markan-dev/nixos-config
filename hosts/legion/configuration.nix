@@ -1,4 +1,4 @@
-{
+{pkgs, ...}: {
   imports = [
     ./hardware-configuration.nix
   ];
@@ -7,6 +7,9 @@
     common.enable = true;
     timeZone = "Europe/Warsaw";
     users = ["maro"];
+    packages = with pkgs; [
+      prismlauncher
+    ];
 
     unfreePackages = [
       "android-studio-stable"
