@@ -20,6 +20,7 @@ in {
       hyprsunset
       impala
       libqalculate
+      pulseaudio
       wiremix
       wireplumber
       wl-clip-persist
