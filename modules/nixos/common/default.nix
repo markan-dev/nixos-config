@@ -36,6 +36,7 @@ in {
       programs = {
         fish.enable = true;
         hyprland.enable = true;
+        obs-studio.enable = true;
 
         networkmanager = {
           enable = true;
