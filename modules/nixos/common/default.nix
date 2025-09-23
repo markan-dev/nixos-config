@@ -17,14 +17,17 @@ in {
       efi.canTouchEfiVariables = true;
     };
 
-    hardware.graphics = {
-      enable = true;
-      enable32Bit = true;
+    hardware = {
+      bluetooth.enable = true;
+
+      graphics = {
+        enable = true;
+        enable32Bit = true;
+      };
     };
 
     custom = {
       disko.enable = true;
-      hardware.bluetooth.enable = true;
       homeManager.enable = true;
 
       programs = {
