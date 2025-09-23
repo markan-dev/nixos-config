@@ -3,6 +3,10 @@
     ./hardware-configuration.nix
   ];
 
+  system.activationScripts.unblockBluetooth.text = ''
+    rfkill unblock bluetooth
+  '';
+
   custom = {
     common.enable = true;
     timeZone = "Europe/Warsaw";
