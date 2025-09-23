@@ -3,9 +3,9 @@
   config,
   ...
 }: let
-  cfg = config.custom.graphics.nvidia;
+  cfg = config.custom.hardware.nvidia;
 in {
-  options.custom.graphics.nvidia = {
+  options.custom.hardware.nvidia = {
     enable = lib.mkEnableOption "nvidia";
 
     prime = {

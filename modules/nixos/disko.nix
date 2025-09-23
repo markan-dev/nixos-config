@@ -4,8 +4,12 @@
   inputs,
   ...
 }: let
-  cfg = config.custom.common;
+  cfg = config.custom.disko;
 in {
+  options.custom.disko = {
+    enable = lib.mkEnableOption "disko";
+  };
+
   imports = [
     inputs.disko.nixosModules.disko
   ];

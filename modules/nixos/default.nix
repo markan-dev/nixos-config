@@ -15,7 +15,8 @@ in {
 
   imports = [
     ./common
-    ./graphics
+    ./disko.nix
+    ./hardware
     ./home_manager.nix
     ./programs
     ./services

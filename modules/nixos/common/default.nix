@@ -9,10 +9,6 @@ in {
     enable = lib.mkEnableOption "common";
   };
 
-  imports = [
-    ./disko.nix
-  ];
-
   config = lib.mkIf cfg.enable {
     security.polkit.enable = true;
 
@@ -21,16 +17,14 @@ in {
       efi.canTouchEfiVariables = true;
     };
 
-    hardware = {
-      bluetooth.enable = true;
-
-      graphics = {
-        enable = true;
-        enable32Bit = true;
-      };
+    hardware.graphics = {
+      enable = true;
+      enable32Bit = true;
     };
 
     custom = {
+      disko.enable = true;
+      hardware.bluetooth.enable = true;
       homeManager.enable = true;
 
       programs = {

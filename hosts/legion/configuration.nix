@@ -17,7 +17,7 @@
       "steam-unwrapped"
     ];
 
-    graphics.nvidia = {
+    hardware.nvidia = {
       enable = false;
       prime = {
         enable = true;
