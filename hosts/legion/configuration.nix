@@ -4,7 +4,7 @@
   ];
 
   system.activationScripts.unblockBluetooth.text = ''
-    rfkill unblock bluetooth
+    rfkill unblock bluetooth || true
   '';
 
   custom = {
