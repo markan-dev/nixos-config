@@ -3,8 +3,8 @@
     ./hardware-configuration.nix
   ];
 
-  system.activationScripts.unblockBluetooth.text = ''
-    rfkill unblock bluetooth || true
+  environment.loginShellInit = ''
+    rfkill unblock bluetooth
   '';
 
   custom = {
