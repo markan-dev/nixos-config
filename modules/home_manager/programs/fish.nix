@@ -18,7 +18,7 @@ in {
 
       loginShellInit = ''
         if uwsm check may-start
-          uwsm start hyprland
+          exec uwsm start hyprland
         end
       '';
     };
