@@ -21,6 +21,7 @@ in {
       impala
       libqalculate
       pulseaudio
+      tldr
       wiremix
       wireplumber
       wl-clip-persist
