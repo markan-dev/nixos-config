@@ -18,7 +18,7 @@
       in {
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            python314Full
+            python314
             uv
             cargo
             rustc
