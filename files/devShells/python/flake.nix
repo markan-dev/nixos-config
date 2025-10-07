@@ -25,7 +25,7 @@
           ];
 
           shellHook = ''
-            if [ ! -d "pyproject.toml" ]; then
+            if ! [ -f "pyproject.toml" ]; then
                 uv init
             fi
             uv add ${nixpkgs.lib.concatLines requirements}
