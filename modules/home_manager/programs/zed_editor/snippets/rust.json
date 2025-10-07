@@ -2,11 +2,26 @@
     "const-arg": {
         "body": ["const ${1:N}: ${2:usize}"]
     },
-    "struct": {
+    "pub-struct": {
         "body": [
             "#[derive(Debug, Clone)]",
             "pub struct ${1:StructName} {",
             "    ${2:field_name}: ${3:type}",
+            "}"
+        ]
+    },
+    "mod-tests": {
+        "body": [
+            "#[cfg(test)]",
+            "mod tests {",
+            "    use pretty_assertions::assert_eq;",
+            "    use test_case::test_case;",
+            "",
+            "    use super::*;",
+            "    #[test]",
+            "    fn test_${1:function_name}() {",
+            "        ${2:body}",
+            "    }",
             "}"
         ]
     }
