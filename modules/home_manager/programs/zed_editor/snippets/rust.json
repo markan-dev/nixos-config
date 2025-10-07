@@ -6,11 +6,11 @@
         "body": [
             "#[derive(Debug, Clone)]",
             "pub struct ${1:StructName} {",
-            "    ${2:field_name}: ${3:type}",
+            "    ${2:field_name}: ${3:Type}",
             "}"
         ]
     },
-    "mod-tests": {
+    "tests-mod": {
         "body": [
             "#[cfg(test)]",
             "mod tests {",
@@ -18,9 +18,10 @@
             "    use test_case::test_case;",
             "",
             "    use super::*;",
+            "",
             "    #[test]",
             "    fn test_${1:function_name}() {",
-            "        ${2:body}",
+            "        ${2}",
             "    }",
             "}"
         ]
