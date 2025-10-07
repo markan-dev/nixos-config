@@ -1,11 +1,11 @@
 {
-    "reuse-mod": {
+    "mod!": {
         "body": ["mod ${1:name};", "pub use ${1:name}::*;"]
     },
-    "const-arg": {
+    "const_arg!": {
         "body": ["const ${1:N}: ${2:usize}"]
     },
-    "pub-struct": {
+    "struct!": {
         "body": [
             "#[derive(Debug, Clone)]",
             "pub struct ${1:StructName} {",
@@ -13,7 +13,7 @@
             "}"
         ]
     },
-    "tests-mod": {
+    "tests!": {
         "body": [
             "#[cfg(test)]",
             "mod tests {",
