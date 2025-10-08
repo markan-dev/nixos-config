@@ -519,7 +519,7 @@ in {
           if [ "$template" ]; then
             echo "Selected template: $template"
             cp "${devShellsDir}/.envrc" .
-            cp -r "${devShellsDir}/$template/*" .
+            cp -r "${devShellsDir}/$template"/* .
           else
             echo "Canceled"
           fi
