@@ -15,6 +15,7 @@
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
             cmake
+            clang
           ];
         };
       }

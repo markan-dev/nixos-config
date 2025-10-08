@@ -11,6 +11,7 @@ in {
       "git-firefly"
       "html"
       "lua"
+      "neocmake"
       "nix"
       "pylsp"
       "python-refactoring"
