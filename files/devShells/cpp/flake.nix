@@ -17,6 +17,7 @@
             clang
             clang-tools
             cmake
+            libcxx
           ];
         };
       }
