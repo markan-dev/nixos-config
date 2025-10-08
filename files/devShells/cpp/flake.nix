@@ -18,6 +18,8 @@
             clang-tools
             cmake
             libcxx
+            libllvm
+            lldb
           ];
         };
       }
