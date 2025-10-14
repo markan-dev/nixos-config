@@ -11,7 +11,9 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    wayland.windowManager.hyprland.settings.windowrule = ["opacity 0.8, class:^Element$"];
+    wayland.windowManager.hyprland.settings.windowrule = [
+      "opacity 0.8, class:^Element$"
+    ];
 
     programs.element-desktop = {
       enable = true;
