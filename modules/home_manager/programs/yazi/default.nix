@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }: let
   cfg = config.custom.programs.yazi;
@@ -21,14 +22,20 @@ in {
     programs.yazi = {
       enable = true;
       initLua = ./init.lua;
+
+      package = pkgs.yazi.override {
+        _7zz = pkgs._7zz-rar;
+      };
+
       settings.mgr = {
+        linemode = "size";
+        scrolloff = 255;
+
         ratio = [
           1
           2
           3
         ];
-        linemode = "size";
-        scrolloff = 255;
       };
     };
   };

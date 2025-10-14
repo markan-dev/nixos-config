@@ -9,7 +9,7 @@
     users = ["maro"];
 
     unfreePackages = [
-      "android-studio-stable"
+      "7zz"
     ];
 
     programs = {

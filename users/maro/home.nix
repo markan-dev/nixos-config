@@ -9,7 +9,6 @@ in {
   colorScheme = inputs.nix-colors.colorSchemes.onedark;
 
   home.packages = with pkgs; [
-    android-studio
     libreoffice-fresh
     nerd-fonts.jetbrains-mono
     usbutils
