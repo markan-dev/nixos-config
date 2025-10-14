@@ -9,6 +9,7 @@ in {
     programs.zed-editor.userSettings = {
       collaboration_panel.button = false;
       debugger.button = false;
+      features.edit_prediction_provider = "none";
       git_panel.button = false;
       notification_panel.button = false;
       outline_panel.button = false;
