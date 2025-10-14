@@ -116,7 +116,7 @@ in {
             ])
             (withMod "${cfg.mainMod} ALT" [
               "G, togglegroup"
-              "L, lockactivegroup"
+              "B, lockactivegroup"
               "TAB, changegroupactive"
             ])
             (withMod "${cfg.mainMod} ALT SHIFT" [
