@@ -78,7 +78,7 @@ in {
     in {
       text = ''
         show_system() {
-          notify-send -u normal -c system "System" "$1"
+            dunstify -u normal -c system "System" "$1"
         }
 
         collect_garbage() {
@@ -121,7 +121,7 @@ in {
         }
 
         show_gamemode() {
-          notify-send -u low -c gamemode -h string:x-dunst-stack-tag:overwrite "Gamemode" "$1"
+          dunstify -u low -c gamemode -h string:x-dunst-stack-tag:overwrite "Gamemode" "$1"
         }
 
         toggle_gamemode() {
@@ -163,6 +163,7 @@ in {
       ];
 
       deps = with pkgs; [
+        dunst
         swaybg
         waybar
       ];
@@ -320,7 +321,7 @@ in {
           icon=$(get_icon "$value" "''${@:4}")
           ((value == 0)) && value=1
 
-          notify-send -u low -c "$category" -h string:x-dunst-stack-tag:overwrite "$icon$label" -h int:value:"$value"
+          dunstify -u low -c "$category" -h string:x-dunst-stack-tag:overwrite "$icon$label" -h int:value:"$value"
         }
 
         toggle() {
@@ -328,7 +329,7 @@ in {
         }
 
         show() {
-          notify-send -u normal "$1" "$2"
+          dunstify -u normal "$1" "$2"
         }
       '';
 
@@ -336,6 +337,10 @@ in {
         "show"
         "show_progress"
         "toggle"
+      ];
+
+      deps = with pkgs; [
+        dunst
       ];
     };
 
@@ -357,7 +362,7 @@ in {
             message=$1
             title=$2
 
-            notify-send -u low -c "player" -h string:x-dunst-stack-tag:custom "$title" "$message"
+            dunstify -u low -c "player" -h string:x-dunst-stack-tag:custom "$title" "$message"
           }
 
           query_player() {
@@ -438,6 +443,7 @@ in {
         ];
 
         deps = with pkgs; [
+          dunst
           playerctl
         ];
       };
@@ -475,7 +481,7 @@ in {
         }
 
         show_kill() {
-          notify-send -u normal -c kill "Kill" "$1"
+          dunstify -u normal -c kill "Kill" "$1"
         }
 
         kill_active() {
@@ -536,6 +542,7 @@ in {
       ];
 
       deps = with pkgs; [
+        dunst
         hyprlock
         hyprpicker
         hyprshot
