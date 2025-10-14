@@ -71,10 +71,10 @@ in {
     };
 
     system_utils = let
-      rebuild = "";
-
       mkGamemodeArgs = args:
-        args |> map (arg: "      keyword ${arg};") |> concatStringsSep "\n";
+        args
+        |> map (arg: "      keyword ${arg};")
+        |> concatStringsSep "\n";
     in {
       text = ''
         show_system() {
