@@ -13,7 +13,7 @@
     users = ["maro"];
     packages = with pkgs; [
       android-studio
-      freecad-wayland
+      freecad
       prismlauncher
     ];
 

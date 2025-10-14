@@ -14,12 +14,8 @@ in {
     input = {
       layout = lib.mkOption {default = "en";};
       repeat = {
-        delay = lib.mkOption {
-          default = 200;
-        };
-        rate = lib.mkOption {
-          default = 25;
-        };
+        delay = lib.mkOption {default = 200;};
+        rate = lib.mkOption {default = 25;};
       };
       options = lib.mkOption {default = "";};
       disableTouchpadWhileTyping = lib.mkOption {default = true;};
