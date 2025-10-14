@@ -12,6 +12,7 @@
     timeZone = "Europe/Warsaw";
     users = ["maro"];
     packages = with pkgs; [
+      freecad
       prismlauncher
     ];
 
