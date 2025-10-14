@@ -11,6 +11,7 @@ in {
       debugger.button = false;
       features.edit_prediction_provider = "none";
       git_panel.button = false;
+      global_lsp_settings.button = false;
       notification_panel.button = false;
       outline_panel.button = false;
       preview_tabs.enabled = false;
@@ -19,8 +20,8 @@ in {
       vim_mode = false;
 
       terminal = {
-        toolbar.breadcrumbs = false;
         button = false;
+        toolbar.breadcrumbs = false;
       };
 
       project_panel = {
@@ -40,8 +41,8 @@ in {
       };
 
       telemetry = {
-        metrics = false;
         diagnostics = false;
+        metrics = false;
       };
 
       agent = {
