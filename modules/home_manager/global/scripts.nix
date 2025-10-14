@@ -71,7 +71,7 @@ in {
     };
 
     system_utils = let
-      rebuild = "sudo nixos-rebuild switch --show-trace --flake ${cfg.flakeDir}";
+      rebuild = "";
 
       mkGamemodeArgs = args:
         args |> map (arg: "      keyword ${arg};") |> concatStringsSep "\n";
@@ -84,13 +84,15 @@ in {
         collect_garbage() {
           if sudo nix-collect-garbage -d; then
             show_system "Garbage collected"
+            rebuild
           else
             show_system "Garbage collection failed"
           fi
         }
 
         rebuild() {
-          if ${rebuild}; then
+          if sudo nixos-rebuild switch --show-trace --flake ${cfg.flakeDir}
+          then
             reload_config
             show_system "Rebuild finished"
           else
@@ -99,9 +101,9 @@ in {
         }
 
         upgrade() {
-          if ${rebuild} --upgrade; then
-            reload_config
+          if nix flake update --flake ${cfg.flakeDir}; then
             show_system "Upgrade finished"
+            rebuild
           else
             show_system "Upgrade failed"
           fi
