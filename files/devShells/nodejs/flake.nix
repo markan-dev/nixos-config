@@ -16,6 +16,13 @@
           buildInputs = with pkgs; [
             nodejs
           ];
+
+          shellHook = ''
+            if ! [ -d "node_modules" ]; then
+              echo not
+            fi
+            npm run dev
+          '';
         };
       }
     );
