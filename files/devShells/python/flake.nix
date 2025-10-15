@@ -26,7 +26,7 @@
 
           shellHook = ''
             if ! [ -f "pyproject.toml" ]; then
-                uv init
+              uv init
             fi
             uv add ${nixpkgs.lib.concatLines requirements}
             source .venv/bin/activate

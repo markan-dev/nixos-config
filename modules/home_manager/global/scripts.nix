@@ -78,7 +78,7 @@ in {
     in {
       text = ''
         show_system() {
-            dunstify -u normal -c system "System" "$1"
+          dunstify -u normal -c system "System" "$1"
         }
 
         collect_garbage() {
