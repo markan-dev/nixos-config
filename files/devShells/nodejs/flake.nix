@@ -19,7 +19,7 @@
 
           shellHook = ''
             if ! [ -d "node_modules" ]; then
-              echo not
+              npm i
             fi
             npm run dev
           '';
