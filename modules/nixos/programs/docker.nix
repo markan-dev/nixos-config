@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }: let
   cfg = config.custom.programs.docker;
@@ -10,6 +11,11 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
+    environment.systemPackages = with pkgs; [
+      docker-compose
+      docker-buildx
+    ];
+
     virtualisation.docker = {
       enable = false;
 
