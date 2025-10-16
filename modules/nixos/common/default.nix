@@ -26,8 +26,6 @@ in {
       };
     };
 
-    virtualisation.docker.enable = true;
-
     custom = {
       disko.enable = true;
       homeManager.enable = true;
@@ -36,6 +34,7 @@ in {
         fish.enable = true;
         hyprland.enable = true;
         obs-studio.enable = true;
+        docker.enable = true;
 
         networkmanager = {
           enable = true;

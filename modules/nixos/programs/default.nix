@@ -1,5 +1,6 @@
 {
   imports = [
+    ./docker.nix
     ./fish.nix
     ./hyprland.nix
     ./networkmanager.nix
