@@ -7,6 +7,8 @@
 in {
   config = lib.mkIf cfg.enable {
     programs.zed-editor.extensions = [
+      "dockerfile"
+      "ejs"
       "emmet"
       "git-firefly"
       "html"
