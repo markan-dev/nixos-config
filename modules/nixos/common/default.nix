@@ -26,6 +26,8 @@ in {
       };
     };
 
+    virtualisation.docker.enable = true;
+
     custom = {
       disko.enable = true;
       homeManager.enable = true;
