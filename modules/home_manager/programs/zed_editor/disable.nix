@@ -45,6 +45,11 @@ in {
         metrics = false;
       };
 
+      title_bar = {
+        show_sign_in = false;
+        show_onboarding_banner = false;
+      };
+
       agent = {
         enabled = false;
         button = false;
