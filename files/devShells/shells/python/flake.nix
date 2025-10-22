@@ -15,9 +15,9 @@
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
             cargo
-            python313
-            python313Packages.python-lsp-server
+            python314
             python313Packages.pygls
+            python313Packages.python-lsp-server
             rustc
             ty
             uv
