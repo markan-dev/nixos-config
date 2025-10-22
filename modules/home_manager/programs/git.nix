@@ -16,10 +16,13 @@ in {
       enable = true;
 
       settings = {
-        name = cfg.username;
-        email = cfg.email;
         pull.rebase = false;
         init.defaultBranch = "master";
+
+        user = {
+          name = cfg.username;
+          email = cfg.email;
+        };
       };
     };
   };
