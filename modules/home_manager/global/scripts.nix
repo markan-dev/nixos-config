@@ -526,8 +526,8 @@ in {
 
           if [ "$template" ]; then
             echo "Selected template: $template"
-            cp -r "${devShellsDir}/general"/* .
-            cp -r "${devShellsDir}/$template"/* .
+            cp -arvT "${devShellsDir}/general" .
+            cp -arvT "${devShellsDir}/shells/$template" .
           else
             echo "Canceled"
           fi
