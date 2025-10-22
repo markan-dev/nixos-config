@@ -14,10 +14,10 @@ in {
   config = lib.mkIf cfg.enable {
     programs.git = {
       enable = true;
-      userName = cfg.username;
-      userEmail = cfg.email;
 
-      extraConfig = {
+      settings = {
+        name = cfg.username;
+        email = cfg.email;
         pull.rebase = false;
         init.defaultBranch = "master";
       };
