@@ -14,6 +14,12 @@
       in {
         default = pkgs.mkShell {
           buildInputs = [];
+
+          shellHook = ''
+            if [ ! -d ".git" ]; then
+              git init
+            fi
+          '';
         };
       }
     );

@@ -11,25 +11,18 @@
     devShells = nixpkgs.lib.genAttrs systems (
       system: let
         pkgs = nixpkgs.legacyPackages.${system};
-
-        requirements = [
-          "cst_lsp"
-        ];
       in {
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            python314
-            uv
             cargo
+            pyright
+            python314
             rustc
+            uv
           ];
 
           shellHook = ''
-            if ! [ -f "pyproject.toml" ]; then
-              uv init
-            fi
-            uv add ${nixpkgs.lib.concatLines requirements}
-            source .venv/bin/activate
+            uv sync
           '';
         };
       }

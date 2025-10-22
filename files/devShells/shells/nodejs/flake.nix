@@ -18,10 +18,10 @@
           ];
 
           shellHook = ''
-            if [ ! -d "node_modules" ] && [ -f "package.json" ]; then
-              echo "Installing node packages..."
-              npm i
+            if [ ! -d ".git" ]; then
+                git init
             fi
+            npm i
           '';
         };
       }
