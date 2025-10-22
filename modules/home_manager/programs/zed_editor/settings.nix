@@ -36,7 +36,9 @@ in {
           };
         };
         Python = {
-          formatter = [{code_action = "source.fixAll.ruff";}];
+          formatter.code_actions_on_format = {
+            "source.fixAll.ruff" = true;
+          };
         };
       };
 
