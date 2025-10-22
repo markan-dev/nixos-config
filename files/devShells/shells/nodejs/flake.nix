@@ -18,7 +18,8 @@
           ];
 
           shellHook = ''
-            if ! [ -d "node_modules" ] && [ -f "package.json"]; then
+            if [ ! -d "node_modules" ] && [ -f "package.json" ]; then
+              echo "Installing node packages..."
               npm i
             fi
           '';
