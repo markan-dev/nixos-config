@@ -37,9 +37,20 @@ in {
             };
           };
         };
+        Python = {
+          language_servers = [
+            "ty"
+            "!basedpyright"
+            "..."
+          ];
+        };
       };
 
       lsp = {
+        basedpyright.settings.analysis = {
+          diagnosticMode = "workspace";
+          "inlayHints.callArgumentNames" = false;
+        };
         rust-analyzer.initialization_options = {
           rustfmt.extraArgs = ["--unstable-features"];
           check.command = "clippy";

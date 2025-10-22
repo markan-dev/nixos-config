@@ -14,12 +14,11 @@
       in {
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            docker
             nodejs
           ];
 
           shellHook = ''
-            if ! [ -d "node_modules" ]; then
+            if ! [ -d "node_modules" ] && [ -f "package.json"]; then
               npm i
             fi
           '';

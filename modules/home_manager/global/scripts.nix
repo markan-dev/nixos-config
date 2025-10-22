@@ -517,7 +517,7 @@ in {
           local template
 
           template=$(select_option "Choose template" ${
-          ../../../files/devShells
+          ../../../files/devShells/shells
           |> readDir
           |> lib.filterAttrs (_: type: type == "directory")
           |> attrNames
@@ -526,7 +526,7 @@ in {
 
           if [ "$template" ]; then
             echo "Selected template: $template"
-            cp "${devShellsDir}/.envrc" .
+            cp -r "${devShellsDir}/general"/* .
             cp -r "${devShellsDir}/$template"/* .
           else
             echo "Canceled"

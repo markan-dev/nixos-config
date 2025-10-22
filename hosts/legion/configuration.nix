@@ -13,6 +13,7 @@
     users = ["maro"];
     packages = with pkgs; [
       android-studio
+      davinci-resolve
       freecad
       prismlauncher
     ];
@@ -20,6 +21,7 @@
     unfreePackages = [
       "7zz"
       "android-studio-stable"
+      "davinci-resolve"
       "steam"
       "steam-unwrapped"
     ];
