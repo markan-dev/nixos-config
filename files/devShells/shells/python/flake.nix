@@ -19,7 +19,6 @@
             python313Packages.pygls
             python313Packages.python-lsp-server
             rustc
-            ty
             uv
           ];
 

@@ -101,9 +101,11 @@ in {
         }
 
         upgrade() {
-          if nix flake update --flake ${cfg.flakeDir}; then
+          if sudo nix flake update --flake ${cfg.flakeDir}; then
             show_system "Upgrade finished"
             rebuild
+            show_system "Rebooting..."
+            reboot
           else
             show_system "Upgrade failed"
           fi

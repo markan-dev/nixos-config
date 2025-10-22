@@ -30,19 +30,13 @@ in {
 
       languages = {
         Nix = {
-          formatter = {
-            external = {
-              command = "alejandra";
-              arguments = ["--quiet" "--"];
-            };
+          formatter.external = {
+            command = "alejandra";
+            arguments = ["--quiet" "--"];
           };
         };
         Python = {
-          language_servers = [
-            "ty"
-            "!basedpyright"
-            "..."
-          ];
+          formatter = [{code_action = "source.fixAll.ruff";}];
         };
       };
 

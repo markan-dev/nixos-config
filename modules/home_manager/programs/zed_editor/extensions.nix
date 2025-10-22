@@ -16,9 +16,7 @@ in {
       "lua"
       "neocmake"
       "nix"
-      "pylsp"
       "python-refactoring"
-      "python-requirements"
       "toml"
     ];
   };
