@@ -15,14 +15,20 @@
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
             cargo
-            pyright
-            python314
+            python313
+            python313Packages.python-lsp-server
+            python313Packages.pygls
             rustc
+            ty
             uv
           ];
 
           shellHook = ''
+            if [ ! -d ".git" ]; then
+                git init
+            fi
             uv sync
+            source .venv/bin/activate
           '';
         };
       }
