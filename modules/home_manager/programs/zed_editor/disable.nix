@@ -7,6 +7,7 @@
 in {
   config = lib.mkIf cfg.enable {
     programs.zed-editor.userSettings = {
+      auto_update = false;
       collaboration_panel.button = false;
       debugger.button = false;
       features.edit_prediction_provider = "none";
