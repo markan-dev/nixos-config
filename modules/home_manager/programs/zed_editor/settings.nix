@@ -57,7 +57,7 @@ in {
         };
       };
 
-      load_direnv = "direct";
+      load_direnv = "shell_hook";
 
       diagnostics = {
         include_warnings = true;
