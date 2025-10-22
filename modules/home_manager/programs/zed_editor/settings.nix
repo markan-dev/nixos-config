@@ -2,10 +2,12 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.custom.programs.zed-editor;
   global = config.custom.global;
-in {
+in
+{
   config = lib.mkIf cfg.enable {
     programs.zed-editor.userSettings = {
       buffer_font_family = global.fontFamily;
@@ -26,17 +28,20 @@ in {
       ui_font_size = 18;
       use_smartcase_search = true;
       vertical_scroll_margin = 20;
-      wrap_guides = [80];
+      wrap_guides = [ 80 ];
 
       languages = {
         Nix = {
           formatter.external = {
             command = "alejandra";
-            arguments = ["--quiet" "--"];
+            arguments = [
+              "--quiet"
+              "--"
+            ];
           };
         };
         Python = {
-          formatter.code_actions_on_format = {
+          code_actions_on_format = {
             "source.fixAll.ruff" = true;
           };
         };
@@ -44,7 +49,7 @@ in {
 
       lsp = {
         rust-analyzer.initialization_options = {
-          rustfmt.extraArgs = ["--unstable-features"];
+          rustfmt.extraArgs = [ "--unstable-features" ];
           check.command = "clippy";
         };
         nil.settings.flake = {
