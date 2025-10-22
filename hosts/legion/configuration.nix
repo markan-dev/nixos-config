@@ -7,6 +7,10 @@
     rfkill unblock bluetooth
   '';
 
+  hardware.graphics.extraPackages = with pkgs; [
+    rocmPackages.clr.icd
+  ];
+
   custom = {
     common.enable = true;
     timeZone = "Europe/Warsaw";
