@@ -2,7 +2,8 @@
 
 using std::cout;
 
-int main() {
+int main()
+{
     cout << "Hello world!\n";
     return 0;
 }
