@@ -32,16 +32,14 @@ in {
         Nix = {
           formatter.external = {
             command = "alejandra";
-            arguments = [
-              "--quiet"
-              "--"
-            ];
+            arguments = ["--quiet" "--"];
           };
         };
         Python = {
           code_actions_on_format = {
             "source.fixAll.ruff" = true;
           };
+          lsp_servers = ["ruff" "basedpyright"];
         };
       };
 
