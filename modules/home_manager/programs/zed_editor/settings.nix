@@ -11,6 +11,7 @@ in {
       buffer_font_family = global.fontFamily;
       buffer_font_size = 17;
       buffer_line_height = "standard";
+      close_on_file_delete = true;
       cursor_shape = "block";
       debugger.dock = "right";
       format_on_save = "on";
@@ -39,7 +40,7 @@ in {
           code_actions_on_format = {
             "source.fixAll.ruff" = true;
           };
-          lsp_servers = ["ruff" "basedpyright"];
+          language_servers = ["ruff" "basedpyright"];
         };
       };
 
