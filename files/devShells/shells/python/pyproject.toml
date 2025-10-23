@@ -11,7 +11,8 @@ dev = [
 ]
 
 [tool.ruff.lint]
-select = ["I"]
+select = ["ALL"]
+ignore = ["ANN201", "D103", "D100", "T201"]
 
-[tool.ruff.format]
+[tool.furr.format]
 quote-style = "single"
