@@ -112,6 +112,15 @@ in {
         #urlbar-container {
           background-color: transparent !important;
         }
+        #urlbar-input {
+          margin-left: 0.5em !important;
+        }
+        #zen-sidebar-top-buttons-customization-target,
+        #zen-copy-url-button,
+        #identity-box,
+        .titlebar-close {
+          display: none;
+        }
         #back-button,
         #forward-button,
         #reload-button,
@@ -176,13 +185,9 @@ in {
           }
         }
         #PanelUI-menu-button::before {
-          content: "";
+          content: "";
           color: var(--custom-menu) !important;
-          padding-right: 6px !important;
-        }
-        .titlebar-close::before {
-          content: "";
-          color: var(--custom-close) !important;
+          padding-right: 5px !important;
         }
         #unified-extensions-button,
         #canvasblocker_kkapsner_de-BAP,
@@ -190,8 +195,7 @@ in {
         #\37 esoorv3_alefvanoon_anonaddy_me-BAP,
         #\32 _0_disconnect_me-BAP,
         #ublock0_raymondhill_net-BAP,
-        #PanelUI-menu-button,
-        .titlebar-close {
+        #PanelUI-menu-button {
           cursor: pointer !important;
           margin-right: 20px !important;
           padding: 0 !important;
