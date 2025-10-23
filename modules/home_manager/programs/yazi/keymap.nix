@@ -14,9 +14,18 @@
       desc = "Move in relative steps";
     });
 
-  mkBinds = creator: binds: lib.mapAttrsToList creator binds;
+  mkBindsCreator = creator: binds: lib.mapAttrsToList creator binds;
 
-  mkGoToBinds = mkBinds (
+  mkBinds = mkBindsCreator (
+    on: {
+      run,
+      desc,
+    }: {
+      inherit on run desc;
+    }
+  );
+
+  mkGoToBinds = mkBindsCreator (
     key: {
       dir,
       desc ? dir,
@@ -27,7 +36,7 @@
     }
   );
 
-  mkSudoBinds = mkBinds (
+  mkSudoBinds = mkBindsCreator (
     key: {
       cmd,
       desc ? cmd,
@@ -38,7 +47,7 @@
     }
   );
 
-  mkPluginBinds = mkBinds (
+  mkPluginBinds = mkBindsCreator (
     key: name: {
       on = key;
       run = "plugin ${name}";
@@ -49,18 +58,28 @@ in {
   config = with builtins;
     lib.mkIf cfg.enable {
       programs.yazi.keymap.mgr.prepend_keymap = concatLists [
+        (mkBinds {
+          "<C-o>" = {
+            run = ["open" "quit"];
+            desc = "Open and quit yazi";
+          };
+          "<C-Enter>" = {
+            run = ["open" "quit"];
+            desc = "Open and quit yazi";
+          };
+        })
         (mkMotionBinds (lib.range 1 9))
         (mkPluginBinds {
-          C = "chmod";
-          M = "mount";
+          "C" = "chmod";
+          "M" = "mount";
         })
         (mkGoToBinds (
           {
-            m = {
+            "m" = {
               dir = "/run/media/${config.home.username}";
               desc = "Media";
             };
-            t = {
+            "t" = {
               dir = "~/.local/share/Trash/files";
               desc = "Trash";
             };
@@ -68,34 +87,34 @@ in {
           // cfg.goToBinds
         ))
         (mkSudoBinds {
-          p = {
+          "p" = {
             cmd = "paste";
           };
-          P = {
+          "P" = {
             cmd = "paste --force";
             desc = "force paste";
           };
-          r = {
+          "r" = {
             cmd = "rename";
           };
           "-" = {
             cmd = "link";
           };
-          _ = {
+          "_" = {
             cmd = "link --relative";
             desc = "relative link";
           };
           "<C-->" = {
             cmd = "hardlink";
           };
-          a = {
+          "a" = {
             cmd = "mk";
           };
-          d = {
+          "d" = {
             cmd = "remove";
             desc = "trash";
           };
-          D = {
+          "D" = {
             cmd = "remove --permanently";
             desc = "delete";
           };
