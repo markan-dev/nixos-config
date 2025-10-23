@@ -26,8 +26,9 @@ in {
     };
 
     userDirs = [
-      "Work"
       "School"
+      "Videos"
+      "Work"
     ];
 
     programs = {
@@ -123,13 +124,22 @@ in {
 
       yazi = {
         goToBinds = {
-          f = {
+          "f" = {
             dir = cfg.flakeDir;
             desc = "Flake";
           };
-          p.dir = "~/Pictures";
-          s.dir = "~/School";
-          w.dir = "~/Work";
+          "p" = {
+            dir = "~/Pictures";
+          };
+          "s" = {
+            dir = "~/School";
+          };
+          "w" = {
+            dir = "~/Work";
+          };
+          "v" = {
+            dir = "~/Videos";
+          };
         };
       };
     };
