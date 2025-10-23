@@ -13,6 +13,3 @@ dev = [
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = ["ANN201", "D103", "D100", "T201"]
-
-[tool.furr.format]
-quote-style = "single"
