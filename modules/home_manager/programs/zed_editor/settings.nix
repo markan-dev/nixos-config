@@ -42,7 +42,6 @@ in {
           };
           language_servers = [
             "pylsp"
-            "pyright"
             "basedpyright"
             "ruff"
           ];
