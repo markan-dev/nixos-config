@@ -40,7 +40,12 @@ in {
           code_actions_on_format = {
             "source.fixAll.ruff" = true;
           };
-          language_servers = ["ruff" "basedpyright"];
+          language_servers = [
+            "pylsp"
+            "pyright"
+            "basedpyright"
+            "ruff"
+          ];
         };
       };
 
@@ -52,6 +57,9 @@ in {
         nil.settings.flake = {
           autoArchive = true;
           autoEvalInputs = true;
+        };
+        basedpyright.settings.analysis = {
+          diagnosticMode = "workspace";
         };
       };
 

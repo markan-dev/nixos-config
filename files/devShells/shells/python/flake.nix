@@ -15,6 +15,7 @@
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
             pyright
+            python313Packages.python-lsp-server
             python314
             ruff
             uv
