@@ -1,3 +1,4 @@
 python_lsp
-per machine user config
+zen styles
 zed keybinds
+per machine user config
