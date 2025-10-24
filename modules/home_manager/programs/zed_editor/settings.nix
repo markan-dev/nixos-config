@@ -41,9 +41,9 @@ in {
             "source.fixAll.ruff" = true;
           };
           language_servers = [
-            "pylsp"
             "basedpyright"
             "ruff"
+            "!ty"
           ];
         };
       };
