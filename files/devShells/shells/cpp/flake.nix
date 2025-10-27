@@ -27,7 +27,6 @@
             if [ ! -d ".git" ]; then
               git init
             fi
-            mkdir build -p
             cd build
             cmake ..
             cmake --build .
