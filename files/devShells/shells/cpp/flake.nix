@@ -14,6 +14,8 @@
       in {
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
+            clang
+            clang-tools
             cmake
             neocmakelsp
           ];
