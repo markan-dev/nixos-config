@@ -14,11 +14,7 @@
       in {
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            clang-tools
-            clangStdenv
             cmake
-            libllvm
-            lldb
             neocmakelsp
           ];
 
