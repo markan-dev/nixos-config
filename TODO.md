@@ -1,0 +1,3 @@
+disable animations
+
+swaywm
