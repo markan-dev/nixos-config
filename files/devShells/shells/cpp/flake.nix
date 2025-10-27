@@ -14,7 +14,6 @@
       in {
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            clang
             clang-tools
             clangStdenv
             cmake
@@ -27,6 +26,7 @@
             if [ ! -d ".git" ]; then
               git init
             fi
+            mkdir -p build
             cd build
             cmake ..
             cmake --build .
