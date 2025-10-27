@@ -50,11 +50,19 @@ in {
       }
 
       #waybar {
+        opacity: 0.8;
         font-family: "${global.fontFamily}";
         font-weight: bold;
         font-size: 16px;
         color: #${base07};
         background: none;
+      }
+
+      #waybar > * {
+        background-color: #${base01};
+        border: ${toString global.border.size}px solid #${base04};
+        border-radius: ${toString global.border.radius}px;
+        margin: ${toString global.gap}px;
       }
 
       tooltip {
@@ -67,24 +75,19 @@ in {
       }
 
       tooltip label {
-        margin: ${toString global.gap}px;
+        margin: 10px;
       }
 
       .modules-left,
       .modules-center,
       .modules-right {
-        background-color: #${base01};
-        border: ${toString global.border.size}px solid #${base04};
-        border-radius: ${toString global.border.radius}px;
-        padding: ${toString (global.gap / 2)}px ${toString (0.8 * global.gap)}px;
-        margin: ${toString global.gap}px;
-        box-shadow: 0 0 3px #000000;
+        padding: 5px 8px;
       }
 
       .modules-left button,
       #window,
       .modules-right .module {
-        margin: 0 ${toString (0.8 * global.gap)}px;
+        margin: 0 8px;
       }
 
       #waybar.empty .modules-center {

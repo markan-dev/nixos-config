@@ -16,23 +16,23 @@ in {
       }
 
       #outer-box {
-        padding: ${toString (2 * global.gap)}px;
+        padding: 20px;
       }
 
       #input {
         border: ${toString global.border.size}px solid #${base0D};
         background-color: #${base00};
         border-radius: ${toString global.border.radius}px;
-        padding: ${toString (global.gap / 2)}px ${toString global.gap}px;
+        padding: 5px 10px;
         box-shadow: none;
       }
 
       #scroll {
-        margin-top: ${toString (2 * global.gap)}px;
+        margin-top: 20px;
       }
 
       #entry {
-        padding: ${toString global.gap}px;
+        padding: 20px;
         border-radius: ${toString global.border.radius}px;
         outline: none;
       }

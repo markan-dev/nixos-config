@@ -1,3 +1,1 @@
-disable animations
-
 swaywm

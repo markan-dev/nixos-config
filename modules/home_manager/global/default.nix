@@ -12,12 +12,12 @@
     flakeDir = lib.mkOption {};
 
     gap = lib.mkOption {
-      default = 10;
+      default = 0;
     };
 
     border = {
-      size = lib.mkOption {default = 2;};
-      radius = lib.mkOption {default = 5;};
+      size = lib.mkOption {default = 1;};
+      radius = lib.mkOption {default = 0;};
     };
   };
 }

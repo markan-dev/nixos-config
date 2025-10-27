@@ -56,18 +56,11 @@ in {
 
         decoration = {
           rounding = global.border.radius;
-          shadow.enabled = true;
-          blur = {
-            enabled = true;
-            passes = 2;
-            size = 5;
-          };
+          shadow.enabled = false;
+          blur.enabled = false;
         };
 
-        animation = [
-          "global, 1, 2, default"
-          "workspaces, 1, 1, default"
-        ];
+        animations.enabled = false;
 
         dwindle = {
           pseudotile = true;
