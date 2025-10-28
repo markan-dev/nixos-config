@@ -19,7 +19,6 @@ in {
       hyprshot
       hyprsunset
       impala
-      libqalculate
       pulseaudio
       tldr
       wiremix
@@ -56,6 +55,7 @@ in {
         hyprpicker.enable = true;
         kitty.enable = true;
         lazygit.enable = true;
+        qalculate.enable = true;
         swaybg.enable = true;
         termfilechooser.enable = true;
         waybar.enable = true;

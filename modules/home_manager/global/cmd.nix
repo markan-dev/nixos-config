@@ -9,7 +9,7 @@ in {
       appLauncher = "${utils} toggle wofi";
       audioController = "${terminal} wiremix -m 100 --enforce-max-volume -v output";
       bluetoothCli = "${terminal} bluetui";
-      calculator = "${terminal} qalc -s autocalc";
+      calculator = "${terminal} qalc";
       collectGarbage = "${system_utils} collect_garbage";
       colorPicker = "${home_utils} pick_color";
       initDevShell = "${home_utils} init_dev_shell";
