@@ -144,7 +144,6 @@ in {
               "D, exec, ${diskUsageAnalyzer}"
               "E, exec, ${editor}"
               "F, fullscreen"
-              "G, exec, ${toggleGameMode}"
               "I, exec, ${systemInfo}"
               "M, exec, ${systemMonitor}"
               "N, exec, ${networkManager}"

@@ -14,6 +14,8 @@ in {
     programs.hyprlock = {
       enable = true;
       settings = with config.colorScheme.palette; {
+        animations.enabled = false;
+
         general = {
           hide_cursor = true;
           ignore_empty_input = true;
@@ -28,16 +30,7 @@ in {
 
         label = {
           text = ''
-            cmd[update:1000]\
-            diff=$((3 - $ATTEMPTS));\
-            if (( $diff > 0 )); then\
-                color='${base0D}';\
-                message=$diff;\
-            else\
-                color='${base08}';\
-                message='locked';\
-            fi;\
-            echo "${config.home.username} (<span foreground='##$color'>$message</span>) $TIME"
+            cmd[update:1000] echo "${config.home.username} $TIME"
           '';
           font_family = global.fontFamily;
           font_size = 24;
