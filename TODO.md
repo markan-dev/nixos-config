@@ -1,2 +1,1 @@
-gamemode
-swaywm
+qcalc
