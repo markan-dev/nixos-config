@@ -113,7 +113,7 @@ in {
           background-color: transparent !important;
         }
         #urlbar-input {
-          margin-left: 0.5em !important;
+          margin-left: 0.8em !important;
         }
         #zen-sidebar-top-buttons-customization-target,
         #zen-copy-url-button,

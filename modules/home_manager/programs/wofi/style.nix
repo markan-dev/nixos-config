@@ -32,7 +32,7 @@ in {
       }
 
       #entry {
-        padding: 10px2;
+        padding: 10px;
         border-radius: ${toString global.border.radius}px;
         outline: none;
       }
