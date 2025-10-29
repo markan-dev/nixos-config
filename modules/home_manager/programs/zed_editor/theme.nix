@@ -9,12 +9,6 @@ in {
     programs.zed-editor.userSettings = {
       theme = "One Dark";
       "experimental.theme_overrides" = with config.colorScheme.palette; {
-        "background" = "#${base00}";
-        "editor.background" = "#${base00}";
-        "editor.gutter.background" = "#${base00}";
-        "status_bar.background" = "#${base00}";
-        "tab.active_background" = "#${base00}";
-        "tab_bar.background" = "#${base00}";
         "terminal.ansi.black" = "#${base00}";
         "terminal.ansi.blue" = "#${base0D}";
         "terminal.ansi.bright_black" = "#${base04}";
@@ -31,7 +25,6 @@ in {
         "terminal.ansi.red" = "#${base08}";
         "terminal.ansi.white" = "#${base07}";
         "terminal.ansi.yellow" = "#${base0A}";
-        "terminal.background" = "#${base00}";
       };
     };
   };
