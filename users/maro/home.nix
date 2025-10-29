@@ -22,7 +22,7 @@ in {
     in rec {
       inherit flakeDir;
       fontFamily = "JetBrainsMono Nerd Font";
-      wallpaperPath = "${flakeDir}/files/wallpapers/watchtower.jpg";
+      wallpaperPath = "${flakeDir}/files/wallpapers/burnout.png";
     };
 
     userDirs = [
