@@ -76,7 +76,7 @@ in {
         ];
 
         group = {
-          "col.border_active" = "rgb(${base0D})";
+          "col.border_active" = "rgb(${base09})";
           "col.border_inactive" = "rgb(${base00})";
           "col.border_locked_active" = "rgb(${base08})";
           "col.border_locked_inactive" = "rgb(${base00})";
@@ -88,8 +88,8 @@ in {
             rounding = 0;
             font_weight_active = "bold";
             font_weight_inactive = "bold";
-            text_color = "rgb(${base07})";
-            "col.active" = "rgb(${base07})";
+            text_color = "rgb(${base09})";
+            "col.active" = "rgb(${base09})";
             "col.inactive" = "rgb(${base00})";
             "col.locked_active" = "rgb(${base08})";
             "col.locked_inactive" = "rgb(${base00})";
