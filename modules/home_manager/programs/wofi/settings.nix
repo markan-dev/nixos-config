@@ -21,8 +21,8 @@ in {
 
     wayland.windowManager.hyprland.settings.windowrule = with config.colorScheme.palette; [
       "bordercolor rgb(${base04}), class:^(wofi)$"
+      "rounding 4, class:^(wofi)$"
       "stayfocused, class:^(wofi)$"
-      "animation gnomed, class:^(wofi)$"
     ];
   };
 }
