@@ -1,0 +1,2 @@
+zed bg
+hyprlock bg
