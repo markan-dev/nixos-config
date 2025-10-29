@@ -10,10 +10,7 @@
     scripts = lib.mkOption {};
     wallpaperPath = lib.mkOption {};
     flakeDir = lib.mkOption {};
-
-    gap = lib.mkOption {
-      default = 0;
-    };
+    gap = lib.mkOption {default = 0;};
 
     border = {
       size = lib.mkOption {default = 1;};
