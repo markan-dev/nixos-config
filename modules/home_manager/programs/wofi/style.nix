@@ -9,7 +9,7 @@ in {
   config = lib.mkIf cfg.enable {
     programs.wofi.style = with config.colorScheme.palette; ''
       window {
-        background-color: #${base00};
+        background-color: #${base01};
         font-family: "${global.fontFamily}";
         font-size: 16px;
         color: #${base07};
