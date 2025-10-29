@@ -14,11 +14,13 @@
       in {
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
+            clang-tools
             cmake
             gnumake
-            llvmPackages.clang
-            llvmPackages.clang-tools
-            llvmPackages.libcxx
+            llvmPackages_latest.clang
+            llvmPackages_latest.libcxx
+            llvmPackages_latest.libllvm
+            llvmPackages_latest.lldb
             neocmakelsp
           ];
 
