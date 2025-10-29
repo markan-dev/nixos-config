@@ -31,7 +31,7 @@ in {
           global = {
             inherit width;
             background = "#${base01}";
-            corner_radius = global.border.radius;
+            corner_radius = 4;
             follow = "mouse";
             font = "${global.fontFamily} 13";
             format = "<b>%s</b>\n<i>%b</i>";
@@ -42,7 +42,7 @@ in {
             horizontal_padding = 20;
             icon_corner_radius = global.border.radius;
             markup = "full";
-            offset = "(${toString global.gap}, 0)";
+            offset = "(${toString (global.gap + 10)}, 10)";
             padding = 20;
             progress_bar_corner_radius = 2;
             progress_bar_frame_width = 0;

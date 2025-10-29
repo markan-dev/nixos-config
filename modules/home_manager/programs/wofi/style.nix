@@ -20,9 +20,9 @@ in {
       }
 
       #input {
-        border: ${toString global.border.size}px solid #${base0D};
+        border: 2px solid #${base0D};
         background-color: #${base00};
-        border-radius: ${toString global.border.radius}px;
+        border-radius: 4px;
         padding: 5px 10px;
         box-shadow: none;
       }
@@ -33,7 +33,7 @@ in {
 
       #entry {
         padding: 10px;
-        border-radius: ${toString global.border.radius}px;
+        border-radius: 4px;
         outline: none;
       }
 
