@@ -27,7 +27,6 @@ in {
         cursor = "#${base0D}";
         background = "#${base00}";
         foreground = "#${base07}";
-        background_opacity = 0.8;
         window_padding_width = 6;
         placement_strategy = "top";
         color0 = "#${base00}";

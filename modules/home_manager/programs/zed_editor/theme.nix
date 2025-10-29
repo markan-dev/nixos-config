@@ -9,14 +9,12 @@ in {
     programs.zed-editor.userSettings = {
       theme = "One Dark";
       "experimental.theme_overrides" = with config.colorScheme.palette; {
-        "background" = "#${base00}CC";
-        "background.appearance" = "transparent";
-        "editor.background" = "#00000000";
-        "editor.gutter.background" = "#00000000";
-        "panel.background" = "#00000000";
-        "status_bar.background" = "#${base00}CC";
-        "tab.active_background" = "#00000000";
-        "tab_bar.background" = "#00000000";
+        "background" = "#${base00}";
+        "editor.background" = "#${base00}";
+        "editor.gutter.background" = "#${base00}";
+        "status_bar.background" = "#${base00}";
+        "tab.active_background" = "#${base00}";
+        "tab_bar.background" = "#${base00}";
         "terminal.ansi.black" = "#${base00}";
         "terminal.ansi.blue" = "#${base0D}";
         "terminal.ansi.bright_black" = "#${base04}";
@@ -33,10 +31,7 @@ in {
         "terminal.ansi.red" = "#${base08}";
         "terminal.ansi.white" = "#${base07}";
         "terminal.ansi.yellow" = "#${base0A}";
-        "terminal.background" = "#00000000";
-        "title_bar.background" = "#${base00}CC";
-        "title_bar.inactive_background" = "#${base00}CC";
-        "toolbar.background" = "#00000000";
+        "terminal.background" = "#${base00}";
       };
     };
   };

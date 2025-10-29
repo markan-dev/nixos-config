@@ -50,7 +50,6 @@ in {
       }
 
       #waybar {
-        opacity: 0.8;
         font-family: "${global.fontFamily}";
         font-weight: bold;
         font-size: 16px;
@@ -88,10 +87,6 @@ in {
       #window,
       .modules-right .module {
         margin: 0 8px;
-      }
-
-      #waybar.empty .modules-center {
-        opacity: 0;
       }
     '';
   };
