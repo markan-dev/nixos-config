@@ -22,11 +22,7 @@ in {
           fail_timeout = 2000;
         };
 
-        background = {
-          path = global.wallpaperPath;
-          blur_passes = 3;
-          blur_size = 5;
-        };
+        background.color = "rgb(${base00})";
 
         label = {
           text = ''
@@ -44,7 +40,7 @@ in {
           font_family = global.fontFamily;
           size = "300, 45";
           outline_thickness = 2;
-          inner_color = "rgb(${base00})";
+          inner_color = "rgb(${base01})";
           placeholder_text = "<b>Input Password...</b>";
           fail_text = "<b>$FAIL</b>";
           outer_color = "rgb(${base0D})";

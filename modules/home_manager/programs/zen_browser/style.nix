@@ -62,8 +62,8 @@ in {
             color: var(--custom-bg1) !important;
           }
         }
-        #urlbar-background {
-          background-color: var(--custom-bg1) !important;
+        .urlbar-background {
+          background-color: var(--custom-bg2) !important;
         }
         #urlbar-input {
           font-weight: 500 !important;
