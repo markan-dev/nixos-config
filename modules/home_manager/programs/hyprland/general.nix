@@ -78,7 +78,7 @@ in {
         group = {
           "col.border_active" = "rgb(${base0D})";
           "col.border_inactive" = "rgb(${base00})";
-          "col.border_locked_active" = "rgb(${base07})";
+          "col.border_locked_active" = "rgb(${base08})";
           "col.border_locked_inactive" = "rgb(${base00})";
 
           groupbar = {
@@ -97,9 +97,7 @@ in {
         };
 
         exec-once = lib.concatLists [
-          [
-            "hyprctl dispatch workspace ${toString cfg.defaultWorkspace}"
-          ]
+          ["hyprctl dispatch workspace ${toString cfg.defaultWorkspace}"]
           (lib.mapAttrsToList mkAutoStartEntry cfg.autostartApps)
         ];
 
