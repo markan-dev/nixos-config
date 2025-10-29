@@ -58,24 +58,29 @@ in {
         bind = with builtins; let
           resizeWindowStep = toString cfg.resizeWindowStep;
 
-          mkWorkspaceBinds = workspaceIds:
+          mkWorkspaceBinds = workspaceIds: binds:
             workspaceIds
             |> map toString
-            |> map (id:
-              concatLists [
-                (withMod "${cfg.mainMod}" [
-                  "${id}, workspace, ${id}"
-                ])
-                (withMod "${cfg.mainMod} SHIFT" [
-                  "${id}, movetoworkspace, ${id}"
-                ])
-              ])
+            |> map binds
+            |> map concatLists
             |> concatLists;
 
-          mkDirectionalBind = direction: key: let
-            option = substring 0 1 direction;
-          in
-            concatLists [
+          mkDirectionalBinds = directions: binds:
+            directions
+            |> lib.mapAttrsToList (dir: key: binds key (substring 0 1 dir))
+            |> map concatLists
+            |> concatLists;
+        in
+          concatLists [
+            (mkWorkspaceBinds (lib.range 1 9) (id: [
+              (withMod "${cfg.mainMod}" [
+                "${id}, workspace, ${id}"
+              ])
+              (withMod "${cfg.mainMod} SHIFT" [
+                "${id}, movetoworkspace, ${id}"
+              ])
+            ]))
+            (mkDirectionalBinds directionKeys (key: option: [
               (withMod "${cfg.mainMod}" [
                 "${key}, movefocus, ${option}"
                 "${key}, alterzorder, top"
@@ -86,16 +91,7 @@ in {
               (withMod "${cfg.mainMod} ALT" [
                 "${key}, movewindoworgroup, ${option}"
               ])
-            ];
-
-          mkDirectionalBinds = directions:
-            directions
-            |> lib.mapAttrsToList mkDirectionalBind
-            |> concatLists;
-        in
-          concatLists [
-            (mkWorkspaceBinds (lib.range 1 9))
-            (mkDirectionalBinds directionKeys)
+            ]))
             (withMod "" [
               "PRINT, exec, ${takeScreenshot}"
               "XF86Calculator, exec, ${calculator}"
@@ -108,26 +104,25 @@ in {
               "TAB, cyclenext, prev"
               "TAB, alterzorder, top"
             ])
-            (withMod "${cfg.mainMod} CTRL SHIFT" [
-              "${directionKeys.right}, resizeactive, ${resizeWindowStep} 0"
-              "${directionKeys.left}, resizeactive, -${resizeWindowStep} 0"
-              "${directionKeys.up}, resizeactive, 0 -${resizeWindowStep}"
-              "${directionKeys.down}, resizeactive, 0 ${resizeWindowStep}"
-            ])
             (withMod "${cfg.mainMod} ALT" [
-              "G, togglegroup"
-              "B, lockactivegroup"
               "TAB, changegroupactive"
+              "G, lockactivegroup, toggle"
             ])
             (withMod "${cfg.mainMod} ALT SHIFT" [
               "TAB, changegroupactive, b"
             ])
+            (withMod "${cfg.mainMod} CTRL SHIFT" [
+              "${directionKeys.down}, resizeactive, 0 ${resizeWindowStep}"
+              "${directionKeys.left}, resizeactive, -${resizeWindowStep} 0"
+              "${directionKeys.right}, resizeactive, ${resizeWindowStep} 0"
+              "${directionKeys.up}, resizeactive, 0 -${resizeWindowStep}"
+            ])
             (withMod "${cfg.mainMod} CTRL" [
               "E, exec, loginctl terminate-user ${config.home.username}"
-              "S, exec, systemctl poweroff"
-              "R, exec, systemctl reboot"
               "H, exec, systemctl sleep"
               "L, exec, ${lockScreen}"
+              "R, exec, systemctl reboot"
+              "S, exec, systemctl poweroff"
             ])
             (withMod "${cfg.mainMod} SHIFT" [
               "Q, exec, ${killActive}"
@@ -144,6 +139,7 @@ in {
               "D, exec, ${diskUsageAnalyzer}"
               "E, exec, ${editor}"
               "F, fullscreen"
+              "G, togglegroup"
               "I, exec, ${systemInfo}"
               "M, exec, ${systemMonitor}"
               "N, exec, ${networkManager}"

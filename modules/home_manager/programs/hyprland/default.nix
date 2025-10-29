@@ -25,7 +25,7 @@ in {
       enable = lib.mkEnableOption "hyprlandBinds";
       mainMod = lib.mkOption {default = "SUPER";};
       resizeWindowStep = lib.mkOption {default = 50;};
-      zoomStep = lib.mkOption {default = 0.5;};
+      zoomStep = lib.mkOption {default = 1;};
       vimMode = lib.mkOption {default = false;};
     };
   };

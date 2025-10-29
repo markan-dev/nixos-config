@@ -91,7 +91,7 @@ in {
             text_color = "rgb(${base07})";
             "col.active" = "rgb(${base07})";
             "col.inactive" = "rgb(${base00})";
-            "col.locked_active" = "rgb(${base07})";
+            "col.locked_active" = "rgb(${base08})";
             "col.locked_inactive" = "rgb(${base00})";
           };
         };
