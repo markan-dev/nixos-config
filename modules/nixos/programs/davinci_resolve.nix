@@ -15,7 +15,7 @@ in {
       rocmPackages.clr.icd
     ];
 
-    custom.programs = with pkgs; [
+    custom.packages = with pkgs; [
       davinci-resolve
     ];
   };

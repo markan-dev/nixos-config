@@ -20,7 +20,6 @@
     unfreePackages = [
       "7zz"
       "android-studio-stable"
-      "davinci-resolve"
       "steam"
       "steam-unwrapped"
     ];
