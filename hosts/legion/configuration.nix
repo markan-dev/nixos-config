@@ -7,17 +7,12 @@
     rfkill unblock bluetooth
   '';
 
-  hardware.graphics.extraPackages = with pkgs; [
-    rocmPackages.clr.icd
-  ];
-
   custom = {
     common.enable = true;
     timeZone = "Europe/Warsaw";
     users = ["maro"];
     packages = with pkgs; [
       android-studio
-      davinci-resolve
       freecad
       prismlauncher
     ];
