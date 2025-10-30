@@ -8,11 +8,12 @@ in {
       inherit terminal;
       appLauncher = "${utils} toggle wofi";
       audioController = "${terminal} wiremix -m 100 --enforce-max-volume -v output";
+      audioPlayer = "${terminal} mpv";
       bluetoothCli = "${terminal} bluetui";
       calculator = "${terminal} qalc";
+      closeAllNotifications = "dunstctl close-all";
       collectGarbage = "${system_utils} collect_garbage";
       colorPicker = "${home_utils} pick_color";
-      initDevShell = "${home_utils} init_dev_shell";
       createZip = "${yazi_utils} create_zip";
       decreaseBrightness = "${brightness_utils} change -5";
       decreaseVolume = "${audio_utils} change -5";
@@ -26,10 +27,10 @@ in {
       imageViewer = "feh -d -.";
       increaseBrightness = "${brightness_utils} change 5";
       increaseVolume = "${audio_utils} change 5";
+      initDevShell = "${home_utils} init_dev_shell";
       killActive = "${home_utils} kill_active";
       lockScreen = "${home_utils} lock_screen";
       matrixCli = "element-desktop";
-      audioPlayer = "${terminal} mpv";
       networkManager = "${terminal} impala";
       nextTrack = "${player_utils} next";
       playPauseTrack = "${player_utils} play_pause";

@@ -94,6 +94,7 @@ in {
             ]))
             (withMod "" [
               "PRINT, exec, ${takeScreenshot}"
+              "ESCAPE, exec, ${closeAllNotifications}"
               "XF86Calculator, exec, ${calculator}"
             ])
             (withMod "ALT" [
