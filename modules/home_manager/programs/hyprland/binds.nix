@@ -94,7 +94,6 @@ in {
             ]))
             (withMod "" [
               "PRINT, exec, ${takeScreenshot}"
-              "ESCAPE, exec, ${closeAllNotifications}"
               "XF86Calculator, exec, ${calculator}"
             ])
             (withMod "ALT" [
@@ -132,6 +131,7 @@ in {
             (withMod cfg.mainMod [
               "0, exec, hyprctl keyword cursor:zoom_factor 1"
               "PRINT, exec, ${screenshotMenu}"
+              "ESCAPE, exec, ${closeAllNotifications}"
               "SPACE, exec, ${appLauncher}"
               "TAB, workspace, e+1"
               "A, exec, ${audioController}"
