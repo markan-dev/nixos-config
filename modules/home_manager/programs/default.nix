@@ -10,7 +10,7 @@
     ./hyprpicker.nix
     ./kitty.nix
     ./lazygit.nix
-    ./neovim.nix
+    ./nixvim.nix
     ./qalculate
     ./steam.nix
     ./swaybg.nix
