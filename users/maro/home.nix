@@ -26,6 +26,7 @@ in {
     };
 
     userDirs = [
+      "Pictures"
       "School"
       "Videos"
       "Work"
