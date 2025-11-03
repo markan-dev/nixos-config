@@ -47,7 +47,7 @@ in {
         )
         extensions;
     in [
-      (pkgs.wrapFirefox inputs.zen-browser.packages.${pkgs.system}.zen-browser-unwrapped {
+      (pkgs.wrapFirefox inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.zen-browser-unwrapped {
         extraPolicies =
           {
             AutofillAddressEnabled = true;
