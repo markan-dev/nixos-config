@@ -11,7 +11,6 @@ in {
   home.packages = with pkgs; [
     libreoffice-fresh
     nerd-fonts.jetbrains-mono
-    usbutils
   ];
 
   custom = {
