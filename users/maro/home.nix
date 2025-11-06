@@ -114,11 +114,15 @@ in {
             icon = "https://noogle.dev/favicon.png";
             alias = "@ng";
           };
-          "Diki" = {
-            template = "https://www.diki.pl/slownik-angielskiego";
-            params.q = "{searchTerms}";
-            icon = "https://www.diki.pl/images/favicon/diki/favicon.ico";
-            alias = "@dk";
+          "LibreTranslate" = {
+            template = "https://libretranslate.com";
+            params = {
+              source = "pl";
+              target = "en";
+              q = "{searchTerms}";
+            };
+            icon = "https://libretranslate.com/static/favicon.ico";
+            alias = "@lt";
           };
         };
       };
