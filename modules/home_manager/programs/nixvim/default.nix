@@ -12,7 +12,7 @@ in {
 
   imports = [
     inputs.nixvim.homeModules.nixvim
-    ./plugins
+    # ./plugins
   ];
 
   config = lib.mkIf cfg.enable {
