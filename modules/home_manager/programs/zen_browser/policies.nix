@@ -91,14 +91,6 @@ in {
               Default = cfg.defaultSearchEngine;
               PreventInstalls = true;
               Add = mkSearchEngines cfg.searchEngines;
-              Remove = [
-                "Amazon.com"
-                "Bing"
-                "DuckDuckGo"
-                "Google"
-                "Wikipedia (en)"
-                "eBay"
-              ];
             };
             SearchSuggestEnabled = true;
             Preferences =

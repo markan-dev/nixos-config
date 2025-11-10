@@ -1,44 +1,40 @@
-{pkgs, ...}: {
-  programs.nixvim = {
-    extraPackages = with pkgs; [
-      stylua
-    ];
+{
+  lib,
+  pkgs,
+  ...
+}: {
+  programs.nixvim.plugins.conform-nvim = {
+    enable = true;
 
-    plugins.conform-nvim = {
-      enable = true;
-      settings = {
-        notify_on_error = false;
-        format_on_save = ''
-          function(bufnr)
-            local disable_filetypes = { c = true, cpp = true }
-            if disable_filetypes[vim.bo[bufnr].filetype] then
-              return nil
-            else
-              return {
-                timeout_ms = 500,
-                lsp_format = "fallback",
-              }
-            end
-          end
-        '';
-        formatters_by_ft = {
-          lua = ["stylua"];
-          python = ["ruff"];
-        };
+    settings = {
+      format_on_save = ''
+        {
+          timeout_ms = 300,
+          lsp_format = "fallback",
+        }
+      '';
+
+      formatters_by_ft = {
+        bash = [
+          "shellcheck"
+          "shellharden"
+          "shfmt"
+        ];
+        cpp = ["clang_format"];
+        javascript = ["prettierd"];
+        lua = ["stylua"];
+        python = ["ruff"];
+      };
+
+      formatters = {
+        clang_format.command = lib.getExe' pkgs.clang-tools "clang-format";
+        prettierd.command = lib.getExe pkgs.prettierd;
+        ruff.command = lib.getExe pkgs.ruff;
+        shellcheck.command = lib.getExe pkgs.shellcheck;
+        shellharden.command = lib.getExe pkgs.shellharden;
+        shfmt.command = lib.getExe pkgs.shfmt;
+        stylua.command = lib.getExe pkgs.stylua;
       };
     };
-
-    keymaps = [
-      {
-        mode = "";
-        key = "<leader>f";
-        action.__raw = ''
-          function()
-            require('conform').format { async = true, lsp_fallback = true }
-          end
-        '';
-        options.desc = "[F]ormat buffer";
-      }
-    ];
   };
 }

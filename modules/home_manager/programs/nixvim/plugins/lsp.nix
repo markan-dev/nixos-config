@@ -1,52 +1,87 @@
 {
   programs.nixvim = {
     plugins = {
-      fidget = {
-        enable = true;
-      };
-
-      lazydev = {
-        enable = true;
-        settings = {
-          library = [
-            {
-              path = "\${3rd}/luv/library";
-              words = ["vim%.uv"];
-            }
-          ];
-        };
-      };
-
       lsp = {
         enable = true;
 
         servers = {
-          clangd = {
-            enable = true;
-          };
-          pyright = {
-            enable = true;
-          };
+          clangd.enable = true;
+          lua_ls.enable = true;
+          nil_ls.enable = true;
+          pyright.enable = true;
           rust_analyzer = {
             enable = true;
-            installCargo = true;
             installRustc = true;
-          };
-          ts_ls = {
-            enable = true;
-          };
-
-          nil_ls = {
-            enable = true;
-          };
-
-          lua_ls = {
-            enable = true;
-
+            installCargo = true;
             settings = {
-              completion = {
-                callSnippet = "Replace";
-              };
+              check.command = "clippy";
+              rustfmt.extraArgs = ["--unstable-features"];
+            };
+          };
+          ts_ls.enable = true;
+        };
+
+        keymaps = {
+          diagnostic = {
+            "<leader>q" = {
+              mode = "n";
+              action = "setloclist";
+              desc = "Open diagnostic [Q]uickfix list";
+            };
+          };
+
+          extra = [
+            {
+              mode = "n";
+              key = "grr";
+              action.__raw = "require('telescope.builtin').lsp_references";
+              options.desc = "LSP: [G]oto [R]eferences";
+            }
+            {
+              mode = "n";
+              key = "gri";
+              action.__raw = "require('telescope.builtin').lsp_implementations";
+              options.desc = "LSP: [G]oto [I]mplementation";
+            }
+            {
+              mode = "n";
+              key = "grd";
+              action.__raw = "require('telescope.builtin').lsp_definitions";
+              options.desc = "LSP: [G]oto [D]efinition";
+            }
+            {
+              mode = "n";
+              key = "gO";
+              action.__raw = "require('telescope.builtin').lsp_document_symbols";
+              options.desc = "LSP: Open Document Symbols";
+            }
+            {
+              mode = "n";
+              key = "gW";
+              action.__raw = "require('telescope.builtin').lsp_dynamic_workspace_symbols";
+              options.desc = "LSP: Open Workspace Symbols";
+            }
+            {
+              mode = "n";
+              key = "grt";
+              action.__raw = "require('telescope.builtin').lsp_type_definitions";
+              options.desc = "LSP: [G]oto [T]ype Definition";
+            }
+          ];
+
+          lspBuf = {
+            "grn" = {
+              action = "rename";
+              desc = "LSP: [R]e[n]ame";
+            };
+            "gra" = {
+              mode = ["n" "x"];
+              action = "code_action";
+              desc = "LSP: [G]oto Code [A]ction";
+            };
+            "grD" = {
+              action = "declaration";
+              desc = "LSP: [G]oto [D]eclaration";
             };
           };
         };
@@ -56,10 +91,6 @@
             vim.keymap.set('n', keys, func, { buffer = bufnr, desc = 'LSP: ' .. desc })
           end
 
-          ---@param client vim.lsp.Client
-          ---@param method vim.lsp.protocol.Method
-          ---@param bufnr? integer some lsp support methods only in specific files
-          ---@return boolean
           local function client_supports_method(client, method, bufnr)
             if vim.fn.has 'nvim-0.11' == 1 then
               return client:supports_method(method, bufnr)
@@ -93,75 +124,12 @@
           end
 
           if client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
-            map('<leader>th', function()
+            map('<leader>h', function()
               vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
             end, '[T]oggle Inlay [H]ints')
           end
         '';
       };
     };
-
-    autoGroups = {
-      "kickstart-lsp-attach" = {
-        clear = true;
-      };
-    };
-
-    keymaps = [
-      {
-        mode = "n";
-        key = "grr";
-        action.__raw = "require('telescope.builtin').lsp_references";
-        options.desc = "LSP: [G]oto [R]eferences";
-      }
-      {
-        mode = "n";
-        key = "gri";
-        action.__raw = "require('telescope.builtin').lsp_implementations";
-        options.desc = "LSP: [G]oto [I]mplementation";
-      }
-      {
-        mode = "n";
-        key = "grd";
-        action.__raw = "require('telescope.builtin').lsp_definitions";
-        options.desc = "LSP: [G]oto [D]efinition";
-      }
-      {
-        mode = "n";
-        key = "gO";
-        action.__raw = "require('telescope.builtin').lsp_document_symbols";
-        options.desc = "LSP: Open Document Symbols";
-      }
-      {
-        mode = "n";
-        key = "gW";
-        action.__raw = "require('telescope.builtin').lsp_dynamic_workspace_symbols";
-        options.desc = "LSP: Open Workspace Symbols";
-      }
-      {
-        mode = "n";
-        key = "grt";
-        action.__raw = "require('telescope.builtin').lsp_type_definitions";
-        options.desc = "LSP: [G]oto [T]ype Definition";
-      }
-      {
-        mode = "n";
-        key = "grn";
-        action = "rename";
-        options.desc = "LSP: [R]e[n]ame";
-      }
-      {
-        mode = ["n" "x"];
-        key = "gra";
-        action = "code_action";
-        options.desc = "LSP: [G]oto Code [A]ction";
-      }
-      {
-        mode = ["n"];
-        key = "grD";
-        action = "declaration";
-        options.desc = "LSP: [G]oto [D]eclaration";
-      }
-    ];
   };
 }

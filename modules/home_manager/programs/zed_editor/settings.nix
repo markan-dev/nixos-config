@@ -12,7 +12,6 @@ in {
       buffer_font_size = 17;
       buffer_line_height = "standard";
       close_on_file_delete = true;
-      cursor_shape = "block";
       debugger.dock = "right";
       format_on_save = "on";
       max_tabs = 1;
@@ -27,6 +26,7 @@ in {
       ui_font_size = 18;
       use_smartcase_search = true;
       vertical_scroll_margin = 20;
+      vim_mode = true;
       wrap_guides = [80];
 
       languages = {

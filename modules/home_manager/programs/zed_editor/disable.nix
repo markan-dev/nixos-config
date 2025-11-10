@@ -18,7 +18,6 @@ in {
       scrollbar.show = "never";
       search.button = false;
       status_bar.cursor_position_button = false;
-      vim_mode = false;
 
       terminal = {
         button = false;

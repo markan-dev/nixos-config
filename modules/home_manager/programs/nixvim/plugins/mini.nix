@@ -19,8 +19,23 @@
         };
 
         diff = {
+          delay.text_change = 0;
+          mappings = {
+            apply = "gh";
+            goto_first = "[H";
+            goto_last = "]H";
+            goto_next = "]h";
+            goto_prev = "[h";
+            reset = "gH";
+            textobject = "gh";
+          };
           view = {
             style = "sign";
+            signs = {
+              add = "▌";
+              change = "▌";
+              delete = "▌";
+            };
           };
         };
 
@@ -36,9 +51,7 @@
           };
         };
 
-        statusline = {
-          use_icons.__raw = "vim.g.have_nerd_font";
-        };
+        statusline.use_icons = true;
       };
     };
 

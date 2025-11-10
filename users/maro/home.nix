@@ -96,25 +96,31 @@ in {
         };
 
         searchEngines = {
-          "Startpage" = {
+          Startpage = {
             template = "https://startpage.com/search";
             params.q = "{searchTerms}";
             icon = "https://www.startpage.com/favicon.ico";
             alias = "@sp";
           };
-          "MyNixOS" = {
+          MyNixOS = {
             template = "https://mynixos.com/search";
             params.q = "{searchTerms}";
             icon = "https://mynixos.com/favicon.ico";
             alias = "@mn";
           };
-          "Noogle" = {
+          Noogle = {
             template = "https://noogle.dev/q";
             params.term = "{searchTerms}";
             icon = "https://noogle.dev/favicon.png";
             alias = "@ng";
           };
-          "LibreTranslate" = {
+          NixVim = {
+            template = "https://nix-community.github.io/nixvim";
+            params.search = "{searchTerms}";
+            icon = "https://nix-community.github.io/nixvim/favicon.svg";
+            alias = "@nv";
+          };
+          LibreTranslate = {
             template = "https://libretranslate.com";
             params = {
               source = "pl";

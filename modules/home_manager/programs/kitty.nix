@@ -13,7 +13,6 @@ in {
   config = lib.mkIf cfg.enable {
     programs.kitty = {
       enable = true;
-      shellIntegration.mode = "no-cursor";
 
       font = {
         name = global.fontFamily;
@@ -23,7 +22,6 @@ in {
       settings = with config.colorScheme.palette; {
         confirm_os_window_close = 0;
         enable_audio_bell = false;
-        cursor_shape = "block";
         cursor = "#${base0D}";
         background = "#${base00}";
         foreground = "#${base07}";
