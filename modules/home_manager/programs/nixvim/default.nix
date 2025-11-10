@@ -13,13 +13,12 @@ in {
   imports = [
     inputs.nixvim.homeModules.nixvim
     ./plugins
+    ./languages
     ./keymaps.nix
   ];
 
   config = lib.mkIf cfg.enable {
-    programs.nixvim = let
-      enable_nerd_fonts = true;
-    in {
+    programs.nixvim = {
       enable = true;
 
       colorschemes = {
@@ -29,7 +28,7 @@ in {
       globals = {
         mapleader = " ";
         maplocalleader = " ";
-        have_nerd_font = enable_nerd_fonts;
+        have_nerd_font = true;
       };
 
       clipboard = {
@@ -94,6 +93,7 @@ in {
         highlight_yank.clear = true;
         lint.clear = true;
       };
+
       diagnostic = {
         settings = {
           severity_sort = true;

@@ -3,7 +3,6 @@
     ./blink_cmp.nix
     ./common.nix
     ./conform.nix
-    ./lint.nix
     ./lsp.nix
     ./mini.nix
     ./telescope.nix

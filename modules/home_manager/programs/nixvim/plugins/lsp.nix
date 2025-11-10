@@ -4,23 +4,6 @@
       lsp = {
         enable = true;
 
-        servers = {
-          clangd.enable = true;
-          lua_ls.enable = true;
-          nil_ls.enable = true;
-          pyright.enable = true;
-          rust_analyzer = {
-            enable = true;
-            installRustc = true;
-            installCargo = true;
-            settings = {
-              check.command = "clippy";
-              rustfmt.extraArgs = ["--unstable-features"];
-            };
-          };
-          ts_ls.enable = true;
-        };
-
         keymaps = {
           diagnostic = {
             "<leader>q" = {
