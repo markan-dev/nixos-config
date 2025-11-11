@@ -8,7 +8,6 @@
     fidget.enable = true;
     friendly-snippets.enable = true;
     fugitive.enable = true;
-    gitsigns.enable = true;
     guess-indent.enable = true;
     lazydev.enable = true;
     lazygit.enable = true;
