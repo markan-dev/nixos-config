@@ -12,7 +12,9 @@
           lsp_format = "fallback",
         }
       '';
-      formatters.squeeze_blanks.command = lib.getExe' pkgs.coreutils "cat";
+      formatters = {
+        squeeze_blanks.command = lib.getExe' pkgs.coreutils "cat";
+      };
       formatters_by_ft = {
         "_" = [
           "squeeze_blanks"

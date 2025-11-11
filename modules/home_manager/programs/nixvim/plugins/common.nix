@@ -15,11 +15,14 @@
     lint.enable = true;
     lualine.enable = true;
     luasnip.enable = true;
+    markdown-preview.enable = true;
+    neoscroll.enable = true;
     nvim-autopairs.enable = true;
     nvim-surround.enable = true;
     oil-git-status.enable = true;
     oil.enable = true;
     todo-comments.enable = true;
+    treesj.enable = true;
     ts-autotag.enable = true;
     web-devicons.enable = true;
   };

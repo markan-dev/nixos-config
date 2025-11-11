@@ -131,6 +131,12 @@ in {
             icon = "https://libretranslate.com/static/favicon.ico";
             alias = "@lt";
           };
+          NerdFonts = {
+            template = "https://www.nerdfonts.com/cheat-sheet";
+            params.q = "{searchTerms}";
+            icon = "https://www.nerdfonts.com/assets/img/favicon.ico";
+            alias = "@nf";
+          };
         };
       };
 

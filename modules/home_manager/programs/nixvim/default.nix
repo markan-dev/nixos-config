@@ -12,9 +12,9 @@ in {
 
   imports = [
     inputs.nixvim.homeModules.nixvim
-    ./plugins
-    ./languages
     ./keymaps.nix
+    ./languages
+    ./plugins
   ];
 
   config = lib.mkIf cfg.enable {
