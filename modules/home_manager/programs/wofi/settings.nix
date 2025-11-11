@@ -13,7 +13,7 @@ in {
       hide_scroll = true;
       normal_window = true;
       insensitive = true;
-      matching = "fuzzy";
+      matching = "multi-contains";
       mode = "drun";
       no_actions = true;
       prompt = "Run";
