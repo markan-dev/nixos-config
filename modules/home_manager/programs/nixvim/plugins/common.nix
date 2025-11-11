@@ -3,6 +3,7 @@
     auto-session.enable = true;
     comment.enable = true;
     dashboard.enable = true;
+    direnv.enable = true;
     emmet.enable = true;
     fidget.enable = true;
     friendly-snippets.enable = true;
