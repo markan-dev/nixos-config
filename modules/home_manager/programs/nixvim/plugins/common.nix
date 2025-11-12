@@ -4,7 +4,6 @@
     comment.enable = true;
     dashboard.enable = true;
     direnv.enable = true;
-    emmet.enable = true;
     fidget.enable = true;
     friendly-snippets.enable = true;
     fugitive.enable = true;
@@ -15,14 +14,14 @@
     lint.enable = true;
     lualine.enable = true;
     luasnip.enable = true;
-    markdown-preview.enable = true;
     neoscroll.enable = true;
     nvim-autopairs.enable = true;
     nvim-surround.enable = true;
     oil-git-status.enable = true;
     oil.enable = true;
+    peek.enable = true;
     todo-comments.enable = true;
-    treesj.enable = true;
+    trouble.enable = true;
     ts-autotag.enable = true;
     web-devicons.enable = true;
   };

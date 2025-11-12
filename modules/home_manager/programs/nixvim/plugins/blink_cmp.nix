@@ -5,7 +5,10 @@
     settings = {
       snippets.preset = "luasnip";
       signature.enabled = true;
-
+      completion = {
+        accept.auto_brackets.enabled = true;
+        documentation.auto_show = true;
+      };
       sources = {
         default = [
           "lsp"
