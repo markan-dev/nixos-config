@@ -1,10 +1,17 @@
 # Nixvim languages
 
-- html
+- HTML
 - CSS
 - JS
-- Python
+- C#
+- PYTHON
 - C++
-- Godot
+- GODOT
 - EJS
-- React
+- REACT
+- YAML
+- TOML
+- JSON
+- JSONC
+- INI
+- REGEXP

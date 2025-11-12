@@ -3,10 +3,10 @@
     auto-session.enable = true;
     colorizer.enable = true;
     comment.enable = true;
-    fastaction.enable = true;
     fidget.enable = true;
     fugitive.enable = true;
     guess-indent.enable = true;
+    indent-blankline.enable = true;
     lazygit.enable = true;
     lexima.enable = true;
     lint.enable = true;
@@ -16,8 +16,6 @@
     todo-comments.enable = true;
     treesitter-textobjects.enable = true;
     treesj.enable = true;
-    virt-column.enable = true;
     web-devicons.enable = true;
-    wrapping.enable = true;
   };
 }

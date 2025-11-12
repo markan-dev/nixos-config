@@ -7,6 +7,7 @@
     ./lsp.nix
     ./telescope.nix
     ./treesitter.nix
+    ./virt_column.nix
     ./which_key.nix
   ];
 }
