@@ -61,17 +61,20 @@
       mode = "n";
       key = "<leader>g";
       action = "<cmd>LazyGit<CR>";
-      options = {
-        silent = true;
-        noremap = true;
-      };
+      options.desc = "Open LazyGit";
+    }
+    {
+      mode = "n";
+      key = "<leader>o";
+      action = "<cmd>Oil<CR>";
+      options.desc = "Open Oil";
     }
     {
       mode = "n";
       key = "<leader>f";
       action.__raw = ''
         function()
-          require('conform').format {
+          require('conform').format() {
             async = true,
             lsp_fallback = true
           }
@@ -143,9 +146,7 @@
           end
         end
       '';
-      options = {
-        desc = "Jump to next git [c]hange";
-      };
+      options.desc = "Jump to next Git [C]hange";
     }
     {
       mode = "n";
@@ -159,11 +160,8 @@
           end
         end
       '';
-      options = {
-        desc = "Jump to previous git [c]hange";
-      };
+      options.desc = "Jump to Previous Git [C]hange";
     }
-
     {
       mode = "v";
       key = "<leader>hs";
@@ -172,9 +170,7 @@
           require('gitsigns').stage_hunk { vim.fn.line '.', vim.fn.line 'v' }
         end
       '';
-      options = {
-        desc = "git [s]tage hunk";
-      };
+      options.desc = "Git [S]tage Hunk";
     }
     {
       mode = "v";
@@ -184,9 +180,7 @@
           require('gitsigns').reset_hunk { vim.fn.line '.', vim.fn.line 'v' }
         end
       '';
-      options = {
-        desc = "git [r]eset hunk";
-      };
+      options.desc = "Git [R]eset Hunk";
     }
     {
       mode = "n";
@@ -196,9 +190,7 @@
           require('gitsigns').stage_hunk()
         end
       '';
-      options = {
-        desc = "git [s]tage hunk";
-      };
+      options.desc = "Git [S]tage Hunk";
     }
     {
       mode = "n";
@@ -208,9 +200,7 @@
           require('gitsigns').reset_hunk()
         end
       '';
-      options = {
-        desc = "git [r]eset hunk";
-      };
+      options.desc = "Git [R]eset Hunk";
     }
     {
       mode = "n";
@@ -220,9 +210,7 @@
           require('gitsigns').stage_buffer()
         end
       '';
-      options = {
-        desc = "git [S]tage buffer";
-      };
+      options.desc = "Git [S]tage Buffer";
     }
     {
       mode = "n";
@@ -232,9 +220,7 @@
           require('gitsigns').stage_hunk()
         end
       '';
-      options = {
-        desc = "git [u]ndo stage hunk";
-      };
+      options.desc = "Git [U]ndo Stage Hunk";
     }
     {
       mode = "n";
@@ -244,9 +230,7 @@
           require('gitsigns').reset_buffer()
         end
       '';
-      options = {
-        desc = "git [R]eset buffer";
-      };
+      options.desc = "Git [R]eset Buffer";
     }
     {
       mode = "n";
@@ -256,9 +240,7 @@
           require('gitsigns').preview_hunk()
         end
       '';
-      options = {
-        desc = "git [p]review hunk";
-      };
+      options.desc = "Git [P]review Hunk";
     }
     {
       mode = "n";
@@ -268,9 +250,7 @@
           require('gitsigns').blame_line({ full = true })
         end
       '';
-      options = {
-        desc = "git [b]lame line";
-      };
+      options.desc = "Git [B]lame Line";
     }
     {
       mode = "n";
@@ -280,9 +260,7 @@
           require('gitsigns').diffthis()
         end
       '';
-      options = {
-        desc = "git [d]iff against index";
-      };
+      options.desc = "Git [D]iff Against Index";
     }
     {
       mode = "n";
@@ -292,9 +270,7 @@
           require('gitsigns').diffthis '@'
         end
       '';
-      options = {
-        desc = "git [D]iff against last commit";
-      };
+      options.desc = "Git [D]iff Against Last Commit";
     }
     {
       mode = "n";
@@ -304,9 +280,7 @@
           require('gitsigns').toggle_current_line_blame()
         end
       '';
-      options = {
-        desc = "[T]oggle git show [b]lame line";
-      };
+      options.desc = "[T]oggle Git Show [B]lame Line";
     }
     {
       mode = "n";
@@ -316,9 +290,7 @@
           require('gitsigns').preview_hunk_inline()
         end
       '';
-      options = {
-        desc = "[T]oggle git show [D]eleted";
-      };
+      options.desc = "[T]oggle Git Show [D]eleted";
     }
   ];
 }

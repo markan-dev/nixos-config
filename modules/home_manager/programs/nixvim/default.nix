@@ -38,6 +38,7 @@ in {
 
       opts = {
         breakindent = true;
+        colorcolumn = ["+1"];
         confirm = true;
         cursorline = true;
         hlsearch = true;
@@ -68,7 +69,6 @@ in {
       autoCmd = [
         {
           event = ["TextYankPost"];
-          desc = "Highlight when yanking (copying) text";
           group = "highlight_yank";
           callback.__raw = ''
             function()
@@ -87,9 +87,19 @@ in {
             end
           '';
         }
+        {
+          event = ["BufEnter"];
+          group = "hard_wrap";
+          callback.__raw = ''
+            function()
+              vim.opt_local.textwidth = 80
+            end
+          '';
+        }
       ];
 
       autoGroups = {
+        hard_wrap.clear = true;
         highlight_yank.clear = true;
         lint.clear = true;
       };
