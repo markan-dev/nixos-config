@@ -9,16 +9,16 @@
         add.text = "▌";
         change.text = "▌";
         changedelete.text = "▌";
-        delete.text = "";
-        topdelete.text = "";
+        delete.text = "🬼";
+        topdelete.text = "🭗";
         untracked.text = "▌";
       };
       signs_staged = {
         add.text = "▏";
         change.text = "▏";
         changedelete.text = "▏";
-        delete.text = "";
-        topdelete.text = "";
+        delete.text = "🬼";
+        topdelete.text = "🭗";
         untracked.text = "▏";
       };
     };

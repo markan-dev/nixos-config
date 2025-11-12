@@ -1,5 +1,8 @@
 # Nixvim languages
 
+- underline more
+- hard wrap
+
 - HTML
 - CSS
 - JS
