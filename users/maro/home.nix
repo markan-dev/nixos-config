@@ -116,9 +116,9 @@ in {
             alias = "@ng";
           };
           NixVim = {
-            template = "https://nix-community.github.io/nixvim";
-            params.search = "{searchTerms}";
-            icon = "https://nix-community.github.io/nixvim/favicon.svg";
+            template = "https://nix-community.github.io/nixvim/search";
+            params.query = "{searchTerms}";
+            icon = "https://nix-community.github.io/nixvim/search/favicon.ico";
             alias = "@nv";
           };
           LibreTranslate = {
