@@ -4,6 +4,7 @@
     ./common.nix
     ./conform.nix
     ./gitsigns.nix
+    ./indent_blankline.nix
     ./lsp.nix
     ./telescope.nix
     ./treesitter.nix

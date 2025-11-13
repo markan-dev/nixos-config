@@ -1,7 +1,5 @@
 # Nixvim languages
 
-- sort
-
 - HTML
 - CSS
 - JS

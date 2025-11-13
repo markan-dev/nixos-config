@@ -6,10 +6,10 @@
     fidget.enable = true;
     fugitive.enable = true;
     guess-indent.enable = true;
-    indent-blankline.enable = true;
     lazygit.enable = true;
     lexima.enable = true;
     lint.enable = true;
+    marks.enable = true;
     nvim-autopairs.enable = true;
     nvim-surround.enable = true;
     oil.enable = true;

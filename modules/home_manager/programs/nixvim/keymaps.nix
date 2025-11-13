@@ -89,10 +89,16 @@
       options.desc = "LSP: [G]oto [R]eferences";
     }
     {
-      mode = "n";
-      key = "ss";
+      mode = "v";
+      key = "<leader>r";
       action = "<cmd>'<,'>sort<CR>";
-      options.desc = "[S]ort [S]election";
+      options.desc = "Sort Selected";
+    }
+    {
+      mode = "n";
+      key = "<S-CR>";
+      action = "@='m`O<C-V><Esc>``'<CR>";
+      options.desc = "Insert new line above";
     }
     {
       mode = "n";
