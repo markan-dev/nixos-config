@@ -96,6 +96,12 @@
     }
     {
       mode = "n";
+      key = "<CR>";
+      action = "@='m`o<C-V><Esc>``'<CR>";
+      options.desc = "Insert new line";
+    }
+    {
+      mode = "n";
       key = "<S-CR>";
       action = "@='m`O<C-V><Esc>``'<CR>";
       options.desc = "Insert new line above";
