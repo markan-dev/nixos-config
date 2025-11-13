@@ -89,7 +89,7 @@ in {
         }
         {
           event = ["BufEnter"];
-          group = "hard_wrap";
+          group = "text_width";
           callback.__raw = ''
             function()
               vim.opt_local.textwidth = 80
@@ -99,7 +99,7 @@ in {
       ];
 
       autoGroups = {
-        hard_wrap.clear = true;
+        text_width.clear = true;
         highlight_yank.clear = true;
         lint.clear = true;
       };
@@ -111,34 +111,15 @@ in {
             border = "rounded";
             source = "if_many";
           };
-          underline = {
-            severity.__raw = ''vim.diagnostic.severity.ERROR'';
-          };
-          signs.__raw = ''
+          signs.text.__raw = ''
             {
-              text = {
-                [vim.diagnostic.severity.ERROR] = '󰅚 ',
-                [vim.diagnostic.severity.WARN] = '󰀪 ',
-                [vim.diagnostic.severity.INFO] = '󰋽 ',
-                [vim.diagnostic.severity.HINT] = '󰌶 ',
-              },
+              [vim.diagnostic.severity.ERROR] = '󰅚 ',
+              [vim.diagnostic.severity.WARN] = '󰀪 ',
+              [vim.diagnostic.severity.INFO] = '󰋽 ',
+              [vim.diagnostic.severity.HINT] = '󰌶 ',
             }
           '';
-          virtual_text = {
-            source = "if_many";
-            spacing = 2;
-            format.__raw = ''
-              function(diagnostic)
-                local diagnostic_message = {
-                  [vim.diagnostic.severity.ERROR] = diagnostic.message,
-                  [vim.diagnostic.severity.WARN] = diagnostic.message,
-                  [vim.diagnostic.severity.INFO] = diagnostic.message,
-                  [vim.diagnostic.severity.HINT] = diagnostic.message,
-                }
-                return diagnostic_message[diagnostic.severity]
-              end
-            '';
-          };
+          virtual_text.source = "if_many";
         };
       };
     };

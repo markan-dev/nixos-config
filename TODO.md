@@ -1,7 +1,7 @@
 # Nixvim languages
 
-- underline more
-- hard wrap
+- sort
+- auto indent
 
 - HTML
 - CSS
