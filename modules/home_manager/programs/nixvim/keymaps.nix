@@ -90,6 +90,18 @@
     }
     {
       mode = "n";
+      key = "ss";
+      action = "<cmd>'<,'>sort<CR>";
+      options.desc = "[S]ort [S]election";
+    }
+    {
+      mode = "n";
+      key = "<leader>tt";
+      action = "<cmd>vsp +term<CR>";
+      options.desc = "[T]oggle [T]erminal";
+    }
+    {
+      mode = "n";
       key = "gri";
       action.__raw = "require('telescope.builtin').lsp_implementations";
       options.desc = "LSP: [G]oto [I]mplementation";

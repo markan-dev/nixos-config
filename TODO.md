@@ -1,7 +1,6 @@
 # Nixvim languages
 
 - sort
-- auto indent
 
 - HTML
 - CSS

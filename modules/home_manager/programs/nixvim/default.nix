@@ -107,10 +107,7 @@ in {
       diagnostic = {
         settings = {
           severity_sort = true;
-          float = {
-            border = "rounded";
-            source = "if_many";
-          };
+          float.source = "if_many";
           signs.text.__raw = ''
             {
               [vim.diagnostic.severity.ERROR] = '󰅚 ',

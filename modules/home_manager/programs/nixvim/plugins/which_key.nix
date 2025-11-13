@@ -17,6 +17,10 @@
           __unkeyed = "<leader>h";
           group = "Git Hunk";
         }
+        {
+          __unkeyed = "gr";
+          group = "LSP";
+        }
       ];
     };
   };
