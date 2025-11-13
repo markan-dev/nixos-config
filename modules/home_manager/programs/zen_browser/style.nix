@@ -117,7 +117,6 @@ in {
         }
         #zen-sidebar-top-buttons-customization-target,
         #zen-copy-url-button,
-        #identity-box,
         .titlebar-close {
           display: none;
         }
