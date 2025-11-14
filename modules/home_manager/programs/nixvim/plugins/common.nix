@@ -1,25 +1,36 @@
-{
-  programs.nixvim.plugins = {
-    auto-session.enable = true;
-    colorizer.enable = true;
-    comment.enable = true;
-    fidget.enable = true;
-    fugitive.enable = true;
-    guess-indent.enable = true;
-    harpoon.enable = true;
-    image.enable = true;
-    lazygit.enable = true;
-    lexima.enable = true;
-    lint.enable = true;
-    lualine.enable = true;
-    marks.enable = true;
-    nvim-autopairs.enable = true;
-    nvim-surround.enable = true;
-    oil.enable = true;
-    quicker.enable = true;
-    todo-comments.enable = true;
-    treesitter-textobjects.enable = true;
-    treesj.enable = true;
-    web-devicons.enable = true;
+{pkgs, ...}: {
+  programs.nixvim = {
+    plugins = {
+      auto-session.enable = true;
+      colorizer.enable = true;
+      comment.enable = true;
+      fidget.enable = true;
+      fugitive.enable = true;
+      guess-indent.enable = true;
+      harpoon.enable = true;
+      image.enable = true;
+      lazygit.enable = true;
+      lexima.enable = true;
+      lualine.enable = true;
+      lint.enable = true;
+      marks.enable = true;
+      nvim-autopairs.enable = true;
+      nvim-surround.enable = true;
+      oil.enable = true;
+      quicker.enable = true;
+      todo-comments.enable = true;
+      toggleterm.enable = true;
+      treesitter-textobjects.enable = true;
+      treesj.enable = true;
+      web-devicons.enable = true;
+    };
+    extraPlugins = with pkgs.vimPlugins; [
+      text-case-nvim
+      sort-nvim
+    ];
+    extraConfigLua = ''
+      require("textcase").setup({})
+      require("sort").setup({})
+    '';
   };
 }

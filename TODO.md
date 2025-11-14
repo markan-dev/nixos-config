@@ -1,5 +1,7 @@
 # Nixvim languages
 
+quicker config
+
 - HTML
 - CSS
 - JS

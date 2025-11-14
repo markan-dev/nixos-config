@@ -6,6 +6,18 @@
       action = "<cmd>nohlsearch<CR>";
     }
     {
+      mode = "n";
+      key = "ga.";
+      action = "<cmd>TextCaseOpenTelescope<CR>";
+      options.desc = "Set Text Case";
+    }
+    {
+      mode = "v";
+      key = "ga.";
+      action = "<cmd>TextCaseOpenTelescope<CR>";
+      options.desc = "Set Text Case";
+    }
+    {
       mode = "t";
       key = "<Esc><Esc>";
       action = "<C-\\><C-n>";
@@ -41,9 +53,7 @@
       mode = "n";
       key = "<C-l>";
       action = "<C-w><C-l>";
-      options = {
-        desc = "Move focus to the right window";
-      };
+      options.desc = "Move focus to the right window";
     }
     {
       mode = "n";
@@ -89,12 +99,6 @@
       options.desc = "LSP: [G]oto [R]eferences";
     }
     {
-      mode = "v";
-      key = "<leader>r";
-      action = "<cmd>'<,'>sort<CR>";
-      options.desc = "Sort Selected";
-    }
-    {
       mode = "n";
       key = "<CR>";
       action = "@='m`o<C-V><Esc>``'<CR>";
@@ -109,7 +113,7 @@
     {
       mode = "n";
       key = "<leader>tt";
-      action = "<cmd>vsp +term<CR>";
+      action = "<cmd>ToggleTerm direction=vertical size=90 name=terminal<CR>";
       options.desc = "[T]oggle [T]erminal";
     }
     {

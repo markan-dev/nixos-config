@@ -7,6 +7,10 @@
       ui-select.enable = true;
     };
 
+    luaConfig.content = ''
+      require('telescope').load_extension('textcase')
+    '';
+
     keymaps = {
       "<leader>sh" = {
         mode = "n";
