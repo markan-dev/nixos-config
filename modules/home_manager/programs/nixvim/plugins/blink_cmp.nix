@@ -2,7 +2,6 @@
   programs.nixvim.plugins = {
     friendly-snippets.enable = true;
     lazydev.enable = true;
-    lualine.enable = true;
     luasnip.enable = true;
     blink-cmp = {
       enable = true;

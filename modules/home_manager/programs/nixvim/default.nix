@@ -106,7 +106,6 @@ in {
 
       diagnostic = {
         settings = {
-          severity_sort = true;
           signs.text.__raw = ''
             {
               [vim.diagnostic.severity.ERROR] = '󰅚 ',
@@ -115,7 +114,6 @@ in {
               [vim.diagnostic.severity.HINT] = '󰌶 ',
             }
           '';
-          virtual_lines.current_line = true;
         };
       };
     };

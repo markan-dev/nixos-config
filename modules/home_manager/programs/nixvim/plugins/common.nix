@@ -6,13 +6,17 @@
     fidget.enable = true;
     fugitive.enable = true;
     guess-indent.enable = true;
+    harpoon.enable = true;
+    image.enable = true;
     lazygit.enable = true;
     lexima.enable = true;
     lint.enable = true;
+    lualine.enable = true;
     marks.enable = true;
     nvim-autopairs.enable = true;
     nvim-surround.enable = true;
     oil.enable = true;
+    quicker.enable = true;
     todo-comments.enable = true;
     treesitter-textobjects.enable = true;
     treesj.enable = true;
