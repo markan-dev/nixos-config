@@ -17,6 +17,10 @@ in {
       mode = "drun";
       no_actions = true;
       prompt = "Run";
+      key_down = "Ctrl-j";
+      key_left = "Ctrl-h";
+      key_right = "Ctrl-l";
+      key_up = "Ctrl-k";
     };
 
     wayland.windowManager.hyprland.settings.windowrule = with config.colorScheme.palette; [
