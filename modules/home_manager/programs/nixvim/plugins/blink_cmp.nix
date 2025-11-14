@@ -2,12 +2,10 @@
   programs.nixvim.plugins = {
     friendly-snippets.enable = true;
     lazydev.enable = true;
-    luasnip.enable = true;
     blink-cmp = {
       enable = true;
 
       settings = {
-        snippets.preset = "luasnip";
         signature.enabled = true;
         completion.documentation = {
           auto_show = true;
