@@ -20,13 +20,14 @@ in {
       };
 
       settings = with config.colorScheme.palette; {
-        confirm_os_window_close = 0;
-        enable_audio_bell = false;
-        cursor = "#${base0D}";
         background = "#${base00}";
+        box_drawing_scale = "0.001, 0.1, 1.5, 2";
+        confirm_os_window_close = 0;
+        cursor = "#${base0D}";
+        enable_audio_bell = false;
         foreground = "#${base07}";
-        window_padding_width = 6;
         placement_strategy = "top";
+        window_padding_width = 6;
         color0 = "#${base00}";
         color1 = "#${base08}";
         color2 = "#${base0B}";
