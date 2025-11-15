@@ -14,6 +14,7 @@
       lint.enable = true;
       lualine.enable = true;
       marks.enable = true;
+      modicator.enable = true;
       nvim-autopairs.enable = true;
       nvim-surround.enable = true;
       oil.enable = true;
@@ -25,12 +26,16 @@
       web-devicons.enable = true;
     };
     extraPlugins = with pkgs.vimPlugins; [
-      text-case-nvim
       sort-nvim
+      statuscol-nvim
+      text-case-nvim
     ];
     extraConfigLua = ''
-      require("textcase").setup({})
       require("sort").setup({})
+      require("statuscol").setup({
+        relculright = true,
+      })
+      require("textcase").setup({})
     '';
   };
 }
