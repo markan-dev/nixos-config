@@ -21,7 +21,7 @@ in {
 
       settings = with config.colorScheme.palette; {
         background = "#${base00}";
-        box_drawing_scale = "0.001, 0.1, 1.5, 2";
+        box_drawing_scale = "0.2, 0.5, 1.5, 2";
         confirm_os_window_close = 0;
         cursor = "#${base0D}";
         enable_audio_bell = false;
