@@ -1,9 +1,8 @@
 # Nixvim languages
 
-quicker config
+git config
 
 - HTML
-- MARKDOWN
 - CSS
 - JS
 - C#

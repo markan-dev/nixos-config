@@ -47,9 +47,9 @@ in {
         list = true;
         listchars.__raw = ''
           {
+            nbsp = '␣',
             tab = '» ',
             trail = '·',
-            nbsp = '␣'
           }
         '';
         mouse = "a";
