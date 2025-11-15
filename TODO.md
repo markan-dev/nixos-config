@@ -3,6 +3,7 @@
 quicker config
 
 - HTML
+- MARKDOWN
 - CSS
 - JS
 - C#

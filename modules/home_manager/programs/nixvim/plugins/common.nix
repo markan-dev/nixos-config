@@ -11,8 +11,8 @@
       image.enable = true;
       lazygit.enable = true;
       lexima.enable = true;
-      lualine.enable = true;
       lint.enable = true;
+      lualine.enable = true;
       marks.enable = true;
       nvim-autopairs.enable = true;
       nvim-surround.enable = true;
