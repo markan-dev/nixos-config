@@ -40,7 +40,7 @@ in {
         };
 
         autostartApps = with cfg.cmd; {
-          "1" = workEditor;
+          "1" = editor;
           "2" = webBrowser;
           "3" = terminal;
           "4" = matrixCli;
