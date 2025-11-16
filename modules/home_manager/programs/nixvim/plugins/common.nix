@@ -1,7 +1,6 @@
 {pkgs, ...}: {
   programs.nixvim = {
     plugins = {
-      auto-session.enable = true;
       colorizer.enable = true;
       comment.enable = true;
       fidget.enable = true;
