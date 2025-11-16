@@ -100,18 +100,6 @@
     }
     {
       mode = "n";
-      key = "<CR>";
-      action = "@='m`o<C-V><Esc>``'<CR>";
-      options.desc = "Insert new line";
-    }
-    {
-      mode = "n";
-      key = "<S-CR>";
-      action = "@='m`O<C-V><Esc>``'<CR>";
-      options.desc = "Insert new line above";
-    }
-    {
-      mode = "n";
       key = "<leader>tt";
       action = "<cmd>ToggleTerm direction=vertical size=90 name=terminal<CR>";
       options.desc = "[T]oggle [T]erminal";

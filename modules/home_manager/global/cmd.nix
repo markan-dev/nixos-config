@@ -20,7 +20,7 @@ in {
       defaultAppOpener = "handlr open";
       diskUsageAnalyzer = "${terminal} dua i /";
       documentViewer = "zathura";
-      editor = "zeditor -n";
+      editor = "${terminal} nvim";
       fileExplorer = "${terminal} yazi";
       gitCli = "${terminal} lazygit -p";
       graphicEditor = "gimp";

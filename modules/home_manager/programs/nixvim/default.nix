@@ -56,6 +56,18 @@ in {
         number = true;
         relativenumber = true;
         scrolloff = 20;
+        sessionoptions = lib.concatStringsSep "," [
+          "blank"
+          "buffers"
+          "curdir"
+          "folds"
+          "help"
+          "tabpages"
+          "winsize"
+          "winpos"
+          "terminal"
+          "localoptions"
+        ];
         showmode = false;
         signcolumn = "yes";
         smartcase = true;
@@ -99,9 +111,9 @@ in {
       ];
 
       autoGroups = {
-        text_width.clear = true;
         highlight_yank.clear = true;
         lint.clear = true;
+        text_width.clear = true;
       };
 
       diagnostic = {

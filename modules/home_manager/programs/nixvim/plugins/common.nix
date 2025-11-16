@@ -13,36 +13,27 @@
       lint.enable = true;
       lualine.enable = true;
       marks.enable = true;
+      mini-icons.enable = true;
       modicator.enable = true;
+      notify.enable = true;
       nvim-autopairs.enable = true;
       nvim-surround.enable = true;
       oil.enable = true;
       quicker.enable = true;
       todo-comments.enable = true;
-      toggleterm.enable = true;
       treesitter-textobjects.enable = true;
       treesj.enable = true;
       web-devicons.enable = true;
     };
     extraPlugins = with pkgs.vimPlugins; [
       sort-nvim
+      statuscol-nvim
       text-case-nvim
     ];
     extraConfigLua = ''
       require("sort").setup({})
+      require("statuscol").setup({ relculright = true })
       require("textcase").setup({})
-
-      local Terminal  = require('toggleterm.terminal').Terminal
-      local lazygit = Terminal:new({
-        cmd = "lazygit",
-        display_name = "lazygit",
-        direction = "float",
-        hidden = true,
-      })
-
-      function _lazygit_toggle()
-        lazygit:toggle()
-      end
     '';
   };
 }

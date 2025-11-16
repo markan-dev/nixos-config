@@ -55,7 +55,7 @@ in {
           dir="$(dirname "$1")"
           file_name="$(basename "$1")"
 
-          cd "$dir" || exit
+          cd "$dir" || return
           ${terminal} -T "Creating zip archive" zip -r "$file_name.zip" "$file_name"
         }
       '';
@@ -413,7 +413,7 @@ in {
 
             status=$(playerctl status)
 
-            [ "$status" = "Playing" ] || exit
+            [ "$status" = "Playing" ] || return
             playerctl stop
             show_player "" ${icons.stopped}
           }
