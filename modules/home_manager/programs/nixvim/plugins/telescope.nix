@@ -9,7 +9,6 @@
 
       extensions = {
         fzf-native.enable = true;
-        project.enable = true;
         ui-select.enable = true;
       };
 
