@@ -69,9 +69,9 @@
     }
     {
       mode = "n";
-      key = "<leader>g";
-      action = "<cmd>LazyGit<CR>";
-      options.desc = "Open LazyGit";
+      key = "<leader>tg";
+      action = "<cmd>lua _lazygit_toggle()<CR>";
+      options.desc = "Toggle Lazy[G]it";
     }
     {
       mode = "n";

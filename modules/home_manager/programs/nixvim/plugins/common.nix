@@ -5,7 +5,6 @@
       colorizer.enable = true;
       comment.enable = true;
       fidget.enable = true;
-      fugitive.enable = true;
       guess-indent.enable = true;
       harpoon.enable = true;
       image.enable = true;
@@ -32,6 +31,18 @@
     extraConfigLua = ''
       require("sort").setup({})
       require("textcase").setup({})
+
+      local Terminal  = require('toggleterm.terminal').Terminal
+      local lazygit = Terminal:new({
+        cmd = "lazygit",
+        display_name = "lazygit",
+        direction = "float",
+        hidden = true,
+      })
+
+      function _lazygit_toggle()
+        lazygit:toggle()
+      end
     '';
   };
 }

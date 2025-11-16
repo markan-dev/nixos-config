@@ -2,9 +2,7 @@
   programs.nixvim.plugins.gitsigns = {
     enable = true;
     settings = {
-      current_line_blame_opts = {
-        delay = 0;
-      };
+      current_line_blame_opts.delay = 0;
       signs = {
         add.text = "▌";
         change.text = "▌";

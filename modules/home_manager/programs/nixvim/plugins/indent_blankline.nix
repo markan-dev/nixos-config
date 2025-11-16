@@ -4,11 +4,7 @@
 
     settings = {
       indent.char = "▏";
-      scope = {
-        show_end = false;
-        show_exact_scope = true;
-        show_start = false;
-      };
+      scope.show_end = false;
     };
   };
 }

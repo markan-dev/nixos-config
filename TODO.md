@@ -1,7 +1,5 @@
 # Nixvim languages
 
-git config
-
 - HTML
 - CSS
 - JS
