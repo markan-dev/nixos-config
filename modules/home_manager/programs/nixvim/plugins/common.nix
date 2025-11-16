@@ -25,11 +25,13 @@
       treesj.enable = true;
       web-devicons.enable = true;
     };
+
     extraPlugins = with pkgs.vimPlugins; [
       sort-nvim
       statuscol-nvim
       text-case-nvim
     ];
+
     extraConfigLua = ''
       require("sort").setup({})
       require("statuscol").setup({ relculright = true })

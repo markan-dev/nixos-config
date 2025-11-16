@@ -51,6 +51,6 @@ in {
       upgrade = "${system_utils} upgrade";
       videoPlayer = "mpv";
       webBrowser = "zen";
-      workEditor = "zeditor";
+      workEditor = "nvim";
     };
 }
