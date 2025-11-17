@@ -1,5 +1,7 @@
 # Nixvim languages
 
+auto-session dirs
+
 - HTML
 - CSS
 - JS
