@@ -8,6 +8,7 @@
 in {
   options.custom.programs.nixvim = {
     enable = lib.mkEnableOption "nixvim";
+    sessionDirs = lib.mkOption {default = [];};
   };
 
   imports = [

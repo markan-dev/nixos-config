@@ -59,6 +59,11 @@ in {
         cfg.flakeDir
       ];
 
+      nixvim.sessionDirs = [
+        "School/*"
+        "Work/*"
+      ];
+
       zen-browser = {
         clearCookies = true;
         defaultSearchEngine = "Startpage";
