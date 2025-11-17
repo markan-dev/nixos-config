@@ -5,9 +5,11 @@
     ./blink_cmp.nix
     ./common.nix
     ./conform.nix
+    ./dashboard.nix
     ./gitsigns.nix
     ./indent_blankline.nix
     ./lsp.nix
+    ./lualine.nix
     ./neoscroll.nix
     ./telescope.nix
     ./tiny_inline_diagnostic.nix

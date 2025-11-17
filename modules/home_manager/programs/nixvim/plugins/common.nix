@@ -10,7 +10,6 @@
       lazygit.enable = true;
       lexima.enable = true;
       lint.enable = true;
-      lualine.enable = true;
       marks.enable = true;
       mini-icons.enable = true;
       modicator.enable = true;
