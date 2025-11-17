@@ -15,3 +15,6 @@
 - JSONC
 - INI
 - REGEXP
+- LUA
+- PHP
+- TYPESCRIPT
