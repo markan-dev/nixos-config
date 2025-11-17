@@ -1,8 +1,10 @@
 {pkgs, ...}: {
   programs.nixvim = {
     extraPackages = with pkgs; [
-      git
       gcc
+      git
+      nodejs
+      tree-sitter
     ];
 
     plugins.treesitter = {
