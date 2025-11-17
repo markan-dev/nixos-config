@@ -1,5 +1,6 @@
 # Nixvim languages
 
+- MARKDOWN FORMATTER
 - HTML
 - CSS
 - JS
