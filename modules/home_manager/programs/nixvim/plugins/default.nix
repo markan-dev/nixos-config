@@ -10,7 +10,6 @@
     ./indent_blankline.nix
     ./lsp.nix
     ./lualine.nix
-    ./neoscroll.nix
     ./telescope.nix
     ./tiny_inline_diagnostic.nix
     ./toggleterm.nix
