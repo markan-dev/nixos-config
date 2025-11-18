@@ -2,42 +2,6 @@
   programs.nixvim.keymaps = [
     {
       mode = "n";
-      key = "<leader>a";
-      action.__raw = ''
-        function()
-          harpoon:list():add()
-        end
-      '';
-    }
-    {
-      mode = "n";
-      key = "<C-F>";
-      action.__raw = ''
-        function()
-          harpoon.ui:toggle_quick_menu(harpoon:list())
-        end
-      '';
-    }
-    {
-      mode = "n";
-      key = "<C-S-P>";
-      action.__raw = ''
-        function()
-          harpoon:list():prev()
-        end
-      '';
-    }
-    {
-      mode = "n";
-      key = "<C-S-N>";
-      action.__raw = ''
-        function()
-          harpoon:list():next()
-        end
-      '';
-    }
-    {
-      mode = "n";
       key = "<Esc>";
       action = "<cmd>nohlsearch<CR>";
     }
