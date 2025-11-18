@@ -17,7 +17,7 @@ in {
       max_tabs = 1;
       outline_panel.default_width = 400;
       preferred_line_length = 80;
-      relative_line_numbers = true;
+      relative_line_numbers = "enabled";
       restore_on_startup = "last_workspace";
       show_signature_help_after_edits = true;
       soft_wrap = "preferred_line_length";

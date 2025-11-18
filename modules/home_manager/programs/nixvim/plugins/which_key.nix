@@ -6,19 +6,19 @@
       delay = 0;
       spec = [
         {
-          __unkeyed = "<leader>s";
+          __unkeyed-1 = "<leader>s";
           group = "Search";
         }
         {
-          __unkeyed = "<leader>t";
+          __unkeyed-1 = "<leader>t";
           group = "Toggle";
         }
         {
-          __unkeyed = "<leader>h";
+          __unkeyed-1 = "<leader>h";
           group = "Git Hunk";
         }
         {
-          __unkeyed = "gr";
+          __unkeyed-1 = "gr";
           group = "LSP";
         }
       ];

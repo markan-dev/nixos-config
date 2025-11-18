@@ -7,6 +7,7 @@
     ./conform.nix
     ./dashboard.nix
     ./gitsigns.nix
+    ./harpoon.nix
     ./indent_blankline.nix
     ./lsp.nix
     ./lualine.nix
