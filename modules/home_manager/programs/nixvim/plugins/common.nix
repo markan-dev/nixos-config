@@ -5,6 +5,7 @@
       comment.enable = true;
       fidget.enable = true;
       guess-indent.enable = true;
+      hardtime.enable = true;
       harpoon.enable = true;
       image.enable = true;
       lazygit.enable = true;
