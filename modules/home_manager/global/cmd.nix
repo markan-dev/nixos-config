@@ -3,6 +3,7 @@
 in {
   custom.global.cmd = let
     terminal = "kitty";
+    editor = "nvim";
   in
     with cfg.scripts; {
       inherit terminal;
@@ -20,7 +21,7 @@ in {
       defaultAppOpener = "handlr open";
       diskUsageAnalyzer = "${terminal} dua i /";
       documentViewer = "zathura";
-      editor = "${terminal} nvim";
+      editor = "${terminal} ${editor}";
       fileExplorer = "${terminal} yazi";
       gitCli = "${terminal} lazygit -p";
       graphicEditor = "gimp";
@@ -35,12 +36,12 @@ in {
       nextTrack = "${player_utils} next";
       playPauseTrack = "${player_utils} play_pause";
       previousTrack = "${player_utils} previous";
+      rawEditor = editor;
       rebuild = "${system_utils} rebuild";
       reload = "${system_utils} reload";
       reveal = "${yazi_utils} reveal";
       screenshotMenu = "${home_utils} screenshot_menu";
       stopTrack = "${player_utils} stop";
-      sudoEditor = "${terminal} sudo nvim";
       systemInfo = "${terminal} --hold fastfetch";
       systemMonitor = "${terminal} btm -e";
       takeScreenshot = "${home_utils} screenshot";

@@ -39,7 +39,7 @@ in {
           desc = "Edit";
         };
         bulk-rename = {
-          cmd = "$EDITOR";
+          cmd = rawEditor;
           block = true;
         };
         reveal = {
@@ -47,7 +47,7 @@ in {
           desc = "Reveal";
         };
         edit_as_sudo = {
-          cmd = sudoEditor;
+          cmd = "${terminal} sudo ${rawEditor}";
           desc = "Edit As Sudo";
         };
         graphic_editor = {
