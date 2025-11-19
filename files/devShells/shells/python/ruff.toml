@@ -1,7 +1,16 @@
 [format]
-quote-style = "single"
+quote-style = "preserve"
 
 [lint]
 select = ["ALL"]
 flake8-quotes.inline-quotes = "single"
-ignore = ["T201", "D100", "D103"]
+flake8-quotes.multiline-quotes = "single"
+flake8-quotes.docstring-quotes = "single"
+ignore = [
+    "D100",
+    "D101",
+    "D102",
+    "D103",
+    "D107",
+    "T201",
+]
