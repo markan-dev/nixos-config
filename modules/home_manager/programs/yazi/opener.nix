@@ -11,10 +11,11 @@ with builtins; let
     mapAttrs (
       _: {
         cmd,
-        desc,
+        desc ? "",
+        block ? false,
       }: [
         {
-          inherit desc;
+          inherit desc block;
           run = ''${cmd} "$@"'';
           orphan = true;
         }
@@ -36,6 +37,10 @@ in {
         edit = {
           cmd = editor;
           desc = "Edit";
+        };
+        bulk-rename = {
+          cmd = "$EDITOR";
+          block = true;
         };
         reveal = {
           cmd = reveal;

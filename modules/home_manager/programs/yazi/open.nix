@@ -8,6 +8,10 @@ in {
   config = lib.mkIf cfg.enable {
     programs.yazi.settings.open.append_rules = [
       {
+        name = "bulk-rename.txt";
+        use = "bulk-rename";
+      }
+      {
         mime = "text/*";
         use = "edit_as_sudo";
       }
