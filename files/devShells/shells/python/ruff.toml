@@ -7,10 +7,13 @@ flake8-quotes.inline-quotes = "single"
 flake8-quotes.multiline-quotes = "single"
 flake8-quotes.docstring-quotes = "single"
 ignore = [
+    "ANN204",
     "D100",
     "D101",
     "D102",
     "D103",
+    "D105",
     "D107",
+    "S311",
     "T201",
 ]
