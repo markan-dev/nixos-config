@@ -4,6 +4,15 @@
   ...
 }: {
   programs.nixvim.plugins = {
+    conform-nvim = {
+      settings = {
+        formatters_by_ft.markdown = [
+          "squeeze_blanks"
+          "trim_whitespace"
+          "trim_newlines"
+        ];
+      };
+    };
     render-markdown = {
       enable = true;
       settings = {
