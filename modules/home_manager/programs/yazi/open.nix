@@ -12,6 +12,10 @@ in {
         use = "edit_as_sudo";
       }
       {
+        mime = "inode/directory";
+        use = "edit_as_sudo";
+      }
+      {
         mime = "image/*";
         use = "graphic_editor";
       }

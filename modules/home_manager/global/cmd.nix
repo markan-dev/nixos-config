@@ -40,7 +40,7 @@ in {
       reveal = "${yazi_utils} reveal";
       screenshotMenu = "${home_utils} screenshot_menu";
       stopTrack = "${player_utils} stop";
-      sudoEditor = "sudo ${terminal} nano";
+      sudoEditor = "${terminal} sudo nvim";
       systemInfo = "${terminal} --hold fastfetch";
       systemMonitor = "${terminal} btm -e";
       takeScreenshot = "${home_utils} screenshot";
