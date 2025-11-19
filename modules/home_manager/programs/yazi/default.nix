@@ -27,6 +27,11 @@ in {
         _7zz = pkgs._7zz-rar;
       };
 
+      extraPackages = with pkgs; [
+        ueberzugpp
+        nushell
+      ];
+
       settings.mgr = {
         linemode = "size";
         scrolloff = 255;
