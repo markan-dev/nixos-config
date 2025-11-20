@@ -1,7 +1,6 @@
 {pkgs, ...}: {
   programs.nixvim = {
     plugins = {
-      colorizer.enable = true;
       comment.enable = true;
       fidget.enable = true;
       guess-indent.enable = true;

@@ -3,6 +3,7 @@
     ./auto_session.nix
     ./barbecue.nix
     ./blink_cmp.nix
+    ./colorizer.nix
     ./common.nix
     ./conform.nix
     ./dashboard.nix

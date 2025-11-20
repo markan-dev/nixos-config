@@ -1,6 +1,5 @@
 # Nixvim languages
 
-- CSS
 - JS
 - C#
 - PYTHON
