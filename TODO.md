@@ -1,6 +1,5 @@
 # Nixvim languages
 
-- HTML
 - CSS
 - JS
 - C#
@@ -13,6 +12,7 @@
 - TOML
 - JSON
 - JSONC
+- SQL
 - INI
 - REGEXP
 - LUA
