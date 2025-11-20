@@ -101,7 +101,7 @@
     {
       mode = "n";
       key = "<leader>tt";
-      action = "<cmd>ToggleTerm direction=vertical size=90 name=terminal<CR>";
+      action = "<cmd>ToggleTerm direction=vertical size=90<CR>";
       options.desc = "[T]oggle [T]erminal";
     }
     {
