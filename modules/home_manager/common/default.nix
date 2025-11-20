@@ -24,13 +24,13 @@ in {
       wiremix
       wireplumber
       wl-clip-persist
-      zathura
     ];
 
     programs = {
       bottom.enable = true;
       feh.enable = true;
       mpv.enable = true;
+      zathura.enable = true;
     };
 
     services = {
