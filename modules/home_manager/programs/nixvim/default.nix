@@ -42,6 +42,7 @@ in {
         colorcolumn = ["+1"];
         confirm = true;
         cursorline = true;
+        expandtab = true;
         hlsearch = true;
         ignorecase = true;
         inccommand = "split";
@@ -69,11 +70,13 @@ in {
           "terminal"
           "localoptions"
         ];
+        shiftwidth = 4;
         showmode = false;
         signcolumn = "yes";
         smartcase = true;
         splitbelow = true;
         splitright = true;
+        tabstop = 4;
         timeoutlen = 300;
         undofile = true;
         updatetime = 250;
