@@ -15,6 +15,7 @@
     lsp = {
       servers = {
         cssls.enable = true;
+        stylelint_lsp.enable = true;
       };
     };
   };

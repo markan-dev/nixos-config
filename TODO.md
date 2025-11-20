@@ -1,6 +1,7 @@
 # Nixvim languages
 
-- JS
+- toggle term barbecue
+
 - C#
 - PYTHON
 - C++
