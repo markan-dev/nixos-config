@@ -5,6 +5,8 @@
     ./javascript.nix
     ./markdown.nix
     ./nix.nix
+    ./python.nix
     ./rust.nix
+    ./text.nix
   ];
 }

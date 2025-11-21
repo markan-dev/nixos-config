@@ -1,4 +1,11 @@
 {pkgs, ...}: {
+  custom.programs.nixvim.luaConfig = [
+    ''
+      require("sort").setup({})
+      require("textcase").setup({})
+    ''
+  ];
+
   programs.nixvim = {
     plugins = {
       comment.enable = true;
@@ -26,10 +33,5 @@
       text-case-nvim
       vim-rooter
     ];
-
-    extraConfigLua = ''
-      require("sort").setup({})
-      require("textcase").setup({})
-    '';
   };
 }

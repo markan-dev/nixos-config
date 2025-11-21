@@ -8,6 +8,7 @@
 in {
   options.custom.programs.nixvim = {
     enable = lib.mkEnableOption "nixvim";
+    luaConfig = lib.mkOption {default = [];};
     sessionDirs = lib.mkOption {default = [];};
   };
 
@@ -21,6 +22,7 @@ in {
   config = lib.mkIf cfg.enable {
     programs.nixvim = {
       enable = true;
+      extraConfigLua = lib.concatLines cfg.luaConfig;
 
       colorschemes = {
         onedark.enable = true;

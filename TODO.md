@@ -1,11 +1,7 @@
 # Nixvim languages
 
-- toggle term barbecue
-
-- C#
 - PYTHON
 - C++
-- GODOT
 - EJS
 - REACT
 - YAML
@@ -16,5 +12,3 @@
 - INI
 - REGEXP
 - LUA
-- PHP
-- TYPESCRIPT
