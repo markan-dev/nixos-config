@@ -1,6 +1,5 @@
 # Nixvim languages
 
-- PYTHON
 - C++
 - EJS
 - REACT
