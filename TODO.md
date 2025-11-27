@@ -1,7 +1,5 @@
 # Nixvim languages
 
-- C++
-- EJS
 - REACT
 - YAML
 - TOML

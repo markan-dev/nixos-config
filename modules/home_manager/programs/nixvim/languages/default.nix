@@ -1,5 +1,7 @@
 {
   imports = [
+    ./cmake.nix
+    ./cpp.nix
     ./css.nix
     ./html.nix
     ./javascript.nix

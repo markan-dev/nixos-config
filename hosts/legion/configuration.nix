@@ -6,7 +6,7 @@
   environment.loginShellInit = ''
     rfkill unblock bluetooth
   '';
-
+  networking.firewall.enable = false;
   custom = {
     common.enable = true;
     timeZone = "Europe/Warsaw";
