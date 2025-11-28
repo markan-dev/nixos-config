@@ -4,10 +4,6 @@
   ...
 }: {
   programs.nixvim = {
-    extraPackages = with pkgs; [
-      cmake
-    ];
-
     plugins = {
       conform-nvim = {
         settings = {
