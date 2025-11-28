@@ -9,7 +9,7 @@
       format_on_save = ''
         {
           timeout_ms = 300,
-          lsp_format = "first",
+          lsp_format = "fallback",
         }
       '';
 

@@ -86,7 +86,7 @@
         function()
           require('conform').format {
             async = true,
-            lsp_format = "first"
+            lsp_format = "fallback"
           }
         end
       '';

@@ -2,8 +2,6 @@
 
 keybind conflicts
 
-- YAML
-- TOML
 - JSON
 - JSONC
 - SQL

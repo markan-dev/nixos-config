@@ -10,5 +10,7 @@
     ./python.nix
     ./rust.nix
     ./text.nix
+    ./toml.nix
+    ./yaml
   ];
 }
