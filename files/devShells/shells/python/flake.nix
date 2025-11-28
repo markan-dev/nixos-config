@@ -14,9 +14,7 @@
       in {
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            basedpyright
             python314
-            ruff
             uv
           ];
 

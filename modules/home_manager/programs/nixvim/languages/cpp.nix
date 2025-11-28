@@ -3,13 +3,6 @@
   pkgs,
   ...
 }: {
-  home.packages = with pkgs; [
-    llvmPackages_latest.lldb
-    llvmPackages_latest.libllvm
-    llvmPackages_latest.libcxx
-    llvmPackages_latest.clang
-  ];
-
   programs.nixvim = {
     plugins = {
       conform-nvim = {

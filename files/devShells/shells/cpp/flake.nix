@@ -16,12 +16,10 @@
           buildInputs = with pkgs; [
             clang-tools
             cmake
-            gnumake
             llvmPackages_latest.clang
             llvmPackages_latest.libcxx
             llvmPackages_latest.libllvm
             llvmPackages_latest.lldb
-            neocmakelsp
           ];
 
           shellHook = ''

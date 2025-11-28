@@ -27,15 +27,6 @@ in {
             autopair
             hydro
             sponge
-            {
-              name = "abbreviation-tips";
-              src = pkgs.fetchFromGitHub {
-                owner = "Gazorby";
-                repo = "fish-abbreviation-tips";
-                rev = "8ed76a62bb044ba4ad8e3e6832640178880df485";
-                sha256 = "sha256-F1t81VliD+v6WEWqj1c1ehFBXzqLyumx5vV46s/FZRU=";
-              };
-            }
           ];
 
         interactiveShellInit = with config.colorScheme.palette; ''

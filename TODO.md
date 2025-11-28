@@ -1,6 +1,7 @@
 # Nixvim languages
 
-- REACT
+floatterm
+
 - YAML
 - TOML
 - JSON
