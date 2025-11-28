@@ -30,7 +30,6 @@
             if [ ! -d ".git" ]; then
               git init
             fi
-            cargo build
           '';
         };
       }

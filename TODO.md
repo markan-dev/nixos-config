@@ -1,6 +1,6 @@
 # Nixvim languages
 
-floatterm
+keybind conflicts
 
 - YAML
 - TOML

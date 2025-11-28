@@ -16,6 +16,13 @@
         require('telescope').load_extension('textcase')
       '';
 
+      settings = {
+        defaults = {
+          selection_caret = "";
+          prompt_prefix = "❱ ";
+        };
+      };
+
       keymaps = {
         "<leader>sh" = {
           mode = "n";
