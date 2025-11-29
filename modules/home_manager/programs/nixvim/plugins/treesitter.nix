@@ -43,6 +43,7 @@
         http
         javascript
         json
+        jsonc
         json5
         php
         php_only

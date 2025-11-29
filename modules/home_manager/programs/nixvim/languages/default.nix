@@ -5,6 +5,7 @@
     ./css.nix
     ./html.nix
     ./javascript.nix
+    ./json.nix
     ./markdown.nix
     ./nix.nix
     ./python.nix
