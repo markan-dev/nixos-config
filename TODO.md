@@ -1,8 +1,3 @@
-# Nixvim languages
-
-- LUA
-- BASH
+# Biome config
 
 # Keybind conflicts
-
-# Biome config

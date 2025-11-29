@@ -1,11 +1,13 @@
 {
   imports = [
+    ./bash.nix
     ./cmake.nix
     ./cpp.nix
     ./css.nix
     ./html.nix
     ./javascript.nix
     ./json.nix
+    ./lua.nix
     ./markdown.nix
     ./nix.nix
     ./python.nix
