@@ -31,6 +31,7 @@ in {
       feh.enable = true;
       mpv.enable = true;
       zathura.enable = true;
+      zoxide.enable = true;
     };
 
     services = {
