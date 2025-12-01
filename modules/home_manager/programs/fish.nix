@@ -32,7 +32,6 @@ in {
 
         interactiveShellInit = with config.colorScheme.palette; ''
           set fish_greeting
-          fish_vi_key_bindings
           set hydro_color_duration ${base09}
           set hydro_color_error ${base08}
           set hydro_color_git ${base0E}
