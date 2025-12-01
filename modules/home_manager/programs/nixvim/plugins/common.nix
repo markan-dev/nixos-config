@@ -24,6 +24,7 @@
 
     extraPlugins = with pkgs.vimPlugins; [
       sort-nvim
+      statuscol-nvim
       text-case-nvim
       vim-rooter
     ];
@@ -32,6 +33,7 @@
   custom.programs.nixvim.luaConfig = [
     ''
       require("sort").setup({})
+      require("statuscol").setup({ relculright = true })
       require("textcase").setup({})
     ''
   ];
