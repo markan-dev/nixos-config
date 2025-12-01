@@ -25,6 +25,7 @@ in {
         plugins = with pkgs.fishPlugins;
           mkYaziPlugins [
             autopair
+            fzf-fish
             hydro
             sponge
           ];
