@@ -422,7 +422,7 @@ in {
     in {
       text = ''
         screenshot() {
-          hyprshot -m active -m window --clipboard-only
+          hyprshot -m active -m window
         }
 
         lock_screen() {
