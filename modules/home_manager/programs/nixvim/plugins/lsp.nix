@@ -19,6 +19,8 @@
         enable = true;
         package = null;
       };
+      docker_compose_language_service.enable = true;
+      docker_language_server.enable = true;
       cssls.enable = true;
       jsonls.enable = true;
       lua_ls.enable = true;

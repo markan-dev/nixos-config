@@ -18,6 +18,7 @@
         cmake = ["cmake_format"];
         cpp = ["clang_format"];
         css = {lsp_format = "prefer";};
+        docker = ["dockerfmt"];
         html = {lsp_format = "prefer";};
         javascript = {lsp_format = "prefer";};
         javascriptreact = {lsp_format = "prefer";};
@@ -41,6 +42,7 @@
         alejandra.command = lib.getExe pkgs.alejandra;
         clang_format.command = lib.getExe' pkgs.clang-tools "clang-format";
         cmake_format.command = lib.getExe pkgs.cmake-format;
+        dockerfmt.command = lib.getExe pkgs.dockerfmt;
         ruff.command = lib.getExe pkgs.ruff;
         shfmt.command = lib.getExe pkgs.shfmt;
         squeeze_blanks.command = lib.getExe' pkgs.coreutils "cat";
