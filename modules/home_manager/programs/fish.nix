@@ -19,9 +19,9 @@ in {
       }: {inherit name src;});
     in {
       man.generateCaches = false;
+      fzf.enable = true;
       fish = {
         enable = true;
-
         plugins = with pkgs.fishPlugins;
           mkYaziPlugins [
             autopair
