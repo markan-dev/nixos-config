@@ -47,6 +47,7 @@ in {
         hlsearch = true;
         ignorecase = true;
         inccommand = "split";
+        linebreak = true;
         list = true;
         listchars.__raw = ''
           {
