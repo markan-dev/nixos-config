@@ -22,9 +22,9 @@
         html = {lsp_format = "prefer";};
         javascript = {lsp_format = "prefer";};
         javascriptreact = {lsp_format = "prefer";};
-        json = {lsp_format = "prefer";};
+        json = ["prettier"];
         lua = {lsp_format = "prefer";};
-        markdown = {lsp_format = "prefer";};
+        markdown = ["prettier"];
         nix = ["alejandra"];
         python = ["ruff"];
         rust = {lsp_format = "prefer";};
@@ -43,6 +43,7 @@
         clang_format.command = lib.getExe' pkgs.clang-tools "clang-format";
         cmake_format.command = lib.getExe pkgs.cmake-format;
         dockerfmt.command = lib.getExe pkgs.dockerfmt;
+        prettier.command = lib.getExe pkgs.prettierd;
         ruff.command = lib.getExe pkgs.ruff;
         shfmt.command = lib.getExe pkgs.shfmt;
         squeeze_blanks.command = lib.getExe' pkgs.coreutils "cat";
