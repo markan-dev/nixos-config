@@ -17,11 +17,11 @@
         c = ["clang_format"];
         cmake = ["cmake_format"];
         cpp = ["clang_format"];
-        css = ["prettier"];
-        html = ["prettier"];
-        javascript = ["prettier"];
-        javascriptreact = ["prettier"];
-        json = ["prettier"];
+        css = {lsp_format = "prefer";};
+        html = {lsp_format = "prefer";};
+        javascript = {lsp_format = "prefer";};
+        javascriptreact = {lsp_format = "prefer";};
+        json = {lsp_format = "prefer";};
         lua = {lsp_format = "prefer";};
         markdown = {lsp_format = "prefer";};
         nix = ["alejandra"];
@@ -41,7 +41,6 @@
         alejandra.command = lib.getExe pkgs.alejandra;
         clang_format.command = lib.getExe' pkgs.clang-tools "clang-format";
         cmake_format.command = lib.getExe pkgs.cmake-format;
-        prettier.command = lib.getExe pkgs.prettierd;
         ruff.command = lib.getExe pkgs.ruff;
         shfmt.command = lib.getExe pkgs.shfmt;
         squeeze_blanks.command = lib.getExe' pkgs.coreutils "cat";
