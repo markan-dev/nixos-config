@@ -45,7 +45,6 @@ in {
       systemInfo = "${terminal} --hold fastfetch";
       systemMonitor = "${terminal} btm -e";
       takeScreenshot = "${home_utils} screenshot";
-      toggleGameMode = "${system_utils} toggle_gamemode";
       toggleMicMute = "${audio_utils} toggle_mic_mute";
       toggleMute = "${audio_utils} toggle_mute";
       toggleNightLight = "${utils} toggle hyprsunset -t 3000";

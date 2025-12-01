@@ -70,12 +70,7 @@ in {
       ];
     };
 
-    system_utils = let
-      mkGamemodeArgs = args:
-        args
-        |> map (arg: "      keyword ${arg};")
-        |> concatStringsSep "\n";
-    in {
+    system_utils = {
       text = ''
         show_system() {
           dunstify -u normal -c system "System" "$1"
@@ -127,42 +122,12 @@ in {
         show_gamemode() {
           dunstify -u low -c gamemode -h string:x-dunst-stack-tag:overwrite "Gamemode" "$1"
         }
-
-        toggle_gamemode() {
-          local gamemode
-          local message
-
-          gamemode=$(hyprctl getoption animations:enabled \
-            | awk 'NR==1{print $2}')
-
-          if [ "$gamemode" = 1 ]; then
-            hyprctl --batch "${
-          "\n"
-          + mkGamemodeArgs [
-            "animations:enabled 0"
-            "decoration:shadow:enabled 0"
-            "decoration:blur:enabled 0"
-            "general:gaps_in 0"
-            "general:gaps_out 0"
-            "general:border_size 1"
-            "decoration:rounding 0"
-          ]
-        }"
-            pkill waybar
-            message="enabled"
-          else
-            reload_config
-            message="disabled"
-          fi
-          show_gamemode "$message"
-        }
       '';
 
       export = [
         "collect_garbage"
         "rebuild"
         "reload"
-        "toggle_gamemode"
         "upgrade"
       ];
 
