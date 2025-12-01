@@ -1,6 +1,44 @@
 {
   programs.nixvim.plugins.lsp = {
     enable = true;
+    servers = {
+      basedpyright = {
+        enable = true;
+        settings = {
+          basedpyright = {
+            analysis = {
+              typeCheckingMode = "strict";
+              diagnosticMode = "workspace";
+            };
+          };
+        };
+      };
+      bashls.enable = true;
+      biome.enable = true;
+      clangd = {
+        enable = true;
+        package = null;
+      };
+      cssls.enable = true;
+      jsonls.enable = true;
+      lua_ls.enable = true;
+      marksman.enable = true;
+      neocmake.enable = true;
+      nil_ls = {
+        enable = true;
+        settings = {
+          nix.flake.autoArchive = true;
+        };
+      };
+      nixd.enable = true;
+      ruff.enable = true;
+      stylelint_lsp.enable = true;
+      superhtml.enable = true;
+      taplo.enable = true;
+      ts_ls.enable = true;
+      typos_lsp.enable = true;
+      yamlls.enable = true;
+    };
 
     keymaps = {
       diagnostic = {

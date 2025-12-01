@@ -9,19 +9,51 @@
       format_on_save = ''
         {
           timeout_ms = 300,
-          lsp_format = "fallback",
         }
       '';
 
-      formatters_by_ft."_" = [
-        "squeeze_blanks"
-        "trim_whitespace"
-        "trim_newlines"
-      ];
+      formatters_by_ft = {
+        bash = ["shfmt"];
+        c = ["clang_format"];
+        cmake = ["cmake_format"];
+        cpp = ["clang_format"];
+        css = ["prettier"];
+        html = ["prettier"];
+        javascript = ["prettier"];
+        javascriptreact = ["prettier"];
+        json = ["prettier"];
+        lua = {lsp_format = "prefer";};
+        markdown = {lsp_format = "prefer";};
+        nix = ["alejandra"];
+        python = ["ruff"];
+        rust = {lsp_format = "prefer";};
+        toml = ["toml_sort"];
+        typescript = {lsp_format = "prefer";};
+        yaml = ["yamlfmt"];
+        _ = [
+          "squeeze_blanks"
+          "trim_whitespace"
+          "trim_newlines"
+        ];
+      };
 
       formatters = {
+        alejandra.command = lib.getExe pkgs.alejandra;
+        clang_format.command = lib.getExe' pkgs.clang-tools "clang-format";
+        cmake_format.command = lib.getExe pkgs.cmake-format;
+        prettier.command = lib.getExe pkgs.prettierd;
+        ruff.command = lib.getExe pkgs.ruff;
+        shfmt.command = lib.getExe pkgs.shfmt;
         squeeze_blanks.command = lib.getExe' pkgs.coreutils "cat";
+        toml_sort.command = lib.getExe pkgs.toml-sort;
+        yamlfmt.command = lib.getExe pkgs.yamlfmt;
       };
     };
   };
+
+  home.file.".config/yamlfmt/.yamlfmt".text = ''
+    formatter:
+      type: basic
+      include_document_start: true
+  '';
 }

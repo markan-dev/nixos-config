@@ -9,8 +9,11 @@
     ./dashboard.nix
     ./gitsigns.nix
     ./indent_blankline.nix
+    ./lint.nix
     ./lsp.nix
     ./lualine.nix
+    ./render_markdown.nix
+    ./rustacean.nix
     ./telescope.nix
     ./tiny_inline_diagnostic.nix
     ./toggleterm.nix

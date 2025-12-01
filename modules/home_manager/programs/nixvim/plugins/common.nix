@@ -1,6 +1,7 @@
 {pkgs, ...}: {
   programs.nixvim = {
     plugins = {
+      cmake-tools.enable = true;
       comment.enable = true;
       fidget.enable = true;
       guess-indent.enable = true;
@@ -8,7 +9,6 @@
       image.enable = true;
       lazygit.enable = true;
       lexima.enable = true;
-      lint.enable = true;
       mini-icons.enable = true;
       notify.enable = true;
       nvim-autopairs.enable = true;
@@ -18,6 +18,7 @@
       todo-comments.enable = true;
       treesitter-textobjects.enable = true;
       treesj.enable = true;
+      ts-autotag.enable = true;
       web-devicons.enable = true;
     };
 
