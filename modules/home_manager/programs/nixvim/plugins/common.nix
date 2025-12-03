@@ -16,6 +16,7 @@
       nvim-surround.enable = true;
       oil.enable = true;
       quicker.enable = true;
+      refactoring.enable = true;
       todo-comments.enable = true;
       treesitter-textobjects.enable = true;
       treesj.enable = true;

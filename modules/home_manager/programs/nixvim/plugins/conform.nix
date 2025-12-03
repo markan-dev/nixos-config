@@ -26,7 +26,7 @@
         lua = {lsp_format = "prefer";};
         markdown = ["prettier"];
         nix = ["alejandra"];
-        python = ["ruff"];
+        python = {lsp_format = "prefer";};
         rust = {lsp_format = "prefer";};
         toml = ["toml_sort"];
         typescript = {lsp_format = "prefer";};
@@ -44,7 +44,6 @@
         cmake_format.command = lib.getExe pkgs.cmake-format;
         dockerfmt.command = lib.getExe pkgs.dockerfmt;
         prettier.command = lib.getExe pkgs.prettierd;
-        ruff.command = lib.getExe pkgs.ruff;
         shfmt.command = lib.getExe pkgs.shfmt;
         squeeze_blanks.command = lib.getExe' pkgs.coreutils "cat";
         toml_sort.command = lib.getExe pkgs.toml-sort;
