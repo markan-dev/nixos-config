@@ -33,14 +33,6 @@
         };
       };
       nixd.enable = true;
-      pylsp = {
-        enable = true;
-        settings = {
-          plugins = {
-            rope.enabled = true;
-          };
-        };
-      };
       ruff.enable = true;
       stylelint_lsp.enable = true;
       superhtml.enable = true;
