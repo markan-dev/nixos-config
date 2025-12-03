@@ -9,7 +9,6 @@ in {
   options.custom.programs.nixvim = {
     enable = lib.mkEnableOption "nixvim";
     luaConfig = lib.mkOption {default = [];};
-    sessionDirs = lib.mkOption {default = [];};
   };
 
   imports = [
