@@ -18,7 +18,7 @@
 
       settings = {
         defaults = {
-          selection_caret = "";
+          selection_caret = "  ";
           prompt_prefix = "❱ ";
         };
       };
