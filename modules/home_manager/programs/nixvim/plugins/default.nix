@@ -1,8 +1,8 @@
 {
   imports = [
-    ./auto_session.nix
     ./barbecue.nix
     ./blink_cmp.nix
+    ./direnv.nix
     ./colorizer.nix
     ./common.nix
     ./conform.nix
