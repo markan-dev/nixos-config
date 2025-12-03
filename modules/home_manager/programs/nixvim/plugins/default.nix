@@ -2,7 +2,6 @@
   imports = [
     ./barbecue.nix
     ./blink_cmp.nix
-    ./direnv.nix
     ./colorizer.nix
     ./common.nix
     ./conform.nix
