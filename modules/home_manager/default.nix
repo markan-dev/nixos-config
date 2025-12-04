@@ -15,7 +15,7 @@ in {
 
   imports = [
     inputs.nix-colors.homeManagerModules.default
-    ./common
+    ./common.nix
     ./dark_theme.nix
     ./default_apps.nix
     ./global

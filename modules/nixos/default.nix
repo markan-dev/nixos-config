@@ -14,7 +14,7 @@ in {
   };
 
   imports = [
-    ./common
+    ./common.nix
     ./disko.nix
     ./hardware
     ./home_manager.nix

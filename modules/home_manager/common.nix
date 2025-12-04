@@ -20,6 +20,7 @@ in {
       hyprsunset
       impala
       pulseaudio
+      reaper
       tldr
       wiremix
       wireplumber
