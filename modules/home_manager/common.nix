@@ -19,8 +19,8 @@ in {
       hyprshot
       hyprsunset
       impala
+      lmms
       pulseaudio
-      reaper
       tldr
       wiremix
       wireplumber
