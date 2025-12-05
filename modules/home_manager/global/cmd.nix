@@ -47,7 +47,6 @@ in {
       takeScreenshot = "${home_utils} screenshot";
       toggleMicMute = "${audio_utils} toggle_mic_mute";
       toggleMute = "${audio_utils} toggle_mute";
-      toggleNightLight = "${utils} toggle hyprsunset -t 3000";
       upgrade = "${system_utils} upgrade";
       videoPlayer = "mpv";
       webBrowser = "zen";
