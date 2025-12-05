@@ -13,8 +13,6 @@ in {
     services.hyprsunset = {
       enable = true;
       settings = {
-        max-gamma = 150;
-
         profile = [
           {
             time = "6:30";
@@ -22,7 +20,7 @@ in {
           }
           {
             time = "22:00";
-            temperature = 5000;
+            temperature = 4000;
             gamma = 0.8;
           }
         ];
