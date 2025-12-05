@@ -14,7 +14,7 @@ with builtins; let
     case "$name" in
     ${names
       |> map (name: "  " + ''${name}) ${name} "$@";;'')
-      |> concatStringsSep "\n"}
+      |> lib.concatLines}
     esac
   '';
 

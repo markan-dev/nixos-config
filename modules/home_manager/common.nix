@@ -16,20 +16,17 @@ in {
       dua
       gimp3-with-plugins
       handlr-regex
-      hyprshot
-      hyprsunset
       impala
       lmms
-      pulseaudio
       tldr
       wiremix
-      wireplumber
       wl-clip-persist
     ];
 
     programs = {
       bottom.enable = true;
       feh.enable = true;
+      hyprshot.enable = true;
       mpv.enable = true;
       zathura.enable = true;
       zoxide.enable = true;
@@ -72,6 +69,7 @@ in {
       services = {
         dunst.enable = true;
         hypridle.enable = true;
+        hyprsunset.enable = true;
       };
     };
   };
