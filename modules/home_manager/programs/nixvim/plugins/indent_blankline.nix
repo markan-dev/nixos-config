@@ -19,7 +19,11 @@
           "yaml"
         ];
       };
-      scope.show_end = false;
+      scope = {
+        show_end = false;
+        show_exact_scope = true;
+        show_start = false;
+      };
     };
   };
 }
