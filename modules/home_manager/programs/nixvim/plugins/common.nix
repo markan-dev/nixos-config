@@ -23,7 +23,6 @@
     };
 
     extraPlugins = with pkgs.vimPlugins; [
-      nvim-biscuits
       sort-nvim
       statuscol-nvim
       text-case-nvim
@@ -34,7 +33,6 @@
   custom.programs.nixvim.luaConfig = [
     ''
       require("sort").setup({})
-      require("nvim-biscuits").setup({ cursor_line_only = true })
       require("statuscol").setup({ relculright = true })
       require("textcase").setup({})
     ''
