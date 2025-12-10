@@ -8,6 +8,7 @@
       enable = true;
 
       extensions = {
+        frecency.enable = true;
         fzf-native.enable = true;
         ui-select.enable = true;
       };
@@ -18,8 +19,8 @@
 
       settings = {
         defaults = {
-          selection_caret = "  ";
           prompt_prefix = "❱ ";
+          selection_caret = "  ";
         };
       };
 

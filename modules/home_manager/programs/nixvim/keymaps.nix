@@ -136,16 +136,7 @@
     {
       mode = "n";
       key = "<leader>/";
-      action.__raw = ''
-        function()
-          require('telescope.builtin').current_buffer_fuzzy_find(
-            require('telescope.themes').get_dropdown {
-              winblend = 10,
-              previewer = false
-            }
-          )
-        end
-      '';
+      action.__raw = "require('telescope.builtin').current_buffer_fuzzy_find";
       options.desc = "[/] Fuzzily search in current buffer";
     }
 
