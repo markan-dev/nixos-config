@@ -105,6 +105,12 @@
     }
     {
       mode = "n";
+      key = "<leader>sf";
+      action = "<cmd>Telescope frecency workspace=CWD previewer=false<CR>";
+      options.desc = "[S]earch [F]iles";
+    }
+    {
+      mode = "n";
       key = "gri";
       action.__raw = "require('telescope.builtin').lsp_implementations";
       options.desc = "LSP: [G]oto [I]mplementation";

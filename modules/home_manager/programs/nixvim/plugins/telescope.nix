@@ -18,11 +18,6 @@
       '';
 
       settings = {
-        pickers = {
-          find_files = {
-            previewer = false;
-          };
-        };
         defaults = {
           prompt_prefix = "❱ ";
           selection_caret = "  ";
@@ -45,11 +40,6 @@
           mode = "n";
           action = "keymaps";
           options.desc = "[S]earch [K]eymaps";
-        };
-        "<leader>sf" = {
-          mode = "n";
-          action = "find_files";
-          options.desc = "[S]earch [F]iles";
         };
         "<leader>sc" = {
           mode = "n";

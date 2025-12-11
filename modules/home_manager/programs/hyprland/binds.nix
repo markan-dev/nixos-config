@@ -154,6 +154,7 @@ in {
               "W, exec, ${webBrowser}"
               "X, exec, ${matrixCli}"
               "Y, togglesplit"
+              "Z, exec, ${takeScreenshot}"
             ])
           ];
       };
