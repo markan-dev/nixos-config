@@ -18,6 +18,11 @@
       '';
 
       settings = {
+        pickers = {
+          find_files = {
+            previewer = false;
+          };
+        };
         defaults = {
           prompt_prefix = "❱ ";
           selection_caret = "  ";
@@ -25,6 +30,7 @@
           layout_config = {
             horizontal = {
               prompt_position = "top";
+              preview_width = 0.5;
             };
           };
         };
