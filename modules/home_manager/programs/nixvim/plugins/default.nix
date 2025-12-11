@@ -6,6 +6,7 @@
     ./common.nix
     ./conform.nix
     ./dashboard.nix
+    ./fidget.nix
     ./gitsigns.nix
     ./indent_blankline.nix
     ./lint.nix
