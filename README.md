@@ -4,6 +4,8 @@
 
 **Nixos Config** is a **Nix flake** with system configuration organized with modules.
 
+![showcase](./example/showcase.gif)
+
 ### Installation
 
 1. Download Nix OS [minimal ISO](https://nixos.org/download).
