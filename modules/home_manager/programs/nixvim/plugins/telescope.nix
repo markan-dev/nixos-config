@@ -53,13 +53,8 @@
         };
         "<leader>sg" = {
           mode = "n";
-          action = "git_files";
-          options.desc = "[S]earch [G]it files";
-        };
-        "<leader>sl" = {
-          mode = "n";
           action = "live_grep";
-          options.desc = "[S]earch by [L]ive grep";
+          options.desc = "[S]earch by live [G]rep";
         };
         "<leader>sd" = {
           mode = "n";

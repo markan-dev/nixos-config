@@ -1,5 +1,7 @@
-{
-  programs.nixvim.keymaps = [
+{config, ...}: let
+  cfg = config.custom.global;
+in {
+  programs.nixvim.keymaps = with cfg.cmd; [
     {
       mode = "n";
       key = "<Esc>";
@@ -16,6 +18,12 @@
       key = "ga.";
       action = "<cmd>TextCaseOpenTelescope<CR>";
       options.desc = "Set Text Case";
+    }
+    {
+      mode = "n";
+      key = "<leader>p";
+      action = "\"_dP";
+      options.desc = "Paste without changing the buffer";
     }
     {
       mode = "t";
