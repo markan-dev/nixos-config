@@ -26,7 +26,7 @@
         lua = {lsp_format = "prefer";};
         markdown = ["prettier"];
         nix = ["alejandra"];
-        python = {lsp_format = "prefer";};
+        python = ["ruff"];
         rust = {lsp_format = "prefer";};
         toml = ["toml_sort"];
         typescript = {lsp_format = "prefer";};

@@ -26,12 +26,6 @@
       lua_ls.enable = true;
       marksman.enable = true;
       neocmake.enable = true;
-      nil_ls = {
-        enable = true;
-        settings = {
-          nix.flake.autoArchive = true;
-        };
-      };
       nixd.enable = true;
       ruff.enable = true;
       stylelint_lsp.enable = true;
