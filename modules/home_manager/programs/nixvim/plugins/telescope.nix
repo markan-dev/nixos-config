@@ -34,47 +34,47 @@
         "<leader>sh" = {
           mode = "n";
           action = "help_tags";
-          options.desc = "[S]earch [H]elp";
+          options.desc = "Search help";
         };
         "<leader>sk" = {
           mode = "n";
           action = "keymaps";
-          options.desc = "[S]earch [K]eymaps";
+          options.desc = "Search keymaps";
         };
         "<leader>sc" = {
           mode = "n";
           action = "commands";
-          options.desc = "[S]earch [C]ommands";
+          options.desc = "Search commands";
         };
         "<leader>sw" = {
           mode = "n";
           action = "grep_string";
-          options.desc = "[S]earch current [W]ord";
+          options.desc = "Search current word";
         };
         "<leader>sg" = {
           mode = "n";
           action = "live_grep";
-          options.desc = "[S]earch by live [G]rep";
+          options.desc = "Search by live Grep";
         };
         "<leader>sd" = {
           mode = "n";
           action = "diagnostics";
-          options.desc = "[S]earch [D]iagnostics";
+          options.desc = "Search diagnostics";
         };
         "<leader>sr" = {
           mode = "n";
           action = "resume";
-          options.desc = "[S]earch [R]esume";
+          options.desc = "Search resume";
         };
         "<leader>s." = {
           mode = "n";
           action = "oldfiles";
-          options.desc = "[S]earch Recent Files ('.' for repeat)";
+          options.desc = "Search recent files ('.' for repeat)";
         };
         "<leader><leader>" = {
           mode = "n";
           action = "buffers";
-          options.desc = "[ ] Find existing buffers";
+          options.desc = "Find existing buffers";
         };
       };
     };

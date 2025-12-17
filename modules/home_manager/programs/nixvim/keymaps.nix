@@ -1,7 +1,5 @@
-{config, ...}: let
-  cfg = config.custom.global;
-in {
-  programs.nixvim.keymaps = with cfg.cmd; [
+{
+  programs.nixvim.keymaps = [
     {
       mode = "n";
       key = "<Esc>";
@@ -28,7 +26,7 @@ in {
     {
       mode = "t";
       key = "<Esc><Esc>";
-      action = "<C-\\><C-n>";
+      action = "<C-><C-n>";
       options.desc = "Exit terminal mode";
     }
     {
@@ -79,7 +77,7 @@ in {
       mode = "n";
       key = "<leader>tg";
       action = "<cmd>lua _lazygit_toggle()<CR>";
-      options.desc = "Toggle Lazy[G]it";
+      options.desc = "Toggle lazygit";
     }
     {
       mode = "n";
@@ -97,90 +95,90 @@ in {
           }
         end
       '';
-      options.desc = "[F]ormat buffer";
+      options.desc = "Format buffer";
     }
     {
       mode = "n";
       key = "grr";
       action.__raw = "require('telescope.builtin').lsp_references";
-      options.desc = "LSP: [G]oto [R]eferences";
+      options.desc = "Goto references";
     }
     {
       mode = "n";
       key = "<leader>tt";
       action = "<cmd>ToggleTerm direction=vertical size=90<CR>";
-      options.desc = "[T]oggle [T]erminal";
+      options.desc = "Toggle terminal";
     }
     {
       mode = "n";
       key = "<leader>sf";
-      action = "<cmd>Telescope frecency workspace=CWD previewer=false<CR>";
-      options.desc = "[S]earch [F]iles";
+      action = "<cmd>Telescope frecency workspace=CWD<CR>";
+      options.desc = "Search files";
     }
     {
       mode = "n";
       key = "gri";
       action.__raw = "require('telescope.builtin').lsp_implementations";
-      options.desc = "LSP: [G]oto [I]mplementation";
+      options.desc = "Goto implementation";
     }
     {
       mode = "n";
       key = "grd";
       action.__raw = "require('telescope.builtin').lsp_definitions";
-      options.desc = "LSP: [G]oto [D]efinition";
+      options.desc = "Goto definition";
     }
     {
       mode = "n";
       key = "gO";
       action.__raw = "require('telescope.builtin').lsp_document_symbols";
-      options.desc = "LSP: Open Document Symbols";
+      options.desc = "Open document symbols";
     }
     {
       mode = "n";
       key = "gW";
       action.__raw = "require('telescope.builtin').lsp_dynamic_workspace_symbols";
-      options.desc = "LSP: Open Workspace Symbols";
+      options.desc = "Open workspace symbols";
     }
     {
       mode = "n";
       key = "grt";
       action.__raw = "require('telescope.builtin').lsp_type_definitions";
-      options.desc = "LSP: [G]oto [T]ype Definition";
+      options.desc = "Goto type definition";
     }
     {
       mode = "n";
       key = "<leader>/";
       action.__raw = "require('telescope.builtin').current_buffer_fuzzy_find";
-      options.desc = "[/] Fuzzily search in current buffer";
+      options.desc = "Search in current buffer";
     }
 
     {
       mode = "n";
-      key = "]c";
+      key = "c";
       action.__raw = ''
         function()
           if vim.wo.diff then
-            vim.cmd.normal { ']c', bang = true }
+            vim.cmd.normal { 'c', bang = true }
           else
             require('gitsigns').nav_hunk 'next'
           end
         end
       '';
-      options.desc = "Jump to next Git [C]hange";
+      options.desc = "Jump to next git change";
     }
     {
       mode = "n";
-      key = "[c";
+      key = "c";
       action.__raw = ''
         function()
           if vim.wo.diff then
-            vim.cmd.normal { '[c', bang = true }
+            vim.cmd.normal { 'c', bang = true }
           else
             require('gitsigns').nav_hunk 'prev'
           end
         end
       '';
-      options.desc = "Jump to Previous Git [C]hange";
+      options.desc = "Jump to previous git change";
     }
     {
       mode = "v";
@@ -190,7 +188,7 @@ in {
           require('gitsigns').stage_hunk { vim.fn.line '.', vim.fn.line 'v' }
         end
       '';
-      options.desc = "Git [S]tage Hunk";
+      options.desc = "Stage hunk";
     }
     {
       mode = "v";
@@ -200,7 +198,7 @@ in {
           require('gitsigns').reset_hunk { vim.fn.line '.', vim.fn.line 'v' }
         end
       '';
-      options.desc = "Git [R]eset Hunk";
+      options.desc = "Reset hunk";
     }
     {
       mode = "n";
@@ -210,7 +208,7 @@ in {
           require('gitsigns').stage_hunk()
         end
       '';
-      options.desc = "Git [S]tage Hunk";
+      options.desc = "Stage hunk";
     }
     {
       mode = "n";
@@ -220,7 +218,7 @@ in {
           require('gitsigns').reset_hunk()
         end
       '';
-      options.desc = "Git [R]eset Hunk";
+      options.desc = "Reset hunk";
     }
     {
       mode = "n";
@@ -230,7 +228,7 @@ in {
           require('gitsigns').stage_buffer()
         end
       '';
-      options.desc = "Git [S]tage Buffer";
+      options.desc = "Stage buffer";
     }
     {
       mode = "n";
@@ -240,7 +238,7 @@ in {
           require('gitsigns').stage_hunk()
         end
       '';
-      options.desc = "Git [U]ndo Stage Hunk";
+      options.desc = "Unstage hunk";
     }
     {
       mode = "n";
@@ -250,7 +248,7 @@ in {
           require('gitsigns').reset_buffer()
         end
       '';
-      options.desc = "Git [R]eset Buffer";
+      options.desc = "Reset buffer";
     }
     {
       mode = "n";
@@ -260,7 +258,7 @@ in {
           require('gitsigns').preview_hunk()
         end
       '';
-      options.desc = "Git [P]review Hunk";
+      options.desc = "Preview hunk";
     }
     {
       mode = "n";
@@ -270,7 +268,7 @@ in {
           require('gitsigns').blame_line({ full = true })
         end
       '';
-      options.desc = "Git [B]lame Line";
+      options.desc = "Git blame line";
     }
     {
       mode = "n";
@@ -280,7 +278,7 @@ in {
           require('gitsigns').diffthis()
         end
       '';
-      options.desc = "Git [D]iff Against Index";
+      options.desc = "Diff against index";
     }
     {
       mode = "n";
@@ -290,7 +288,7 @@ in {
           require('gitsigns').diffthis '@'
         end
       '';
-      options.desc = "Git [D]iff Against Last Commit";
+      options.desc = "Diff against last commit";
     }
     {
       mode = "n";
@@ -300,7 +298,7 @@ in {
           require('gitsigns').toggle_current_line_blame()
         end
       '';
-      options.desc = "[T]oggle Git Show [B]lame Line";
+      options.desc = "Toggle git blame";
     }
     {
       mode = "n";
@@ -310,7 +308,7 @@ in {
           require('gitsigns').preview_hunk_inline()
         end
       '';
-      options.desc = "[T]oggle Git Show [D]eleted";
+      options.desc = "Toggle git show deleted";
     }
   ];
 }

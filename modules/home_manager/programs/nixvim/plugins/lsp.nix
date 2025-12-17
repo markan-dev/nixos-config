@@ -41,7 +41,7 @@
         "<leader>q" = {
           mode = "n";
           action = "setloclist";
-          desc = "Open diagnostic [Q]uickfix list";
+          desc = "Open diagnostic quickfix list";
         };
       };
 
@@ -50,53 +50,53 @@
           mode = "n";
           key = "grr";
           action.__raw = "require('telescope.builtin').lsp_references";
-          options.desc = "LSP: [G]oto [R]eferences";
+          options.desc = "Goto references";
         }
         {
           mode = "n";
           key = "gri";
           action.__raw = "require('telescope.builtin').lsp_implementations";
-          options.desc = "LSP: [G]oto [I]mplementation";
+          options.desc = "Goto implementation";
         }
         {
           mode = "n";
           key = "grd";
           action.__raw = "require('telescope.builtin').lsp_definitions";
-          options.desc = "LSP: [G]oto [D]efinition";
+          options.desc = "Goto definition";
         }
         {
           mode = "n";
           key = "gO";
           action.__raw = "require('telescope.builtin').lsp_document_symbols";
-          options.desc = "LSP: Open Document Symbols";
+          options.desc = "Open document symbols";
         }
         {
           mode = "n";
           key = "gW";
           action.__raw = "require('telescope.builtin').lsp_dynamic_workspace_symbols";
-          options.desc = "LSP: Open Workspace Symbols";
+          options.desc = "Open workspace symbols";
         }
         {
           mode = "n";
           key = "grt";
           action.__raw = "require('telescope.builtin').lsp_type_definitions";
-          options.desc = "LSP: [G]oto [T]ype Definition";
+          options.desc = "Goto type definition";
         }
       ];
 
       lspBuf = {
         "grn" = {
           action = "rename";
-          desc = "LSP: [R]e[n]ame";
+          desc = "Rename";
         };
         "gra" = {
           mode = ["n" "x"];
           action = "code_action";
-          desc = "LSP: [G]oto Code [A]ction";
+          desc = "Goto code action";
         };
         "grD" = {
           action = "declaration";
-          desc = "LSP: [G]oto [D]eclaration";
+          desc = "Goto declaration";
         };
       };
     };
@@ -141,7 +141,7 @@
       if client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
         map('<leader>th', function()
           vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
-        end, '[T]oggle Inlay [H]ints')
+        end, 'Toggle inlay hints')
       end
     '';
   };
