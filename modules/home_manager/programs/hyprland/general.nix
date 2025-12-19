@@ -37,7 +37,10 @@ in {
       xwayland.enable = true;
       settings = with config.colorScheme.palette; {
         cursor.no_hardware_cursors = true;
-        ecosystem.no_update_news = true;
+        ecosystem = {
+          no_update_news = true;
+          no_donation_nag = true;
+        };
         master.new_status = "master";
         monitorv2 = mkMonitors osCfg.monitors;
         workspace = mkWorkspaceMonitors osCfg.workspaceMonitors;
