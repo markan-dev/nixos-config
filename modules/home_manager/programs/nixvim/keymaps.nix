@@ -20,13 +20,13 @@
     {
       mode = "n";
       key = "<leader>p";
-      action = "\"_dP";
-      options.desc = "Paste without changing the buffer";
+      action = "\"0p";
+      options.desc = "Paste last yanked text";
     }
     {
       mode = "t";
       key = "<Esc><Esc>";
-      action = "<C-><C-n>";
+      action = "<C-\\><C-n>";
       options.desc = "Exit terminal mode";
     }
     {
@@ -151,10 +151,9 @@
       action.__raw = "require('telescope.builtin').current_buffer_fuzzy_find";
       options.desc = "Search in current buffer";
     }
-
     {
       mode = "n";
-      key = "c";
+      key = "]c";
       action.__raw = ''
         function()
           if vim.wo.diff then
@@ -168,7 +167,7 @@
     }
     {
       mode = "n";
-      key = "c";
+      key = "[c";
       action.__raw = ''
         function()
           if vim.wo.diff then

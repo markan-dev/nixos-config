@@ -17,8 +17,8 @@
           menu = {
             draw = {
               columns = [
+                ["label"]
                 ["kind_icon"]
-                ["label" "label_description"]
                 ["kind"]
               ];
             };

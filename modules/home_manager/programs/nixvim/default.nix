@@ -21,7 +21,6 @@ in {
     programs.nixvim = {
       enable = true;
       extraConfigLua = lib.concatLines cfg.luaConfig;
-
       colorschemes = {
         onedark.enable = true;
       };
@@ -77,6 +76,7 @@ in {
         smartcase = true;
         splitbelow = true;
         splitright = true;
+        swapfile = false;
         tabstop = 4;
         timeoutlen = 300;
         undofile = true;
