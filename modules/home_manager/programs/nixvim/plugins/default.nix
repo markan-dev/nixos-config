@@ -12,6 +12,7 @@
     ./lint.nix
     ./lsp.nix
     ./lualine.nix
+    ./neogit.nix
     ./render_markdown.nix
     ./rustacean.nix
     ./telescope.nix

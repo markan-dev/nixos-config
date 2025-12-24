@@ -9,7 +9,6 @@
       lexima.enable = true;
       mini-icons.enable = true;
       modicator.enable = true;
-      neogit.enable = true;
       notify.enable = true;
       nvim-autopairs.enable = true;
       nvim-surround.enable = true;
