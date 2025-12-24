@@ -7,6 +7,12 @@
     }
     {
       mode = "n";
+      key = "<leader>tt";
+      action = "<cmd>ToggleTerm direction=float<CR>";
+      options.desc = "Toggle terminal";
+    }
+    {
+      mode = "n";
       key = "ga.";
       action = "<cmd>TextCaseOpenTelescope<CR>";
       options.desc = "Set Text Case";
@@ -18,10 +24,10 @@
       options.desc = "Set Text Case";
     }
     {
-      mode = "n";
+      mode = "v";
       key = "<leader>p";
-      action = "\"0p";
-      options.desc = "Paste last yanked text";
+      action = "\"_dP";
+      options.desc = "Paste without changing buffer";
     }
     {
       mode = "t";
@@ -75,12 +81,6 @@
     }
     {
       mode = "n";
-      key = "<leader>tg";
-      action = "<cmd>lua _lazygit_toggle()<CR>";
-      options.desc = "Toggle lazygit";
-    }
-    {
-      mode = "n";
       key = "<leader>o";
       action = "<cmd>Oil<CR>";
       options.desc = "Open Oil";
@@ -102,12 +102,6 @@
       key = "grr";
       action.__raw = "require('telescope.builtin').lsp_references";
       options.desc = "Goto references";
-    }
-    {
-      mode = "n";
-      key = "<leader>tt";
-      action = "<cmd>ToggleTerm direction=vertical size=90<CR>";
-      options.desc = "Toggle terminal";
     }
     {
       mode = "n";

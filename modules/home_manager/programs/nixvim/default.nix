@@ -36,7 +36,15 @@ in {
         register = "unnamedplus";
       };
 
+      highlight = with config.colorScheme.palette; {
+        BlinkCmpDoc = {bg = "#${base00}";};
+        BlinkCmpDocBorder = {bg = "#${base00}";};
+        BlinkCmpMenu = {bg = "#${base00}";};
+        BlinkCmpMenuBorder = {bg = "#${base00}";};
+      };
+
       opts = {
+        winborder = "rounded";
         breakindent = true;
         colorcolumn = ["+1"];
         confirm = true;

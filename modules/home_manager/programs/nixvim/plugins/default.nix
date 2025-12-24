@@ -16,7 +16,6 @@
     ./rustacean.nix
     ./telescope.nix
     ./tiny_inline_diagnostic.nix
-    ./toggleterm.nix
     ./treesitter.nix
     ./virt_column.nix
     ./which_key.nix
