@@ -3,7 +3,6 @@
     plugins = {
       cmake-tools.enable = true;
       comment.enable = true;
-      floaterm.enable = true;
       guess-indent.enable = true;
       image.enable = true;
       lazygit.enable = true;
@@ -17,7 +16,6 @@
       oil.enable = true;
       quicker.enable = true;
       todo-comments.enable = true;
-      toggleterm.enable = true;
       treesitter-textobjects.enable = true;
       treesj.enable = true;
       ts-autotag.enable = true;

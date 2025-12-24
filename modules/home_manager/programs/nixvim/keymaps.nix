@@ -99,6 +99,12 @@
     }
     {
       mode = "n";
+      key = "gg";
+      action = "<cmd>Neogit<CR>";
+      options.desc = "Open Neogit";
+    }
+    {
+      mode = "n";
       key = "grr";
       action.__raw = "require('telescope.builtin').lsp_references";
       options.desc = "Goto references";
