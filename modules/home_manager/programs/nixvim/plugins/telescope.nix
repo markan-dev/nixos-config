@@ -51,10 +51,15 @@
           action = "grep_string";
           options.desc = "Search current word";
         };
+        "<leader>sF" = {
+          mode = "n";
+          action = "find_files";
+          options.desc = "Search files";
+        };
         "<leader>sg" = {
           mode = "n";
           action = "live_grep";
-          options.desc = "Search by live Grep";
+          options.desc = "Search by live grep";
         };
         "<leader>sd" = {
           mode = "n";

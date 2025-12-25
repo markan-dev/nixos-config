@@ -15,13 +15,13 @@
       mode = "n";
       key = "ga.";
       action = "<cmd>TextCaseOpenTelescope<CR>";
-      options.desc = "Set Text Case";
+      options.desc = "Set text case";
     }
     {
       mode = "v";
       key = "ga.";
       action = "<cmd>TextCaseOpenTelescope<CR>";
-      options.desc = "Set Text Case";
+      options.desc = "Set text case";
     }
     {
       mode = "v";
@@ -34,26 +34,6 @@
       key = "<Esc><Esc>";
       action = "<C-\\><C-n>";
       options.desc = "Exit terminal mode";
-    }
-    {
-      mode = "n";
-      key = "<left>";
-      action = "<cmd>echo 'Use h to move!!'<CR>";
-    }
-    {
-      mode = "n";
-      key = "<right>";
-      action = "<cmd>echo 'Use l to move!!'<CR>";
-    }
-    {
-      mode = "n";
-      key = "<up>";
-      action = "<cmd>echo 'Use k to move!!'<CR>";
-    }
-    {
-      mode = "n";
-      key = "<down>";
-      action = "<cmd>echo 'Use j to move!!'<CR>";
     }
     {
       mode = "n";
@@ -99,7 +79,7 @@
     }
     {
       mode = "n";
-      key = "gg";
+      key = "<leader>g";
       action = "<cmd>Neogit<CR>";
       options.desc = "Open Neogit";
     }

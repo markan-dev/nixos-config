@@ -493,7 +493,7 @@ in {
 
           if [ "$template" ]; then
             echo "Selected template: $template"
-            cp -arvT "${devShellsDir}/general" .
+            cp -arvT "${devShellsDir}/common" .
             cp -arvT "${devShellsDir}/shells/$template" .
           else
             echo "Canceled"

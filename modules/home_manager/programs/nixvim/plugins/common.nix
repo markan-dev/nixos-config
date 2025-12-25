@@ -25,7 +25,6 @@
       sort-nvim
       statuscol-nvim
       text-case-nvim
-      vim-rooter
     ];
   };
 

@@ -32,7 +32,7 @@ in {
 
   imports = [
     ./binds.nix
-    ./general.nix
+    ./settings.nix
   ];
 
   config = lib.mkIf osCfg.enable {
