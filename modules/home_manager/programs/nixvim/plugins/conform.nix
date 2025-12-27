@@ -17,7 +17,7 @@
         c = ["clang_format"];
         cmake = ["cmake_format"];
         cpp = ["clang_format"];
-        css = {lsp_format = "prefer";};
+        css = ["prettier"];
         docker = ["dockerfmt"];
         html = {lsp_format = "prefer";};
         javascript = {lsp_format = "prefer";};
