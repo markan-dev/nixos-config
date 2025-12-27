@@ -20,19 +20,16 @@
     unfreePackages = [
       "7zz"
       "android-studio-stable"
+      "nvidia-x11"
       "steam"
       "steam-unwrapped"
     ];
 
     hardware.nvidia = {
-      enable = false;
-      prime = {
-        enable = true;
-
-        buses = {
-          nvidia = "PCI:1:0:0";
-          amdgpu = "PCI:34:0:0";
-        };
+      enable = true;
+      buses = {
+        nvidia = "PCI:1:0:0";
+        amdgpu = "PCI:34:0:0";
       };
     };
 

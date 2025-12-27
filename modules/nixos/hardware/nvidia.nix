@@ -8,14 +8,10 @@ in {
   options.custom.hardware.nvidia = {
     enable = lib.mkEnableOption "nvidia";
 
-    prime = {
-      enable = lib.mkEnableOption "prime";
-
-      buses = {
-        amdgpu = lib.mkOption {default = "";};
-        intel = lib.mkOption {default = "";};
-        nvidia = lib.mkOption {default = "";};
-      };
+    buses = {
+      amdgpu = lib.mkOption {default = "";};
+      intel = lib.mkOption {default = "";};
+      nvidia = lib.mkOption {default = "";};
     };
   };
 
@@ -27,38 +23,21 @@ in {
   in
     lib.mkIf cfg.enable {
       services.xserver.videoDrivers = mkVideoDrivers {
-        nvidia = cfg.prime.buses.nvidia;
-        modesetting = cfg.prime.buses.intel;
-        amdgpu = cfg.prime.buses.amdgpu;
+        nvidia = cfg.buses.nvidia;
+        modesetting = cfg.buses.intel;
+        amdgpu = cfg.buses.amdgpu;
       };
 
       hardware.nvidia = {
         modesetting.enable = true;
-        powerManagement.enable = false;
-        powerManagement.finegrained = config.hardware.nvidia.prime.offload.enable;
+        nvidiaSettings = false;
         open = true;
 
-        prime = with cfg.prime;
-          lib.optionalAttrs enable {
-            amdgpuBusId = buses.amdgpu;
-            intelBusId = buses.intel;
-            nvidiaBusId = buses.nvidia;
-            sync.enable = true;
-          };
-      };
-
-      specialisation = {
-        on-the-go.configuration = {
-          system.nixos.tags = ["on-the-go"];
-
-          hardware.nvidia.prime = {
-            sync.enable = lib.mkForce false;
-            offload = {
-              enable = lib.mkForce true;
-              enableOffloadCmd = lib.mkForce true;
-              offloadCmdMainProgram = "prime-run";
-            };
-          };
+        prime = with cfg.buses; {
+          amdgpuBusId = amdgpu;
+          intelBusId = intel;
+          nvidiaBusId = nvidia;
+          sync.enable = true;
         };
       };
     };
