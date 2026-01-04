@@ -3,7 +3,6 @@
     extraPackages = with pkgs; [
       gcc
       git
-      nodejs
       tree-sitter
     ];
 
@@ -43,7 +42,6 @@
         http
         javascript
         json
-        jsonc
         json5
         php
         php_only

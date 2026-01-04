@@ -24,10 +24,8 @@ in {
         enable = true;
         plugins = with pkgs.fishPlugins;
           mkYaziPlugins [
-            autopair
             fzf-fish
             hydro
-            sponge
           ];
 
         interactiveShellInit = with config.colorScheme.palette; ''

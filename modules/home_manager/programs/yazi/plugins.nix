@@ -11,7 +11,6 @@ in {
       inherit
         chmod
         mount
-        relative-motions
         sudo
         ;
     };

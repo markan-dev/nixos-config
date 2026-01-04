@@ -1,11 +1,5 @@
 ---@diagnostic disable: undefined-global
 
-require("relative-motions"):setup({
-    show_numbers = "relative_absolute",
-    show_motion = true,
-    enter_mode = "first",
-})
-
 Status:children_add(function(self)
     local h = self._current.hovered
     if h and h.link_to then

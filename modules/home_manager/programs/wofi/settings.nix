@@ -22,9 +22,7 @@ in {
     };
 
     wayland.windowManager.hyprland.settings.windowrule = with config.colorScheme.palette; [
-      "bordercolor rgb(${base04}), class:^(wofi)$"
-      "rounding 4, class:^(wofi)$"
-      "stayfocused, class:^(wofi)$"
+      "match:class wofi, border_color rgb(${base04}), rounding 4, stay_focused on"
     ];
   };
 }

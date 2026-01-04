@@ -5,15 +5,6 @@
 }: let
   cfg = config.custom.programs.yazi;
 
-  mkMotionBinds = keys:
-    keys
-    |> map toString
-    |> map (on: {
-      inherit on;
-      run = "plugin relative-motions ${on}";
-      desc = "Move in relative steps";
-    });
-
   mkBindsCreator = creator: binds: lib.mapAttrsToList creator binds;
 
   mkBinds = mkBindsCreator (
@@ -68,7 +59,6 @@ in {
             desc = "Open and quit yazi";
           };
         })
-        (mkMotionBinds (lib.range 1 9))
         (mkPluginBinds {
           "C" = "chmod";
           "M" = "mount";
