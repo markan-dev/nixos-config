@@ -7,7 +7,7 @@
           {
             __unkeyed = "filename";
             newfile_status = true;
-            path = 2;
+            path = 1;
           }
         ];
       };
