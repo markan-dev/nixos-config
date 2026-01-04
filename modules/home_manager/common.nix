@@ -17,7 +17,6 @@ in {
       gimp3-with-plugins
       handlr-regex
       impala
-      lmms
       tldr
       wiremix
       wl-clip-persist
