@@ -39,10 +39,8 @@
         external = "DP-1";
       in {
         monitors = {
-          ${internal} = {
-            position = "auto";
-          };
           "" = {
+            mode = "highrr";
             position = "auto-left";
           };
         };

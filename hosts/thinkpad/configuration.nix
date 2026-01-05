@@ -18,10 +18,8 @@
         external = "DP-1";
       in {
         monitors = {
-          ${internal} = {
-            position = "auto";
-          };
           "" = {
+            mode = "preferred";
             position = "auto-left";
           };
         };
