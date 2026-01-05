@@ -8,7 +8,7 @@ in {
   config = lib.mkIf cfg.enable {
     programs.yazi.settings.open.append_rules = [
       {
-        name = "bulk-rename.txt";
+        url = "bulk-rename.txt";
         use = "bulk-rename";
       }
       {

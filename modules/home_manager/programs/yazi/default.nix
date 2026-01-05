@@ -32,15 +32,12 @@ in {
         nushell
       ];
 
-      settings.mgr = {
-        linemode = "size";
-        scrolloff = 255;
-
-        ratio = [
-          1
-          2
-          3
-        ];
+      settings = {
+        mgr = {
+          linemode = "size";
+          scrolloff = 255;
+          ratio = [1 2 3];
+        };
       };
     };
   };
