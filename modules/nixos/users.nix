@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: {
-  options.custom.users = lib.mkOption {default = [];};
+  options.custom.users = lib.mkOption {};
 
   config = {
     users = with builtins; let

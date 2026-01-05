@@ -16,20 +16,13 @@
       hyprland = let
         internal = "eDP-1";
         external = "DP-1";
-        mode = "preferred";
       in {
         monitors = {
           ${internal} = {
-            inherit mode;
             position = "auto";
           };
-          ${external} = {
-            inherit mode;
-            position = "auto-left";
-          };
           "" = {
-            inherit mode;
-            position = "auto-right";
+            position = "auto-left";
           };
         };
 

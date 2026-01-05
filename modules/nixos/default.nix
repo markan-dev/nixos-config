@@ -31,15 +31,6 @@ in {
 
     nixpkgs.config.allowUnfreePredicate = pkg: elem (lib.getName pkg) cfg.unfreePackages;
 
-    environment.sessionVariables = {
-      NIXOS_OZONE_WL = 1;
-    };
-
-    fonts.packages = with pkgs; [
-      liberation_ttf
-      noto-fonts
-    ];
-
     nix.settings = {
       experimental-features = [
         "nix-command"

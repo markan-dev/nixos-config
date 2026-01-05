@@ -18,6 +18,15 @@ in {
       efi.canTouchEfiVariables = true;
     };
 
+    environment.sessionVariables = {
+      NIXOS_OZONE_WL = 1;
+    };
+
+    fonts.packages = with pkgs; [
+      liberation_ttf
+      noto-fonts
+    ];
+
     hardware = {
       bluetooth.enable = true;
 
