@@ -67,7 +67,6 @@ in {
         collect_garbage() {
           if sudo nix-collect-garbage -d; then
             show_system "Garbage collected"
-            rebuild
           else
             show_system "Garbage collection failed"
           fi
@@ -76,7 +75,6 @@ in {
         rebuild() {
           if sudo nixos-rebuild switch --show-trace --flake ${cfg.flakeDir}
           then
-            reload_config
             show_system "Rebuild finished"
           else
             show_system "Rebuild failed"
@@ -86,27 +84,18 @@ in {
         upgrade() {
           if sudo nix flake update --flake ${cfg.flakeDir}; then
             show_system "Upgrade finished"
-            rebuild
           else
             show_system "Upgrade failed"
           fi
         }
 
-        reload_config() {
+        reload() {
           echo "reloading hyprland... $(hyprctl reload)"
           pkill waybar
           echo "reloading waybar... $(hyprctl dispatch exec 'waybar')"
           pkill swaybg
           echo "reloading swaybg... $(hyprctl dispatch exec 'swaybg -i ${cfg.wallpaperPath} --mode fill')"
-        }
-
-        reload() {
-          reload_config
           show_system "Config reloaded"
-        }
-
-        show_gamemode() {
-          dunstify -u low -c gamemode -h string:x-dunst-stack-tag:overwrite "Gamemode" "$1"
         }
       '';
 
