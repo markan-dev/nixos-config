@@ -15,7 +15,7 @@ in {
       closeAllNotifications = "dunstctl close-all";
       collectGarbage = "${system_utils} collect_garbage";
       colorPicker = "${home_utils} pick_color";
-      createZip = "${yazi_utils} create_zip";
+      createZip = "${home_utils} create_zip";
       decreaseBrightness = "${brightness_utils} change -5";
       decreaseVolume = "${audio_utils} change -5";
       defaultAppOpener = "handlr open";
@@ -28,7 +28,7 @@ in {
       imageViewer = "feh -d -.";
       increaseBrightness = "${brightness_utils} change 5";
       increaseVolume = "${audio_utils} change 5";
-      initDevShell = "${home_utils} init_dev_shell";
+      createProject = "${home_utils} create_project";
       killActive = "${home_utils} kill_active";
       lockScreen = "${home_utils} lock_screen";
       matrixCli = "element-desktop";

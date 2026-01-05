@@ -47,21 +47,9 @@ in {
         reveal() {
           ${terminal} -d "$(dirname "$1")"
         }
-
-        create_zip() {
-          local file_name
-          local dir
-
-          dir="$(dirname "$1")"
-          file_name="$(basename "$1")"
-
-          cd "$dir" || return
-          zip -r "$file_name.zip" "$file_name"
-        }
       '';
 
       export = [
-        "create_zip"
         "reveal"
       ];
 
@@ -478,7 +466,18 @@ in {
           fi
         }
 
-        init_dev_shell() {
+        create_zip() {
+          local file_name
+          local dir
+
+          dir="$(dirname "$1")"
+          file_name="$(basename "$1")"
+
+          cd "$dir" || return
+          zip -r "$file_name.zip" "$file_name"
+        }
+
+        create_project() {
           local template
 
           template=$(select_option "Choose template" ${
@@ -500,7 +499,8 @@ in {
       '';
 
       export = [
-        "init_dev_shell"
+        "create_project"
+        "create_zip"
         "kill_active"
         "lock_screen"
         "pick_color"
