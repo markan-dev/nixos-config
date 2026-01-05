@@ -5,6 +5,9 @@
       commit_popup = {
         kind = "floating";
       };
+      integrations = {
+        diffview = true;
+      };
       disable_builtin_notifications = true;
       disable_commit_confirmation = true;
       kind = "floating";

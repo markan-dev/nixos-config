@@ -3,6 +3,7 @@
     plugins = {
       cmake-tools.enable = true;
       comment.enable = true;
+      diffview.enable = true;
       guess-indent.enable = true;
       image.enable = true;
       lazygit.enable = true;
