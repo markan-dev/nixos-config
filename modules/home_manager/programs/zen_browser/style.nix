@@ -18,8 +18,8 @@ in {
         --custom-extensions: #${base0C};
         --custom-proton-pass: #${base0E};
         --custom-canvasblocker: #${base0D};
-        --custom-libredirect: #${base0A};
-        --custom-disconnect: #${base0B};
+        --custom-chameleon: #${base0B};
+        --custom-privacy-badger: #${base0A};
         --custom-ublock: #${base08};
         --custom-menu: #${base09};
         --custom-close: #${base09};
@@ -62,38 +62,49 @@ in {
             color: var(--custom-bg1) !important;
           }
         }
+
         .urlbar-background {
           background-color: var(--custom-bg2) !important;
         }
+
         #urlbar-input {
           font-weight: 500 !important;
           color: white !important;
         }
+
         #star-button {
           fill: var(--custom-bookmarks) !important;
         }
+
         .urlbarView-action::after {
           color: var(--custom-primary) !important;
         }
+
         .urlbarView-action, .urlbar-page-action, #identity-icon-box, .urlbarView-button {
           background-color: transparent !important;
         }
+
         #pageAction-urlbar-canvasblocker_kkapsner_de {
           display: none !important;
         }
+
         .urlbar-page-action, #identity-icon-box {
           cursor: pointer !important;
         }
+
         .urlbarView-row-inner {
           padding-block: 0.5em !important;
         }
+
         #urlbar-search-mode-indicator {
           padding-block: 0.1em !important;
         }
+
         &[open] {
           #urlbar-background {
             outline: 2px solid var(--custom-border) !important;
           }
+
           .urlbar-input-container {
             padding-bottom: 0 !important;
             padding-top: 0.3em !important;
@@ -106,20 +117,25 @@ in {
         * {
           font-size: 16px !important;
         }
+
         toolbaritem {
           margin: 0 !important;
         }
+
         #urlbar-container {
           background-color: transparent !important;
         }
+
         #urlbar-input {
           margin-left: 0.8em !important;
         }
+
         #zen-sidebar-top-buttons-customization-target,
         #zen-copy-url-button,
         .titlebar-close {
           display: none;
         }
+
         #back-button,
         #forward-button,
         #reload-button,
@@ -129,81 +145,99 @@ in {
             background-color: transparent !important;
           }
         }
+
         #stop-button {
           fill: var(--custom-stop) !important;
         }
+
         #unified-extensions-button::before {
           content: "󰐱 ";
           color: var(--custom-extensions) !important;
-          padding-right: 4px !important;
+          padding-right: 4px;
         }
+
         #canvasblocker_kkapsner_de-BAP .toolbarbutton-badge {
           &, &::before {
             color: var(--custom-canvasblocker) !important;
           }
-          &::before {
-            content: " ";
-            padding-right: 3px !important;
-          }
         }
-        #\37 8272b6fa58f4a1abaac99321d503a20_proton_me-BAP .toolbarbutton-badge {
+
+        #jid1-mnnxcxisbpnsxq_jetpack-BAP .toolbarbutton-badge {
           &, &::before {
-            color: var(--custom-proton-pass) !important;
-          }
-          &::before {
-            content: " ";
-            padding-right: 6px !important;
+            color: var(--custom-privacy-badger) !important;
           }
         }
-        #\37 esoorv3_alefvanoon_anonaddy_me-BAP stack::before {
-          content: "";
-          color: var(--custom-libredirect) !important;
-          padding-right: 4px !important;
-        }
-        #\32 _0_disconnect_me-BAP .toolbarbutton-badge {
-          &, &::before {
-            color: var(--custom-disconnect) !important;
-          }
-          &::before {
-            content: " ";
-            padding-right: 5px !important;
-          }
-        }
+
         #ublock0_raymondhill_net-BAP {
           .toolbarbutton-badge {
             &, &::before {
               color: var(--custom-ublock) !important;
             }
-            &::before {
-              content: " ";
-              padding-right: 5px !important;
-            }
           }
           &[label="uBlock Origin (off)"] .toolbarbutton-badge::before {
-            content: "  ×";
+            content: " ×";
           }
         }
+
+        #jid1-mnnxcxisbpnsxq_jetpack-BAP,
+        #canvasblocker_kkapsner_de-BAP,
+        #ublock0_raymondhill_net-BAP {
+          .toolbarbutton-badge {
+            &::before {
+              content: " ";
+              padding-inline: 1px 5px;
+            }
+          }
+        }
+
+        #\37 8272b6fa58f4a1abaac99321d503a20_proton_me-BAP .toolbarbutton-badge {
+          &, &::before {
+            color: var(--custom-proton-pass) !important;
+          }
+
+          &::before {
+            content: " ";
+            padding-right: 5px;
+          }
+        }
+
+        #_3579f63b-d8ee-424f-bbb6-6d0ce3285e6a_-BAP .toolbarbutton-badge {
+          &, &::before {
+            color: var(--custom-chameleon) !important;
+          }
+
+          &::before {
+              content: " ";
+              padding-inline: 1px 7px;
+          }
+        }
+
         #PanelUI-menu-button::before {
           content: "";
           color: var(--custom-menu) !important;
-          padding-right: 5px !important;
+          padding-right: 5px;
         }
+
         #unified-extensions-button,
         #canvasblocker_kkapsner_de-BAP,
         #\37 8272b6fa58f4a1abaac99321d503a20_proton_me-BAP,
         #\37 esoorv3_alefvanoon_anonaddy_me-BAP,
-        #\32 _0_disconnect_me-BAP,
         #ublock0_raymondhill_net-BAP,
+        #_3579f63b-d8ee-424f-bbb6-6d0ce3285e6a_-BAP,
+        #jid1-mnnxcxisbpnsxq_jetpack-BAP,
         #PanelUI-menu-button {
           cursor: pointer !important;
           margin-right: 20px !important;
           padding: 0 !important;
+
           &, *, *::before, *::after {
             font-weight: bold !important;
           }
+
           image {
             display: none !important;
           }
+
           .toolbarbutton-badge {
             margin: 0 !important;
             padding: 0 !important;
@@ -211,6 +245,7 @@ in {
             box-shadow: none !important;
             display: inline !important;
           }
+
           stack {
             background-color: transparent !important;
             padding: 0 !important;

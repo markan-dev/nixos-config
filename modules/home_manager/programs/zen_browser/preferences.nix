@@ -24,7 +24,7 @@ in {
     in
       with config.colorScheme.palette;
         mkPreferences {
-          "devtools.toolbox.host" = "left";
+          "devtools.toolbox.host" = "right";
           "devtools.toolbox.sidebar.width" = 400;
           "zen.theme.accent-color" = "#${base0D}";
           "zen.view.compact.hide-tabbar" = true;
