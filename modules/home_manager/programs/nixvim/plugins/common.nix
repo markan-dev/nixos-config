@@ -16,6 +16,7 @@
       oil.enable = true;
       quicker.enable = true;
       todo-comments.enable = true;
+      # treesitter-textobjects.enable = true;
       treesj.enable = true;
       ts-autotag.enable = true;
       web-devicons.enable = true;

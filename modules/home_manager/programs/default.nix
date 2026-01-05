@@ -18,7 +18,6 @@
     ./waybar
     ./wofi
     ./yazi
-    ./zed_editor
     ./zen_browser
   ];
 }

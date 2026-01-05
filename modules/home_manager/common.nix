@@ -61,7 +61,6 @@ in {
         waybar.enable = true;
         wofi.enable = true;
         yazi.enable = true;
-        zed-editor.enable = true;
         zen-browser.enable = true;
       };
 
