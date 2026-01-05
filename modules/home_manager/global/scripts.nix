@@ -56,7 +56,7 @@ in {
           file_name="$(basename "$1")"
 
           cd "$dir" || return
-          ${terminal} -T "Creating zip archive" zip -r "$file_name.zip" "$file_name"
+          zip -r "$file_name.zip" "$file_name"
         }
       '';
 

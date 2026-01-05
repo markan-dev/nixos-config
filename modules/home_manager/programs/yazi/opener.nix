@@ -75,7 +75,7 @@ in {
           desc = "Git CLI";
         };
         create_zip = {
-          cmd = createZip;
+          cmd = "${terminal} -T 'Creating zip archive' ${createZip}";
           desc = "Create ZIP";
         };
         execute = {
