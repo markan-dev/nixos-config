@@ -8,6 +8,7 @@ in {
     with cfg.scripts; {
       inherit terminal;
       appLauncher = "${utils} toggle wofi";
+      appSelector = "wofi --dmenu";
       audioController = "${terminal} wiremix -m 100 --enforce-max-volume -v output";
       audioPlayer = "${terminal} mpv";
       bluetoothCli = "${terminal} bluetui";
@@ -33,7 +34,6 @@ in {
       matrixCli = "element-desktop";
       networkManager = "${terminal} impala";
       nextTrack = "${player_utils} next";
-      openWith = "${home_utils} open_with";
       playPauseTrack = "${player_utils} play_pause";
       previousTrack = "${player_utils} previous";
       rawEditor = editor;

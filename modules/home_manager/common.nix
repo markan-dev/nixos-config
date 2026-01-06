@@ -15,7 +15,6 @@ in {
       bluetui
       dua
       gimp3-with-plugins
-      handlr-regex
       impala
       tldr
       wiremix
@@ -50,6 +49,7 @@ in {
         fastfetch.enable = true;
         fish.enable = true;
         git.enable = true;
+        handlr-regex.enable = true;
         hyprlock.enable = true;
         hyprpicker.enable = true;
         kitty.enable = true;

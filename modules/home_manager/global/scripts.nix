@@ -239,7 +239,7 @@ in {
     utils = {
       text = ''
         select_option() {
-          printf '%s\n' "''${@:2}" | wofi --prompt "$1" --show dmenu
+          printf '%s\n' "''${@:2}" | wofi --prompt "$1" --dmenu
         }
 
         get_icon() {
@@ -448,10 +448,6 @@ in {
           fi
         }
 
-        open_with() {
-          handlr open "$1"
-        }
-
         screenshot_menu() {
           local mode
 
@@ -497,7 +493,6 @@ in {
       export = [
         "create_project"
         "create_zip"
-        "open_with"
         "kill_active"
         "lock_screen"
         "pick_color"
@@ -507,7 +502,6 @@ in {
 
       deps = with pkgs; [
         dunst
-        handlr-regex
         hyprlock
         hyprpicker
         hyprshot

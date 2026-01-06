@@ -8,17 +8,17 @@ in {
   config = lib.mkIf cfg.enable {
     programs.wofi.settings = {
       height = 350;
-      width = 500;
-      exec_search = true;
       hide_scroll = true;
-      normal_window = true;
       insensitive = true;
+      key_down = "Ctrl-n";
+      key_up = "Ctrl-p";
       matching = "multi-contains";
       mode = "drun";
       no_actions = true;
+      no_custom_entry = true;
+      normal_window = true;
       prompt = "Run";
-      key_down = "Ctrl-n";
-      key_up = "Ctrl-p";
+      width = 500;
     };
 
     wayland.windowManager.hyprland.settings.windowrule = with config.colorScheme.palette; [

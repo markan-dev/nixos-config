@@ -5,6 +5,7 @@
     ./fastfetch.nix
     ./fish.nix
     ./git.nix
+    ./handlr_regex.nix
     ./hyprland
     ./hyprlock.nix
     ./hyprpicker.nix

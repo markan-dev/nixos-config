@@ -41,12 +41,8 @@ in {
       opener = with global.cmd;
         mkOpeners {
           play = {
-            run = openWith;
+            run = "xdg-open";
             desc = "Play";
-          };
-          open = {
-            run = openWith;
-            desc = "Open";
           };
           edit = {
             run = editor;

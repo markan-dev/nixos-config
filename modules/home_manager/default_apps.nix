@@ -35,7 +35,7 @@ in {
         "application/xhtml+xml" = "webBrowser.desktop";
         "audio/*" = "audioPlayer.desktop";
         "image/*" = "imageViewer.desktop";
-        "inode/directory" = "fileExplorer.desktop";
+        "inode/directory" = "fileExplorer.desktop;terminal.desktop";
         "text/*" = "editor.desktop";
         "text/html" = "webBrowser.desktop";
         "video/*" = "videoPlayer.desktop";
