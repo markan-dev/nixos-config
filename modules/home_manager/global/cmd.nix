@@ -15,10 +15,10 @@ in {
       closeAllNotifications = "dunstctl close-all";
       collectGarbage = "${system_utils} collect_garbage";
       colorPicker = "${home_utils} pick_color";
+      createProject = "${home_utils} create_project";
       createZip = "${home_utils} create_zip";
       decreaseBrightness = "${brightness_utils} change -5";
       decreaseVolume = "${audio_utils} change -5";
-      defaultAppOpener = "handlr open";
       diskUsageAnalyzer = "${terminal} dua i /";
       documentViewer = "zathura";
       editor = "${terminal} ${editor}";
@@ -28,12 +28,12 @@ in {
       imageViewer = "feh -d -.";
       increaseBrightness = "${brightness_utils} change 5";
       increaseVolume = "${audio_utils} change 5";
-      createProject = "${home_utils} create_project";
       killActive = "${home_utils} kill_active";
       lockScreen = "${home_utils} lock_screen";
       matrixCli = "element-desktop";
       networkManager = "${terminal} impala";
       nextTrack = "${player_utils} next";
+      openWith = "${home_utils} open_with";
       playPauseTrack = "${player_utils} play_pause";
       previousTrack = "${player_utils} previous";
       rawEditor = editor;

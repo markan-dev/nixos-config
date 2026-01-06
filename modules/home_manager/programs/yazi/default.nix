@@ -12,10 +12,8 @@ in {
   };
 
   imports = [
-    ./keymap.nix
-    ./open.nix
-    ./opener.nix
-    ./plugins.nix
+    ./keymaps.nix
+    ./settings.nix
   ];
 
   config = lib.mkIf cfg.enable {
@@ -32,12 +30,12 @@ in {
         nushell
       ];
 
-      settings = {
-        mgr = {
-          linemode = "size";
-          scrolloff = 255;
-          ratio = [1 2 3];
-        };
+      plugins = with pkgs.yaziPlugins; {
+        inherit
+          chmod
+          mount
+          sudo
+          ;
       };
     };
   };

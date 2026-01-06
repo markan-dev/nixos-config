@@ -13,7 +13,7 @@
       '';
 
       formatters_by_ft = {
-        bash = ["shfmt"];
+        sh = ["shfmt"];
         c = ["clang_format"];
         cmake = ["cmake_format"];
         cpp = ["clang_format"];

@@ -18,26 +18,27 @@ in {
   config = lib.mkIf cfg.enable {
     xdg.desktopEntries = with global.cmd;
       mkDesktopEntries {
-        "documentViewer" = documentViewer;
         "audioPlayer" = audioPlayer;
-        "videoPlayer" = videoPlayer;
+        "documentViewer" = documentViewer;
         "editor" = editor;
         "fileExplorer" = fileExplorer;
-        "webBrowser" = webBrowser;
         "imageViewer" = imageViewer;
+        "terminal" = terminal;
+        "videoPlayer" = videoPlayer;
+        "webBrowser" = webBrowser;
       };
 
     xdg.mimeApps = {
       enable = true;
       defaultApplications = {
         "application/pdf" = "documentViewer.desktop";
-        "audio/*" = "audioPlayer.desktop";
-        "video/*" = "videoPlayer.desktop";
-        "image/*" = "imageViewer.desktop";
-        "text/*" = "editor.desktop";
-        "inode/directory" = "fileExplorer.desktop";
-        "text/html" = "webBrowser.desktop";
         "application/xhtml+xml" = "webBrowser.desktop";
+        "audio/*" = "audioPlayer.desktop";
+        "image/*" = "imageViewer.desktop";
+        "inode/directory" = "fileExplorer.desktop";
+        "text/*" = "editor.desktop";
+        "text/html" = "webBrowser.desktop";
+        "video/*" = "videoPlayer.desktop";
         "x-scheme-handler/*" = "webBrowser.desktop";
       };
     };

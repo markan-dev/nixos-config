@@ -238,6 +238,10 @@ in {
 
     utils = {
       text = ''
+        select_option() {
+          printf '%s\n' "''${@:2}" | wofi --prompt "$1" --show dmenu
+        }
+
         get_icon() {
           local value
           local icons
@@ -278,13 +282,16 @@ in {
       '';
 
       export = [
+        "select_option"
         "show"
         "show_progress"
         "toggle"
       ];
 
       deps = with pkgs; [
+        dmenu
         dunst
+        wofi
       ];
     };
 
@@ -441,14 +448,14 @@ in {
           fi
         }
 
-        select_option() {
-          printf '%s\n' "''${@:2}" | wofi --prompt "$1" --show dmenu
+        open_with() {
+          handlr open "$1"
         }
 
         screenshot_menu() {
           local mode
 
-          mode=$(select_option "Take a screenshot" "output" "window" "region")
+          mode=$(${utils} select_option "Take a screenshot" "output" "window" "region")
 
           if [ "$mode" ]; then
             hyprshot -m "$mode"
@@ -469,7 +476,7 @@ in {
         create_project() {
           local template
 
-          template=$(select_option "Choose template" ${
+          template=$(${utils} select_option "Choose template" ${
           ../../../files/devShells/shells
           |> readDir
           |> lib.filterAttrs (_: type: type == "directory")
@@ -490,6 +497,7 @@ in {
       export = [
         "create_project"
         "create_zip"
+        "open_with"
         "kill_active"
         "lock_screen"
         "pick_color"
@@ -499,10 +507,10 @@ in {
 
       deps = with pkgs; [
         dunst
+        handlr-regex
         hyprlock
         hyprpicker
         hyprshot
-        wofi
       ];
     };
   };
