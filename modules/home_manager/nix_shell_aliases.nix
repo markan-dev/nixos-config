@@ -12,12 +12,10 @@ in {
 
   config = lib.mkIf cfg.enable {
     home.shellAliases = with global.cmd; {
+      inherit rebuild reload upgrade;
       create_project = createProject;
       create_zip = createZip;
-      nixos_collect_garbage = collectGarbage;
-      nixos_rebuild = rebuild;
-      nixos_reload = reload;
-      nixos_upgrade = upgrade;
+      collect_garbage = collectGarbage;
     };
   };
 }

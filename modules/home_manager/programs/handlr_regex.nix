@@ -23,6 +23,7 @@ in {
     xdg.configFile."handlr/handlr.toml".text = with global.cmd; ''
       enable_selector = true
       selector = "${appSelector}"
+      term_exec_args = "-e"
     '';
   };
 }
