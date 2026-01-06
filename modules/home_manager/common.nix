@@ -17,7 +17,6 @@ in {
       gimp3-with-plugins
       impala
       tldr
-      wiremix
       wl-clip-persist
     ];
 
@@ -59,6 +58,7 @@ in {
         swaybg.enable = true;
         termfilechooser.enable = true;
         waybar.enable = true;
+        wiremix.enable = true;
         wofi.enable = true;
         yazi.enable = true;
         zen-browser.enable = true;

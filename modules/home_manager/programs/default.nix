@@ -17,6 +17,7 @@
     ./swaybg.nix
     ./termfilechooser.nix
     ./waybar
+    ./wiremix.nix
     ./wofi
     ./yazi
     ./zen_browser
