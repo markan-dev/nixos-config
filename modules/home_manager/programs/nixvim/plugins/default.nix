@@ -14,7 +14,6 @@
     ./lualine.nix
     ./neogit.nix
     ./render_markdown.nix
-    ./rustacean.nix
     ./telescope.nix
     ./tiny_inline_diagnostic.nix
     ./toggleterm.nix

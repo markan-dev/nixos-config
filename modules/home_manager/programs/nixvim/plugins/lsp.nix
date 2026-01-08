@@ -28,6 +28,14 @@
       neocmake.enable = true;
       nixd.enable = true;
       ruff.enable = true;
+      rust_analyzer = {
+        enable = true;
+        installCargo = false;
+        installRustc = false;
+        settings = {
+          check.command = "clippy";
+        };
+      };
       stylelint_lsp.enable = true;
       superhtml.enable = true;
       taplo.enable = true;

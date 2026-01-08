@@ -42,6 +42,7 @@ in {
         confirm = true;
         cursorline = true;
         expandtab = true;
+        hidden = false;
         hlsearch = true;
         ignorecase = true;
         inccommand = "split";

@@ -79,6 +79,18 @@
     }
     {
       mode = "n";
+      key = "<leader>R";
+      action = "<cmd>GrugFar<CR>";
+      options.desc = "Find and replace";
+    }
+    {
+      mode = "n";
+      key = "<leader>r";
+      action = "<cmd>GrugFarWithin<CR>";
+      options.desc = "Find and replace in current file";
+    }
+    {
+      mode = "n";
       key = "<leader>g";
       action = "<cmd>Neogit<CR>";
       options.desc = "Open Neogit";
