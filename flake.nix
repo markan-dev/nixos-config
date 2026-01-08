@@ -28,10 +28,6 @@
 
   outputs = {nixpkgs, ...} @ inputs:
     with builtins; let
-      systems = [
-        "x86_64-linux"
-      ];
-
       mkSystem = name: {
         inherit name;
         value = nixpkgs.lib.nixosSystem {
