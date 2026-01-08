@@ -78,6 +78,18 @@
       options.desc = "Format buffer";
     }
     {
+      mode = "v";
+      key = "<leader>R";
+      action = "<cmd>GrugFar<CR>";
+      options.desc = "Find and replace";
+    }
+    {
+      mode = "v";
+      key = "<leader>r";
+      action = "<cmd>GrugFarWithin<CR>";
+      options.desc = "Find and replace in current file";
+    }
+    {
       mode = "n";
       key = "<leader>R";
       action = "<cmd>GrugFar<CR>";
