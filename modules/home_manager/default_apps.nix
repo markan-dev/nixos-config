@@ -6,40 +6,57 @@
 with builtins; let
   cfg = config.custom.defaultApps;
   global = config.custom.global;
-  mkDesktopEntries = mapAttrs (name: exec: {
-    inherit name;
-    exec = "${exec} %U";
-  });
 in {
   options.custom.defaultApps = {
     enable = lib.mkEnableOption "defaultApps";
   };
 
   config = lib.mkIf cfg.enable {
-    xdg.desktopEntries = with global.cmd;
+    xdg.desktopEntries = with global.cmd; let
+      mkDesktopEntries = mapAttrs (name: exec: {
+        inherit name;
+        exec = "${exec} %U";
+      });
+    in
       mkDesktopEntries {
-        "audioPlayer" = audioPlayer;
-        "documentViewer" = documentViewer;
+        "audio_player" = audioPlayer;
+        "document_viewer" = documentViewer;
         "editor" = editor;
-        "fileExplorer" = fileExplorer;
-        "imageViewer" = imageViewer;
+        "file_explorer" = fileExplorer;
+        "git_cli" = gitCli;
+        "image_viewer" = imageViewer;
         "terminal" = terminal;
-        "videoPlayer" = videoPlayer;
-        "webBrowser" = webBrowser;
+        "video_player" = videoPlayer;
+        "web_browser" = webBrowser;
       };
 
-    xdg.mimeApps = {
+    xdg.mimeApps = with builtins; let
+      mkDefaultApps = mapAttrs (
+        mime: openers:
+          lib.concatStringsSep ";" (
+            map (opener: "${opener}.desktop") openers
+          )
+      );
+    in {
       enable = true;
-      defaultApplications = {
-        "application/pdf" = "documentViewer.desktop";
-        "application/xhtml+xml" = "webBrowser.desktop";
-        "audio/*" = "audioPlayer.desktop";
-        "image/*" = "imageViewer.desktop";
-        "inode/directory" = "fileExplorer.desktop;terminal.desktop";
-        "text/*" = "editor.desktop";
-        "text/html" = "webBrowser.desktop";
-        "video/*" = "videoPlayer.desktop";
-        "x-scheme-handler/*" = "webBrowser.desktop";
+      defaultApplications = mkDefaultApps {
+        "application/*" = ["terminal"];
+        "application/pdf" = ["document_viewer"];
+        "application/xhtml+xml" = ["web_browser"];
+        "audio/*" = ["audio_player"];
+        "image/*" = ["image_viewer"];
+        "inode/directory" = [
+          "audio_player"
+          "file_explorer"
+          "git_cli"
+          "image_viewer"
+          "terminal"
+          "video_player"
+        ];
+        "text/*" = ["editor" "terminal"];
+        "text/html" = ["web_browser"];
+        "video/*" = ["video_player"];
+        "x-scheme-handler/*" = ["web_browser"];
       };
     };
   };

@@ -39,7 +39,6 @@ in {
       rawEditor = editor;
       rebuild = "${system_utils} rebuild";
       reload = "${system_utils} reload";
-      reveal = "${yazi_utils} reveal";
       screenshotMenu = "${home_utils} screenshot_menu";
       stopTrack = "${player_utils} stop";
       systemInfo = "${terminal} -e --hold fastfetch";

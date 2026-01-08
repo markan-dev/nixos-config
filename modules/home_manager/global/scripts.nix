@@ -8,13 +8,14 @@ with builtins; let
   cfg = config.custom.global;
   utils = cfg.scripts.utils;
 
-  mkScriptExports = names: ''
+  mkScriptExports = scripts: ''
     name=$1
     shift
     case "$name" in
-    ${names
-      |> map (name: "  " + ''${name}) ${name} "$@";;'')
+    ${scripts
+      |> map (script: "  ${script}) ${script} \"$@\";;")
       |> lib.concatLines}
+      *) echo "Script '$name' not found.";;
     esac
   '';
 
@@ -42,22 +43,6 @@ with builtins; let
     else quoteString v);
 in {
   custom.global.scripts = mkScripts {
-    yazi_utils = with cfg.cmd; {
-      text = ''
-        reveal() {
-          ${terminal} -d "$(dirname "$1")"
-        }
-      '';
-
-      export = [
-        "reveal"
-      ];
-
-      deps = with pkgs; [
-        zip
-      ];
-    };
-
     system_utils = {
       text = ''
         show_system() {
@@ -505,6 +490,7 @@ in {
         hyprlock
         hyprpicker
         hyprshot
+        zip
       ];
     };
   };

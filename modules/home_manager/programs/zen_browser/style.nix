@@ -17,8 +17,7 @@ in {
         --custom-bookmarks: #${base0C};
         --custom-extensions: #${base0C};
         --custom-proton-pass: #${base0E};
-        --custom-canvasblocker: #${base0D};
-        --custom-chameleon: #${base0B};
+        --custom-canvasblocker: #${base0B};
         --custom-privacy-badger: #${base0A};
         --custom-ublock: #${base08};
         --custom-menu: #${base09};
@@ -201,17 +200,6 @@ in {
           }
         }
 
-        #_3579f63b-d8ee-424f-bbb6-6d0ce3285e6a_-BAP .toolbarbutton-badge {
-          &, &::before {
-            color: var(--custom-chameleon) !important;
-          }
-
-          &::before {
-              content: " ";
-              padding-inline: 1px 7px;
-          }
-        }
-
         #PanelUI-menu-button::before {
           content: "";
           color: var(--custom-menu) !important;
@@ -223,7 +211,6 @@ in {
         #\37 8272b6fa58f4a1abaac99321d503a20_proton_me-BAP,
         #\37 esoorv3_alefvanoon_anonaddy_me-BAP,
         #ublock0_raymondhill_net-BAP,
-        #_3579f63b-d8ee-424f-bbb6-6d0ce3285e6a_-BAP,
         #jid1-mnnxcxisbpnsxq_jetpack-BAP,
         #PanelUI-menu-button {
           cursor: pointer !important;

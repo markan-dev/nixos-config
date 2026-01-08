@@ -79,11 +79,6 @@ in {
             pin = true;
             privateMode = true;
           };
-          "{3579f63b-d8ee-424f-bbb6-6d0ce3285e6a}" = {
-            urlId = "chameleon-ext";
-            pin = true;
-            privateMode = true;
-          };
           "jid1-MnnxcxisBPnSXQ@jetpack" = {
             urlId = "privacy-badger17";
             pin = true;
