@@ -45,14 +45,6 @@
     };
 
     keymaps = {
-      diagnostic = {
-        "<leader>q" = {
-          mode = "n";
-          action = "setloclist";
-          desc = "Open diagnostic quickfix list";
-        };
-      };
-
       extra = [
         {
           mode = "n";

@@ -2,23 +2,19 @@
   programs.nixvim = {
     plugins = {
       # treesitter-textobjects.enable = true;
+      auto-session.enable = true;
       cmake-tools.enable = true;
       comment.enable = true;
-      diffview.enable = true;
-      grug-far.enable = true;
       guess-indent.enable = true;
       image.enable = true;
-      lazygit.enable = true;
       lexima.enable = true;
       mini-icons.enable = true;
       modicator.enable = true;
       notify.enable = true;
       nvim-autopairs.enable = true;
       nvim-surround.enable = true;
-      oil.enable = true;
       quicker.enable = true;
       todo-comments.enable = true;
-      treesj.enable = true;
       ts-autotag.enable = true;
       web-devicons.enable = true;
     };

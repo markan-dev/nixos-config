@@ -18,6 +18,13 @@
       '';
 
       settings = {
+        pickers = {
+          buffers.mappings = {
+            i = {
+              "<C-d>" = "delete_buffer";
+            };
+          };
+        };
         defaults = {
           prompt_prefix = "❱ ";
           selection_caret = "  ";

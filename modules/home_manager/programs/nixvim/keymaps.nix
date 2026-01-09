@@ -12,16 +12,16 @@
       options.desc = "Toggle terminal";
     }
     {
-      mode = "n";
+      mode = ["n" "v"];
       key = "ga.";
       action = "<cmd>TextCaseOpenTelescope<CR>";
-      options.desc = "Set text case";
+      options.desc = "Rename to other case";
     }
     {
-      mode = "v";
+      mode = ["n" "v"];
       key = "ga.";
-      action = "<cmd>TextCaseOpenTelescope<CR>";
-      options.desc = "Set text case";
+      action = "<cmd>TextCaseOpenTelescopeLSPChange<CR>";
+      options.desc = "LSP rename to other case";
     }
     {
       mode = "v";
@@ -34,6 +34,18 @@
       key = "<Esc><Esc>";
       action = "<C-\\><C-n>";
       options.desc = "Exit terminal mode";
+    }
+    {
+      mode = "n";
+      key = "K";
+      action.__raw = "function() vim.lsp.buf.hover() end";
+      options.desc = "Hover";
+    }
+    {
+      mode = "n";
+      key = "<leader>m";
+      action = "<cmd>TSJToggle<CR>";
+      options.desc = "Toggle code block split";
     }
     {
       mode = "n";
@@ -78,28 +90,26 @@
       options.desc = "Format buffer";
     }
     {
-      mode = "v";
+      mode = ["n" "v"];
       key = "<leader>R";
       action = "<cmd>GrugFar<CR>";
       options.desc = "Find and replace";
     }
     {
-      mode = "v";
+      mode = ["n" "v"];
       key = "<leader>r";
       action = "<cmd>GrugFarWithin<CR>";
       options.desc = "Find and replace in current file";
     }
     {
       mode = "n";
-      key = "<leader>R";
-      action = "<cmd>GrugFar<CR>";
-      options.desc = "Find and replace";
-    }
-    {
-      mode = "n";
-      key = "<leader>r";
-      action = "<cmd>GrugFarWithin<CR>";
-      options.desc = "Find and replace in current file";
+      key = "<leader>q";
+      action.__raw = ''
+        function()
+          require("quicker").toggle()
+        end
+      '';
+      options.desc = "Toggle quickfix";
     }
     {
       mode = "n";
