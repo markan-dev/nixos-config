@@ -28,6 +28,9 @@
 
   outputs = {nixpkgs, ...} @ inputs:
     with builtins; let
+      systems = [
+        "x86_64-linux"
+      ];
       mkSystem = name: {
         inherit name;
         value = nixpkgs.lib.nixosSystem {
@@ -47,5 +50,19 @@
         |> attrNames
         |> map mkSystem
         |> listToAttrs;
+
+      devShells = nixpkgs.lib.genAttrs systems (
+        system: let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in {
+          default = pkgs.mkShell {
+            buildInputs = with pkgs; [
+              alejandra
+              nil
+              nixd
+            ];
+          };
+        }
+      );
     };
 }

@@ -19,17 +19,19 @@ in {
         size = 13;
       };
 
+      shellIntegration.mode = "no-cursor";
+
       settings = with config.colorScheme.palette; {
         background = "#${base00}";
         box_drawing_scale = "0.2, 0.5, 1.5, 2";
-        confirm_os_window_close = 0;
-        cursor = "#${base0D}";
-        enable_audio_bell = false;
-        foreground = "#${base07}";
-        placement_strategy = "top";
-        window_padding_width = 6;
         color0 = "#${base00}";
         color1 = "#${base08}";
+        color10 = "#${base0B}";
+        color11 = "#${base09}";
+        color12 = "#${base0D}";
+        color13 = "#${base0E}";
+        color14 = "#${base0C}";
+        color15 = "#${base05}";
         color2 = "#${base0B}";
         color3 = "#${base0A}";
         color4 = "#${base0D}";
@@ -38,12 +40,13 @@ in {
         color7 = "#${base07}";
         color8 = "#${base04}";
         color9 = "#${base0F}";
-        color10 = "#${base0B}";
-        color11 = "#${base09}";
-        color12 = "#${base0D}";
-        color13 = "#${base0E}";
-        color14 = "#${base0C}";
-        color15 = "#${base05}";
+        confirm_os_window_close = 0;
+        cursor = "#${base05}";
+        cursor_shape = "block";
+        enable_audio_bell = false;
+        foreground = "#${base07}";
+        placement_strategy = "top";
+        window_padding_width = 6;
       };
     };
   };

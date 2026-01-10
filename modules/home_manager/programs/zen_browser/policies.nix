@@ -96,6 +96,8 @@ in {
                 "Bing"
                 "DuckDuckGo"
                 "Google"
+                "eBay"
+                "Perplexity"
               ];
             };
             SearchSuggestEnabled = true;

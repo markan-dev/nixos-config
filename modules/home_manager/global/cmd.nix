@@ -3,7 +3,7 @@
 in {
   custom.global.cmd = let
     terminal = "kitty";
-    editor = "nvim";
+    editor = "hx";
   in
     with cfg.scripts; {
       inherit terminal;
@@ -36,7 +36,6 @@ in {
       nextTrack = "${player_utils} next";
       playPauseTrack = "${player_utils} play_pause";
       previousTrack = "${player_utils} previous";
-      rawEditor = editor;
       rebuild = "${system_utils} rebuild";
       reload = "${system_utils} reload";
       screenshotMenu = "${home_utils} screenshot_menu";

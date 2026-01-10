@@ -49,6 +49,7 @@ in {
         fish.enable = true;
         git.enable = true;
         handlr-regex.enable = true;
+        helix.enable = true;
         hyprlock.enable = true;
         hyprpicker.enable = true;
         kitty.enable = true;

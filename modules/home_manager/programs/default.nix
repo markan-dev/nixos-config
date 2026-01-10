@@ -6,6 +6,7 @@
     ./fish.nix
     ./git.nix
     ./handlr_regex.nix
+    ./helix
     ./hyprland
     ./hyprlock.nix
     ./hyprpicker.nix
