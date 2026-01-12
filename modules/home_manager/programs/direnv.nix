@@ -14,7 +14,6 @@ in {
     lib.mkIf cfg.enable {
       programs.direnv = {
         enable = true;
-        silent = true;
         nix-direnv.enable = true;
         config.whitelist.prefix = map (dir:
           if substring 0 1 dir == "/"
