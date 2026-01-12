@@ -33,11 +33,13 @@ in {
       command = lib.getExe pkgs.harper;
       args = ["--stdio"];
       config.harper-ls = {
-        linters = {spaces = false;};
+        linters = {
+          Spaces = false;
+        };
         markdown = {
           IgnoreLinkTitle = true;
         };
-        diagnosticSeverity = "warn";
+        diagnosticSeverity = "warning";
       };
     };
     rust-analyzer = {
