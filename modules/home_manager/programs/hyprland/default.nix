@@ -31,7 +31,7 @@ in {
   };
 
   imports = [
-    ./keybinds.nix
+    ./keymaps.nix
     ./settings.nix
   ];
 

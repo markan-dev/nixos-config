@@ -16,26 +16,24 @@ repository = ""
 pretty_assertions = "1.4"
 test-case = "3.3"
 
-[lints.rust]
-unsafe_code = "forbid"
-
 [lints.clippy]
 all = { level = "deny", priority = -1 }
-correctness = { level = "deny", priority = -1 }
-
 cargo = { level = "warn", priority = -1 }
+cargo_common_metadata = "allow"
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
 complexity = { level = "warn", priority = -1 }
+correctness = { level = "deny", priority = -1 }
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+multiple_crate_versions = "allow"
 nursery = { level = "warn", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
 perf = { level = "warn", priority = -1 }
 style = { level = "warn", priority = -1 }
 suspicious = { level = "warn", priority = -1 }
 
-cargo_common_metadata = "allow"
-cast_possible_truncation = "allow"
-cast_possible_wrap = "allow"
-cast_precision_loss = "allow"
-cast_sign_loss = "allow"
-missing_errors_doc = "allow"
-missing_panics_doc = "allow"
-multiple_crate_versions = "allow"
+[lints.rust]
+unsafe_code = "forbid"

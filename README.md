@@ -23,6 +23,7 @@ with modules.
 - [User-specific config](./users)
 - [Common user modules](./modules/home_manager/common.nix) and
 - [Default app config](./modules/home_manager/global/cmd.nix)
+- [Keybinds](./modules/home_manager/programs/hyprland/keymaps.nix)
 - [Utility scripts](./modules/home_manager/global/scripts.nix)
 
 ### Installation

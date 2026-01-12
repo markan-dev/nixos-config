@@ -10,9 +10,11 @@ in {
   };
 
   imports = [
-    ./settings.nix
+    ./keymaps.nix
     ./language_servers.nix
     ./languages.nix
+    ./settings.nix
+    ./themes.nix
   ];
 
   config = lib.mkIf cfg.enable {
