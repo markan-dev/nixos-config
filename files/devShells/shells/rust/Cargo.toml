@@ -2,19 +2,12 @@
 name = "project"
 version = "0.1.0"
 edition = "2024"
-authors = ["Marek Kandulski"]
-categories = []
 description = ""
-keywords = []
-license = "MIT"
 readme = "README.md"
 repository = ""
-
-[dependencies]
-
-[dev-dependencies]
-pretty_assertions = "1.4"
-test-case = "3.3"
+license = "MIT"
+keywords = []
+categories = []
 
 [lints.clippy]
 all = { level = "deny", priority = -1 }
