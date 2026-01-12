@@ -29,9 +29,17 @@ in {
     statusline = {
       left = [
         "mode"
+        "spacer"
+        "diagnostics"
         "file-name"
-        "spinner"
         "file-modification-indicator"
+        "spinner"
+      ];
+      right = [
+        "workspace-diagnostics"
+        "selections"
+        "register"
+        "position"
       ];
     };
     trim-final-newlines = true;

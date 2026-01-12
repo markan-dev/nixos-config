@@ -16,7 +16,6 @@ in {
       command = lib.getExe pkgs.nixd;
       config = {
         nixd = {
-          args = ["--semantic-tokens=true"];
           config.nixd = let
             flake = ''(builtins.getFlake "${global.flakeDir}")'';
             nixosOpts = "${flake}.nixosConfigurations.${osConfig.networking.hostName}.options";
