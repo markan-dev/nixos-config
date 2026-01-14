@@ -19,9 +19,9 @@ with modules.
 ### Important Directories
 
 - [Host-specific config](./hosts)
-- [Common host config](./modules/nixos/common.nix).
+- [Common host config](./modules/nixos/common.nix)
 - [User-specific config](./users)
-- [Common user modules](./modules/home_manager/common.nix) and
+- [Common user modules](./modules/home_manager/common.nix)
 - [Default app config](./modules/home_manager/global/cmd.nix)
 - [Keybinds](./modules/home_manager/programs/hyprland/keymaps.nix)
 - [Utility scripts](./modules/home_manager/global/scripts.nix)
