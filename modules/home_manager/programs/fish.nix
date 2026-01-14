@@ -36,6 +36,7 @@ in {
           set hydro_color_prompt ${base0D}
           set hydro_color_pwd ${base0B}
           set hydro_color_start ${base0D}
+          bind \cz 'fg'
         '';
 
         loginShellInit = ''
