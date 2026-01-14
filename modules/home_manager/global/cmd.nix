@@ -3,7 +3,6 @@
 in {
   custom.global.cmd = let
     terminal = "kitty";
-    editor = "hx";
   in
     with cfg.scripts; {
       inherit terminal;
@@ -22,7 +21,7 @@ in {
       decreaseVolume = "${audio_utils} change -5";
       diskUsageAnalyzer = "${terminal} -e dua i /";
       documentViewer = "zathura";
-      editor = "${terminal} -e ${editor}";
+      editor = "${terminal} -e hx";
       fileExplorer = "${terminal} -e yazi";
       gitCli = "${terminal} -e lazygit -p";
       graphicEditor = "gimp";
@@ -43,6 +42,7 @@ in {
       systemInfo = "${terminal} -e --hold fastfetch";
       systemMonitor = "${terminal} -e btm -e";
       takeScreenshot = "${home_utils} screenshot";
+      terminalEditor = "hx";
       toggleMicMute = "${audio_utils} toggle_mic_mute";
       toggleMute = "${audio_utils} toggle_mute";
       upgrade = "${system_utils} upgrade";

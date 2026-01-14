@@ -24,8 +24,9 @@ in {
           desc = "Edit";
         };
         blocking_edit = {
-          run = "${editor} %s";
+          run = "${terminalEditor} %s";
           block = true;
+          orphan = false;
         };
         terminal = {
           run = "${terminal} -e %s";

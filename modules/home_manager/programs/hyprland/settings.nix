@@ -33,7 +33,7 @@ in {
       ];
     };
 
-    wayland.windowManager.hyprland = {
+    wayland.windowManager.hyprland = with builtins; {
       xwayland.enable = true;
       settings = with config.colorScheme.palette; {
         cursor.no_hardware_cursors = true;
@@ -99,7 +99,7 @@ in {
           };
         };
 
-        exec-once = lib.concatLists [
+        exec-once = concatLists [
           ["hyprctl dispatch workspace ${toString cfg.defaultWorkspace}"]
           (lib.mapAttrsToList mkAutoStartEntry cfg.autostartApps)
         ];
