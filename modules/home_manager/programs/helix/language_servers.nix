@@ -34,6 +34,7 @@ in {
       args = ["--stdio"];
       config.harper-ls = {
         linters = {
+          SentenceCapitalization = false;
           Spaces = false;
         };
         markdown = {
