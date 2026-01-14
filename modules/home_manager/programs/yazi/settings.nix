@@ -33,6 +33,10 @@ in {
             use = ["blocking_edit"];
           }
           {
+            mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}";
+            use = ["extract"];
+          }
+          {
             url = "*/";
             use = ["terminal" "git_cli" "create_zip"];
           }
@@ -55,10 +59,6 @@ in {
           {
             mime = "{audio,video}/*";
             use = ["play"];
-          }
-          {
-            mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}";
-            use = ["extract"];
           }
           {
             url = "*";
