@@ -18,11 +18,11 @@ with modules.
 
 ### Important Directories
 
-- [Host-specific config](./hosts)
-- [Common host config](./modules/nixos/common.nix)
-- [User-specific config](./users)
+- [Host-specific modules](./hosts)
+- [Common host modules](./modules/nixos/common.nix)
+- [User-specific modules](./users)
 - [Common user modules](./modules/home_manager/common.nix)
-- [Default app config](./modules/home_manager/global/cmd.nix)
+- [Default apps](./modules/home_manager/global/cmd.nix)
 - [Keybinds](./modules/home_manager/programs/hyprland/keymaps.nix)
 - [Utility scripts](./modules/home_manager/global/scripts.nix)
 
