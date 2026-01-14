@@ -9,17 +9,10 @@ in {
     color-modes = true;
     completion-replace = true;
     completion-trigger-len = 1;
-    default-yank-register = "+";
     end-of-line-diagnostics = "warning";
-    indent-guides = {
-      render = true;
-    };
-    inline-diagnostics = {
-      cursor-line = "hint";
-    };
-    lsp = {
-      display-progress-messages = true;
-    };
+    indent-guides.render = true;
+    inline-diagnostics.cursor-line = "hint";
+    lsp.display-progress-messages = true;
     rulers = [80];
     scrolloff = 30;
     soft-wrap = {
