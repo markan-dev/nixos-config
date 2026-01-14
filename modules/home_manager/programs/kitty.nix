@@ -2,7 +2,8 @@
   lib,
   config,
   ...
-}: let
+}:
+with builtins; let
   cfg = config.custom.programs.kitty;
   global = config.custom.global;
 in {
@@ -48,6 +49,13 @@ in {
         placement_strategy = "top";
         window_padding_width = 6;
       };
+      keybindings =
+        lib.range 1 9
+        |> map (i: {
+          name = "alt+${toString i}";
+          value = "goto_tab ${toString i}";
+        })
+        |> listToAttrs;
     };
   };
 }
