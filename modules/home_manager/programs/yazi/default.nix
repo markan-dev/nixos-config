@@ -13,6 +13,9 @@ in {
 
   imports = [
     ./keymaps.nix
+    ./open.nix
+    ./opener.nix
+    ./plugin.nix
     ./settings.nix
   ];
 
@@ -26,13 +29,14 @@ in {
       };
 
       extraPackages = with pkgs; [
-        ueberzugpp
         nushell
+        ueberzugpp
       ];
 
       plugins = with pkgs.yaziPlugins; {
         inherit
           chmod
+          git
           mount
           sudo
           ;

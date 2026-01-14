@@ -1,0 +1,50 @@
+{
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.yazi;
+  mkOpenRules = default_rules:
+    map ({use, ...} @ rule: rule // {use = use ++ default_rules;});
+in {
+  programs.yazi.settings.open = lib.mkIf cfg.enable {
+    rules = mkOpenRules ["select_app" "reveal"] [
+      {
+        url = "bulk-{create,rename}.txt";
+        use = ["blocking_edit"];
+      }
+      {
+        mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}";
+        use = ["extract"];
+      }
+      {
+        url = "*/";
+        use = ["terminal" "git_cli" "create_zip"];
+      }
+      {
+        mime = "{text,application}/*";
+        use = ["edit" "terminal"];
+      }
+      {
+        mime = "text/html";
+        use = ["web_browser"];
+      }
+      {
+        mime = "image/*";
+        use = ["view_image"];
+      }
+      {
+        mime = "application/pdf";
+        use = ["view_document"];
+      }
+      {
+        mime = "{audio,video}/*";
+        use = ["play"];
+      }
+      {
+        url = "*";
+        use = [];
+      }
+    ];
+  };
+}
