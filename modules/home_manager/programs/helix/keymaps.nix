@@ -13,7 +13,6 @@ with builtins; let
       [
         ":redraw"
         ":reload-all"
-        ":lsp-restart"
         ":set mouse false"
         ":set mouse true"
       ]
