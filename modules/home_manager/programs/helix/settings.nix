@@ -7,8 +7,6 @@
 in {
   programs.helix.settings.editor = lib.mkIf cfg.enable {
     color-modes = true;
-    completion-replace = true;
-    completion-trigger-len = 1;
     end-of-line-diagnostics = "warning";
     indent-guides.render = true;
     inline-diagnostics.cursor-line = "hint";
