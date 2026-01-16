@@ -1,0 +1,32 @@
+{
+    "mod!": {
+        "body": ["mod ${1:name};", "pub use ${1:name}::*;"]
+    },
+    "const_arg!": {
+        "body": ["const ${1:N}: ${2:usize}"]
+    },
+    "struct!": {
+        "body": [
+            "#[derive(Debug, Clone)]",
+            "pub struct ${1:StructName} {",
+            "    ${2:name}: ${3:Type}",
+            "}"
+        ]
+    },
+    "tests_mod!": {
+        "body": [
+            "#[cfg(test)]",
+            "mod tests {",
+            "    use pretty_assertions::assert_eq;",
+            "    use test_case::test_case;",
+            "",
+            "    use super::*;",
+            "",
+            "    ${1}",
+            "}"
+        ]
+    },
+    "test!": {
+        "body": ["#[test]", "fn test_${1:function_name}() {", "    ${2}", "}"]
+    }
+}
