@@ -54,7 +54,6 @@ in {
         hyprpicker.enable = true;
         kitty.enable = true;
         lazygit.enable = true;
-        nixvim.enable = true;
         qalculate.enable = true;
         swaybg.enable = true;
         termfilechooser.enable = true;
