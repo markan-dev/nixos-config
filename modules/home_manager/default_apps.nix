@@ -40,23 +40,37 @@ in {
     in {
       enable = true;
       defaultApplications = mkDefaultApps {
-        "application/*" = ["terminal"];
-        "application/pdf" = ["document_viewer"];
-        "application/xhtml+xml" = ["web_browser"];
-        "audio/*" = ["audio_player"];
-        "image/*" = ["image_viewer"];
+        "application/pdf" = [
+          "document_viewer"
+          "web_browser"
+        ];
+        "application/xhtml+xml" = [
+          "editor"
+          "web_browser"
+        ];
+        "audio/*" = [
+          "audio_player"
+          "web_browser"
+        ];
+        "image/*" = [
+          "image_viewer"
+          "web_browser"
+        ];
+        "video/*" = [
+          "video_player"
+          "web_browser"
+        ];
         "inode/directory" = [
           "audio_player"
           "file_explorer"
           "git_cli"
           "image_viewer"
-          "terminal"
           "video_player"
         ];
-        "text/*" = ["editor" "terminal"];
+        "text/*" = ["editor"];
         "text/html" = ["web_browser"];
-        "video/*" = ["video_player"];
         "x-scheme-handler/*" = ["web_browser"];
+        "*/*" = ["terminal"];
       };
     };
   };

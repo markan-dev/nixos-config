@@ -38,7 +38,7 @@ in {
         use = ["terminal" "git_cli" "create_zip"];
       }
       {
-        mime = "{text,application}/*";
+        mime = "text/*";
         use = ["edit" "terminal"];
       }
       {
