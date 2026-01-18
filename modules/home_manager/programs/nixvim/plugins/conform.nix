@@ -52,7 +52,7 @@
     };
   };
 
-  xdg.configFile.".config/yamlfmt/.yamlfmt".text = ''
+  xdg.configFile."yamlfmt/.yamlfmt".text = ''
     formatter:
       type: basic
       include_document_start: true
