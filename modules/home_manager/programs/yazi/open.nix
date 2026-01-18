@@ -18,14 +18,6 @@ in {
         use = ["extract"];
       }
       {
-        url = "*/";
-        use = ["terminal" "git_cli" "create_zip"];
-      }
-      {
-        mime = "{text,application}/*";
-        use = ["edit" "terminal"];
-      }
-      {
         mime = "text/html";
         use = ["web_browser"];
       }
@@ -40,6 +32,14 @@ in {
       {
         mime = "{audio,video}/*";
         use = ["play"];
+      }
+      {
+        url = "*/";
+        use = ["terminal" "git_cli" "create_zip"];
+      }
+      {
+        mime = "{text,application}/*";
+        use = ["edit" "terminal"];
       }
       {
         url = "*";
