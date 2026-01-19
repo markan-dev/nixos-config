@@ -12,13 +12,11 @@
     timeZone = "Europe/Warsaw";
     users = ["maro"];
     packages = with pkgs; [
-      android-studio
       prismlauncher
     ];
 
     unfreePackages = [
       "7zz"
-      "android-studio-stable"
       "steam"
       "steam-unwrapped"
     ];
