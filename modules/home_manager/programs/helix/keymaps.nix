@@ -35,7 +35,6 @@ in {
         ];
         q = ":buffer-close-others";
       };
-      G = "goto_file_end";
       C-h = ":reset-diff-change";
       C-q = ":buffer-close";
       C-r = mkOpener [
