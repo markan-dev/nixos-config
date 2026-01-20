@@ -1,5 +1,11 @@
 {
-  programs.nixvim.plugins.gitsigns = {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.nixvim;
+in {
+  programs.nixvim.plugins.gitsigns = lib.mkIf cfg.enable {
     enable = true;
     settings = {
       current_line_blame_opts.delay = 0;

@@ -1,5 +1,11 @@
 {
-  programs.nixvim.plugins.lualine = {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.nixvim;
+in {
+  programs.nixvim.plugins.lualine = lib.mkIf cfg.enable {
     enable = true;
     settings = {
       sections = {

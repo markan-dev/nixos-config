@@ -1,5 +1,11 @@
 {
-  programs.nixvim.plugins.tiny-inline-diagnostic = {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.nixvim;
+in {
+  programs.nixvim.plugins.tiny-inline-diagnostic = lib.mkIf cfg.enable {
     enable = true;
     settings = {
       options = {

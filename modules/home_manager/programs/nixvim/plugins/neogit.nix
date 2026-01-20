@@ -1,5 +1,11 @@
 {
-  programs.nixvim.plugins.neogit = {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.nixvim;
+in {
+  programs.nixvim.plugins.neogit = lib.mkIf cfg.enable {
     enable = true;
     settings = {
       commit_popup = {

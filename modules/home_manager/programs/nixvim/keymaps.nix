@@ -1,5 +1,11 @@
 {
-  programs.nixvim.keymaps = [
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.nixvim;
+in {
+  programs.nixvim.keymaps = lib.mkIf cfg.enable [
     {
       mode = "n";
       key = "<Esc>";

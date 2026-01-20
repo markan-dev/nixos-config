@@ -1,9 +1,12 @@
 {
   lib,
+  config,
   pkgs,
   ...
-}: {
-  programs.nixvim.plugins.lint = {
+}: let
+  cfg = config.custom.programs.nixvim;
+in {
+  programs.nixvim.plugins.lint = lib.mkIf cfg.enable {
     enable = true;
 
     linters = {

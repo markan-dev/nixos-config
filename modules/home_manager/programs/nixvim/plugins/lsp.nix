@@ -1,5 +1,11 @@
 {
-  programs.nixvim.plugins.lsp = {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.nixvim;
+in {
+  programs.nixvim.plugins.lsp = lib.mkIf cfg.enable {
     enable = true;
     servers = {
       basedpyright = {

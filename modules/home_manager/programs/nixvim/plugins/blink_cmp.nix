@@ -1,5 +1,11 @@
 {
-  programs.nixvim.plugins = {
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.custom.programs.nixvim;
+in {
+  programs.nixvim.plugins = lib.mkIf cfg.enable {
     friendly-snippets.enable = true;
     blink-cmp = {
       enable = true;
