@@ -9,7 +9,6 @@ in {
     hostName = lib.mkOption {};
     timeZone = lib.mkOption {};
     unfreePackages = lib.mkOption {default = [];};
-    packages = lib.mkOption {default = [];};
   };
 
   imports = [
@@ -26,7 +25,6 @@ in {
     time.timeZone = cfg.timeZone;
     networking.hostName = cfg.hostName;
     system.stateVersion = "25.05";
-    environment.systemPackages = cfg.packages;
 
     nixpkgs.config.allowUnfreePredicate = pkg: elem (lib.getName pkg) cfg.unfreePackages;
 

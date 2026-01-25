@@ -41,10 +41,11 @@ in {
       homeManager.enable = true;
 
       programs = {
+        docker.enable = true;
         fish.enable = true;
         hyprland.enable = true;
         obs-studio.enable = true;
-        docker.enable = true;
+        vial.enable = true;
 
         networkmanager = {
           enable = true;

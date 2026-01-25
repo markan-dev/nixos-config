@@ -7,13 +7,14 @@
     rfkill unblock bluetooth
   '';
 
+  environment.systemPackages = with pkgs; [
+    prismlauncher
+  ];
+
   custom = {
     common.enable = true;
     timeZone = "Europe/Warsaw";
     users = ["maro"];
-    packages = with pkgs; [
-      prismlauncher
-    ];
 
     unfreePackages = [
       "7zz"

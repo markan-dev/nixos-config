@@ -7,5 +7,6 @@
     ./networkmanager.nix
     ./obs_studio.nix
     ./steam.nix
+    ./vial.nix
   ];
 }
