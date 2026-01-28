@@ -137,7 +137,7 @@ in {
 
       git = {
         email = "marek.kandulski@proton.me";
-        username = "supersas";
+        username = "markan";
       };
 
       yazi = {

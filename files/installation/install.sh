@@ -8,7 +8,7 @@ if [ "$host_name" ] && [ "$partition" ]; then
 	sudo nix --experimental-features 'nix-command flakes' \
 		run 'github:nix-community/disko/latest#disko-install' \
 		-- --option experimental-features 'flakes pipe-operators' \
-		--flake "git+https://codeberg.org/supersas/nixos-config#$host_name" \
+		--flake "git+https://codeberg.org/markan/nixos-config#$host_name" \
 		--disk main "$partition"
 else
 	echo "Usage: ./install.sh <host_name> <partition>"

@@ -41,7 +41,7 @@ sudo dd if=<path_to_nix_iso> of=<path_to_usb_drive> status=progress
 Boot it and run:
 
 ```bash
-sh -c 'bash <(curl -s https://codeberg.org/supersas/nixos-config/raw/branch/main/files/installation/install.sh) <hostname> <partition>'
+sh -c 'bash <(curl -s https://codeberg.org/markan/nixos-config/raw/branch/main/files/installation/install.sh) <hostname> <partition>'
 ```
 
 > **Note** Replace `<hostname>` and `<partition>` with your preferred values. See available [hosts](hosts).
@@ -75,7 +75,7 @@ ssh-keygen -t ed25519 -a 100
 Clone this repository to home directory:
 
 ```bash
-git clone https://codeberg.org/supersas/nixos-config ~/nixos-config
+git clone https://codeberg.org/markan/nixos-config ~/nixos-config
 ```
 
 ## License
