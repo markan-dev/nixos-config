@@ -48,8 +48,12 @@ in {
           run = "xdg-open %s";
           desc = "Select app";
         };
-        play = {
+        play_video = {
           run = "${videoPlayer} %s";
+          desc = "Play";
+        };
+        play_audio = {
+          run = "${audioPlayer} %s";
           desc = "Play";
         };
         view_image = {

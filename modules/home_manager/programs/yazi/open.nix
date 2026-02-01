@@ -30,8 +30,12 @@ in {
         use = ["view_document"];
       }
       {
-        mime = "{audio,video}/*";
-        use = ["play"];
+        mime = "audio/*";
+        use = ["play_audio"];
+      }
+      {
+        mime = "video/*";
+        use = ["play_video"];
       }
       {
         url = "*/";
