@@ -16,6 +16,7 @@ in {
       dua
       gimp3-with-plugins
       impala
+      pulseaudio
       tldr
       wl-clip-persist
     ];
