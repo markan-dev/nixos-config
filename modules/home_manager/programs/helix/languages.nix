@@ -98,12 +98,26 @@ in {
     {
       name = "css";
       auto-format = true;
-      language-servers = ["biome" "harper-ls"];
+      language-servers = [
+        {
+          name = "vscode-css-languageserver";
+          except-features = ["format"];
+        }
+        "biome"
+        "harper-ls"
+      ];
     }
     {
       name = "javascript";
       auto-format = true;
-      language-servers = ["biome" "harper-ls"];
+      language-servers = [
+        {
+          name = "typescript-language-server";
+          except-features = ["format"];
+        }
+        "biome"
+        "harper-ls"
+      ];
     }
     {
       name = "jsx";
