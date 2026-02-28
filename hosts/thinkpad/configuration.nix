@@ -3,6 +3,10 @@
     ./hardware-configuration.nix
   ];
 
+  programs = {
+    zed-editor.enable = true;
+  };
+
   custom = {
     common.enable = true;
     timeZone = "Europe/Warsaw";
