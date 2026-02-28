@@ -79,6 +79,10 @@ in {
     tombi = {
       command = lib.getExe pkgs.tombi;
     };
+    vscode-css-languageserver = {
+      command = lib.getExe pkgs.vscode-css-languageserver;
+      args = ["--stdio"];
+    };
     vscode-json-languageserver = {
       command = lib.getExe pkgs.vscode-json-languageserver;
       args = ["--stdio"];
