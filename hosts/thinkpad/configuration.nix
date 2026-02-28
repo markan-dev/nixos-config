@@ -3,10 +3,6 @@
     ./hardware-configuration.nix
   ];
 
-  programs = {
-    zed-editor.enable = true;
-  };
-
   custom = {
     common.enable = true;
     timeZone = "Europe/Warsaw";
@@ -17,6 +13,7 @@
     ];
 
     programs = {
+      zed-editor.enable = true;
       hyprland = let
         internal = "eDP-1";
         external = "DP-1";
