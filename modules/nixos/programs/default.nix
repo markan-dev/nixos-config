@@ -1,6 +1,5 @@
 {
   imports = [
-    ./davinci_resolve.nix
     ./docker.nix
     ./fish.nix
     ./hyprland.nix
