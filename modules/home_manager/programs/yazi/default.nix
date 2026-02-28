@@ -23,6 +23,7 @@ in {
     programs.yazi = {
       enable = true;
       initLua = ./init.lua;
+      shellWrapperName = "y";
 
       package = pkgs.yazi.override {
         _7zz = pkgs._7zz-rar;
