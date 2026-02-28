@@ -13,7 +13,6 @@
     ];
 
     programs = {
-      zed-editor.enable = true;
       hyprland = let
         internal = "eDP-1";
         external = "DP-1";
