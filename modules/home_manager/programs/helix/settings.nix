@@ -7,16 +7,20 @@
 in {
   programs.helix.settings.editor = lib.mkIf cfg.enable {
     color-modes = true;
+    completion-timeout = 5;
+    completion-trigger-len = 1;
     end-of-line-diagnostics = "warning";
     indent-guides.render = true;
     inline-diagnostics.cursor-line = "hint";
     lsp.display-progress-messages = true;
     rulers = [80];
     scrolloff = 30;
+
     soft-wrap = {
       enable = true;
       wrap-at-text-width = true;
     };
+
     statusline = {
       left = [
         "mode"
@@ -33,6 +37,7 @@ in {
         "position"
       ];
     };
+
     trim-final-newlines = true;
     trim-trailing-whitespace = true;
   };
