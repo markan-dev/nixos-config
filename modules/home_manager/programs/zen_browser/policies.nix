@@ -123,6 +123,7 @@ in {
                 "media.videocontrols.picture-in-picture.enabled" = false;
                 "media.webspeech.synth.dont_notify_on_error" = true;
                 "network.cookie.cookieBehavior" = 1;
+                "places.history.enabled" = false;
                 "privacy.donottrackheader.enabled" = true;
                 "privacy.firstparty.isolate" = true;
                 "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
