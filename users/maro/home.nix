@@ -110,12 +110,6 @@ in {
             icon = "https://noogle.dev/favicon.png";
             alias = "@ng";
           };
-          NixVim = {
-            template = "https://nix-community.github.io/nixvim/search";
-            params.query = "{searchTerms}";
-            icon = "https://nix-community.github.io/nixvim/search/favicon.ico";
-            alias = "@nv";
-          };
           LibreTranslate = {
             template = "https://libretranslate.com";
             params = {

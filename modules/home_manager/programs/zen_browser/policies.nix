@@ -97,6 +97,7 @@ in {
                 "DuckDuckGo"
                 "Google"
                 "eBay"
+                "Wikipedia (en)"
                 "Perplexity"
               ];
             };
