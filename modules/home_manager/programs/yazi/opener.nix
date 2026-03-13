@@ -60,6 +60,10 @@ in {
           run = "${imageViewer} %s";
           desc = "View";
         };
+        edit_image = {
+          run = "${imageEditor} %s";
+          desc = "Edit";
+        };
         view_document = {
           run = "${documentViewer} %s";
           desc = "View";

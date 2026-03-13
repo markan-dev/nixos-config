@@ -23,7 +23,7 @@ in {
       }
       {
         mime = "image/*";
-        use = ["view_image"];
+        use = ["view_image" "edit_image"];
       }
       {
         mime = "application/pdf";

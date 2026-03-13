@@ -24,7 +24,7 @@ in {
       editor = "${terminal} -e hx";
       fileExplorer = "${terminal} -e yazi";
       gitCli = "${terminal} -e lazygit -p";
-      graphicEditor = "gimp";
+      imageEditor = "gimp";
       imageViewer = "feh -d -.";
       increaseBrightness = "${brightness_utils} change 5";
       increaseVolume = "${audio_utils} change 5";
