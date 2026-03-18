@@ -18,6 +18,7 @@
 
     unfreePackages = [
       "7zz"
+      "uasm"
       "steam"
       "steam-unwrapped"
     ];

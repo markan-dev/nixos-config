@@ -140,12 +140,12 @@ in {
               ["P" "exec" colorPicker]
               ["Q" "killactive"]
               ["R" "exec" reload]
-              ["S" "swapsplit"]
+              ["S" "layoutmsg" "swapsplit"]
               ["T" "exec" terminal]
               ["U" "togglefloating"]
               ["W" "exec" webBrowser]
               ["X" "exec" matrixCli]
-              ["Y" "togglesplit"]
+              ["Y" "layoutmsg" "togglesplit"]
               ["Z" "exec" takeScreenshot]
             ])
           ];

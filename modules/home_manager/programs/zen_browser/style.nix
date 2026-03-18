@@ -24,8 +24,11 @@ in {
         --custom-close: #${base09};
         --custom-stop: #${base08};
         --custom-font: ${global.fontFamily};
-        --zen-main-browser-background: #${base00} !important;
         --zen-primary-color: var(--custom-primary) !important;
+      }
+
+      #zen-browser-background {
+        --zen-main-browser-background: #${base00} !important;
       }
 
       ::selection {

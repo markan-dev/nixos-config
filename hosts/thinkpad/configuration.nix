@@ -10,6 +10,7 @@
 
     unfreePackages = [
       "7zz"
+      "uasm"
     ];
 
     programs = {
