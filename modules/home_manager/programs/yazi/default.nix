@@ -17,6 +17,7 @@ in {
     ./opener.nix
     ./plugin.nix
     ./settings.nix
+    ./theme.nix
   ];
 
   config = lib.mkIf cfg.enable {
