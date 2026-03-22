@@ -35,8 +35,8 @@
       steam.enable = true;
 
       hyprland = let
-        internal = "eDP-1";
-        external = "DP-1";
+        internal = "eDP-2";
+        external = "DP-3";
       in {
         monitors = {
           "" = {
