@@ -19,7 +19,7 @@ in {
       }
       {
         mime = "text/html";
-        use = ["web_browser"];
+        use = ["web_browser" "edit"];
       }
       {
         mime = "image/*";
@@ -27,7 +27,7 @@ in {
       }
       {
         mime = "application/pdf";
-        use = ["view_document"];
+        use = ["view_document" "edit_image"];
       }
       {
         mime = "audio/*";

@@ -67,9 +67,17 @@ in {
           "image_viewer"
           "video_player"
         ];
-        "text/*" = ["editor"];
-        "text/html" = ["web_browser"];
-        "x-scheme-handler/*" = ["web_browser"];
+        "text/*" = [
+          "editor"
+        ];
+        "text/html" = [
+          "editor"
+          "web_browser"
+        ];
+        "x-scheme-handler/*" = [
+          "editor"
+          "web_browser"
+        ];
         "*/*" = ["terminal"];
       };
     };
