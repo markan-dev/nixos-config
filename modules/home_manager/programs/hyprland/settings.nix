@@ -122,6 +122,7 @@ in {
 
         windowrule = [
           "match:class .*, suppress_event maximize"
+          "match:class .*, focus_on_activate on"
         ];
       };
     };
