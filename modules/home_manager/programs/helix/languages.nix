@@ -10,18 +10,18 @@ in {
     {
       name = "rust";
       auto-format = true;
-      language-servers = ["rust-analyzer" "harper-ls"];
+      language-servers = ["rust-analyzer"];
     }
     {
       name = "nix";
       auto-format = true;
       formatter.command = lib.getExe pkgs.alejandra;
-      language-servers = ["nil" "nixd" "harper-ls"];
+      language-servers = ["nil" "nixd"];
     }
     {
       name = "python";
       auto-format = true;
-      language-servers = ["ty" "ruff" "harper-ls"];
+      language-servers = ["ty" "ruff"];
     }
     {
       name = "markdown";
@@ -34,13 +34,12 @@ in {
       language-servers = [
         "yaml-language-server"
         "docker-compose-language-service"
-        "harper-ls"
       ];
     }
     {
       name = "toml";
       auto-format = true;
-      language-servers = ["tombi" "harper-ls"];
+      language-servers = ["tombi"];
     }
     {
       name = "json";
@@ -51,7 +50,6 @@ in {
           except-features = ["format"];
         }
         "biome"
-        "harper-ls"
       ];
     }
     {
@@ -63,13 +61,12 @@ in {
           except-features = ["format"];
         }
         "biome"
-        "harper-ls"
       ];
     }
     {
       name = "cpp";
       auto-format = true;
-      language-servers = ["clangd" "harper-ls"];
+      language-servers = ["clangd"];
     }
     {
       name = "cmake";
@@ -78,13 +75,13 @@ in {
         command = lib.getExe pkgs.gersemi;
         args = ["-"];
       };
-      language-servers = ["neocmakelsp" "harper-ls"];
+      language-servers = ["neocmakelsp"];
     }
     {
       name = "bash";
       auto-format = true;
       formatter.command = lib.getExe pkgs.shfmt;
-      language-servers = ["bash-language-server" "harper-ls"];
+      language-servers = ["bash-language-server"];
     }
     {
       name = "html";
@@ -92,7 +89,6 @@ in {
       language-servers = [
         "superhtml"
         "emmet-language-server"
-        "harper-ls"
       ];
     }
     {
@@ -104,7 +100,6 @@ in {
           except-features = ["format"];
         }
         "biome"
-        "harper-ls"
       ];
     }
     {
@@ -116,7 +111,6 @@ in {
           except-features = ["format"];
         }
         "biome"
-        "harper-ls"
       ];
     }
     {
@@ -129,7 +123,6 @@ in {
         }
         "biome"
         "emmet-language-server"
-        "harper-ls"
       ];
     }
     {
@@ -141,7 +134,6 @@ in {
           except-features = ["format"];
         }
         "biome"
-        "harper-ls"
       ];
     }
     {
@@ -154,7 +146,6 @@ in {
         }
         "biome"
         "emmet-language-server"
-        "harper-ls"
       ];
     }
     {
