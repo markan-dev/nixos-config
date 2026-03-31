@@ -75,7 +75,6 @@ in {
           "web_browser"
         ];
         "x-scheme-handler/*" = [
-          "editor"
           "web_browser"
         ];
         "*/*" = ["terminal"];
