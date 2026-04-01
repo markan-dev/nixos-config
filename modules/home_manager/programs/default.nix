@@ -18,7 +18,7 @@
     ./swaybg.nix
     ./termfilechooser.nix
     ./waybar
-    ./wiremix.nix
+    ./wiremix
     ./wofi
     ./yazi
     ./zed_editor

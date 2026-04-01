@@ -11,11 +11,9 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = with pkgs; [wiremix];
-    xdg.configFile."wiremix/wiremix.toml".text = ''
-      max_volume_percent = 100
-      enforce_max_volume = true
-      tab = "output"
-    '';
+    home.packages = with pkgs; [
+      wiremix
+    ];
+    xdg.configFile."wiremix/wiremix.toml".source = ./wiremix.toml;
   };
 }
