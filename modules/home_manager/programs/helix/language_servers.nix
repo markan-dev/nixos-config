@@ -43,6 +43,12 @@ in {
         diagnosticSeverity = "warning";
       };
     };
+    scls = {
+      command = lib.getExe pkgs.simple-completion-language-server;
+      config = {
+        feature_snippets = true;
+      };
+    };
     rust-analyzer = {
       config = {
         check.command = "clippy";

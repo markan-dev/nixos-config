@@ -19,5 +19,7 @@ in {
 
   config = lib.mkIf cfg.enable {
     programs.helix.enable = true;
+    xdg.configFile."helix/snippets".source = ./snippets;
+    xdg.configFile."helix/external-snippets.toml".source = ./external-snippets.toml;
   };
 }

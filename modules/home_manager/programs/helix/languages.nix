@@ -10,13 +10,13 @@ in {
     {
       name = "rust";
       auto-format = true;
-      language-servers = ["rust-analyzer"];
+      language-servers = ["scls" "rust-analyzer" "emmet-language-server"];
     }
     {
       name = "nix";
       auto-format = true;
       formatter.command = lib.getExe pkgs.alejandra;
-      language-servers = ["nil" "nixd"];
+      language-servers = ["scls" "nil" "nixd"];
     }
     {
       name = "python";
