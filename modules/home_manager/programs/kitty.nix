@@ -6,6 +6,19 @@
 with builtins; let
   cfg = config.custom.programs.kitty;
   global = config.custom.global;
+
+  mkKeyBindings = binds:
+    binds
+    |> map ({
+      keys,
+      action,
+    }: {
+      name = lib.concatStringsSep "+" keys;
+      value = action;
+    })
+    |> listToAttrs;
+
+  mkTabBindings = tabIds: binds: tabIds |> map toString |> map binds;
 in {
   options.custom.programs.kitty = {
     enable = lib.mkEnableOption "kitty";
@@ -49,13 +62,18 @@ in {
         placement_strategy = "top";
         window_padding_width = 6;
       };
-      keybindings =
-        lib.range 1 9
-        |> map (i: {
-          name = "alt+${toString i}";
-          value = "goto_tab ${toString i}";
-        })
-        |> listToAttrs;
+      keybindings = mkKeyBindings (lib.concatLists [
+        [
+          {
+            keys = ["ctrl" "shift" "t"];
+            action = "new_tab_with_cwd";
+          }
+        ]
+        (mkTabBindings (lib.range 1 9) (i: {
+          keys = ["alt" i];
+          action = "goto_tab ${i}";
+        }))
+      ]);
     };
   };
 }
