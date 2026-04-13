@@ -82,8 +82,9 @@ in {
         };
       };
     };
-    tombi = {
-      command = lib.getExe pkgs.tombi;
+    taplo = {
+      command = lib.getExe pkgs.taplo;
+      args = ["lsp" "stdio"];
     };
     vscode-css-languageserver = {
       command = lib.getExe pkgs.vscode-css-languageserver;

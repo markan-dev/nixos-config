@@ -39,7 +39,7 @@ in {
     {
       name = "toml";
       auto-format = true;
-      language-servers = ["tombi"];
+      language-servers = ["taplo"];
     }
     {
       name = "json";
