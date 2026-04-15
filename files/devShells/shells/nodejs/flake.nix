@@ -18,9 +18,6 @@
           ];
 
           shellHook = ''
-            if [ ! -d ".git" ]; then
-                git init
-            fi
             npm i
           '';
         };

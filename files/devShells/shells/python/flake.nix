@@ -19,9 +19,6 @@
           ];
 
           shellHook = ''
-            if [ ! -d ".git" ]; then
-                git init
-            fi
             uv sync
             source .venv/bin/activate
           '';

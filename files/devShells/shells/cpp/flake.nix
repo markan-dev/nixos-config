@@ -21,12 +21,6 @@
             llvmPackages_latest.libllvm
             llvmPackages_latest.lldb
           ];
-
-          shellHook = ''
-            if [ ! -d ".git" ]; then
-              git init
-            fi
-          '';
         };
       }
     );

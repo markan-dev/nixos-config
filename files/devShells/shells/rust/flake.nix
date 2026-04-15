@@ -25,12 +25,6 @@
           buildInputs = [
             toolchain
           ];
-
-          shellHook = ''
-            if [ ! -d ".git" ]; then
-              git init
-            fi
-          '';
         };
       }
     );
