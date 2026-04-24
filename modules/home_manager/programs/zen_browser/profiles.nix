@@ -6,7 +6,7 @@
   cfg = config.custom.programs.zen-browser;
 in {
   config = lib.mkIf cfg.enable {
-    home.file.".zen/profiles.ini".text = ''
+    xdg.configFile."zen/profiles.ini".text = ''
       [General]
       StartWithLastProfile=1
       Version=2

@@ -6,7 +6,7 @@
   cfg = config.custom.programs.zen-browser;
 in {
   config = lib.mkIf cfg.enable {
-    home.file.".zen/${cfg.profileName}/user.js".text = let
+    xdg.configFile."zen/${cfg.profileName}/user.js".text = let
       stringify = with builtins;
         c:
           if isBool c

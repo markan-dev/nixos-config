@@ -7,7 +7,7 @@
   global = config.custom.global;
 in {
   config = lib.mkIf cfg.enable {
-    home.file.".zen/${cfg.profileName}/chrome/userChrome.css".text = with config.colorScheme.palette; ''
+    xdg.configFile."zen/${cfg.profileName}/chrome/userChrome.css".text = with config.colorScheme.palette; ''
       :root {
         --custom-bg1: #${base00};
         --custom-bg2: #${base01};
