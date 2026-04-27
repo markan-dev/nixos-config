@@ -22,11 +22,9 @@ in {
     };
 
     binds = {
-      enable = lib.mkEnableOption "hyprlandBinds";
+      enable = lib.mkEnableOption "hyprland-binds";
       mainMod = lib.mkOption {default = "SUPER";};
       resizeWindowStep = lib.mkOption {default = 50;};
-      zoomStep = lib.mkOption {default = 1;};
-      vimMode = lib.mkOption {default = false;};
     };
   };
 

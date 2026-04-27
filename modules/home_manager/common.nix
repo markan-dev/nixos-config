@@ -16,8 +16,10 @@ in {
       dua
       gimp3-with-plugins
       impala
+      libreoffice-fresh
       pulseaudio
       tldr
+      vlc
       wl-clip-persist
     ];
 

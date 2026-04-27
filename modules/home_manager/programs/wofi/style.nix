@@ -20,10 +20,11 @@ in {
       }
 
       #input {
-        border: 2px solid #${base0D};
-        background-color: #${base00};
-        border-radius: 4px;
+        border: none;
+        border-bottom: 1px solid #${base04};
         padding: 5px 10px;
+        border-radius: 0;
+        background: none;
         box-shadow: none;
       }
 

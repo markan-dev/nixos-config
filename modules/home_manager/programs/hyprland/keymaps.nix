@@ -5,20 +5,12 @@
 }: let
   cfg = config.custom.programs.hyprland.binds;
   global = config.custom.global;
-  directionKeys =
-    if cfg.vimMode
-    then {
-      down = "J";
-      left = "H";
-      right = "L";
-      up = "K";
-    }
-    else {
-      down = "down";
-      left = "left";
-      right = "right";
-      up = "up";
-    };
+  directionKeys = {
+    down = "J";
+    left = "H";
+    right = "L";
+    up = "K";
+  };
 in {
   config = with global.cmd;
     lib.mkIf cfg.enable {

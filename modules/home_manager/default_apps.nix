@@ -25,6 +25,7 @@ in {
         "file_explorer" = fileExplorer;
         "git_cli" = gitCli;
         "image_viewer" = imageViewer;
+        "image_editor" = imageEditor;
         "terminal" = terminal;
         "video_player" = videoPlayer;
         "web_browser" = webBrowser;
@@ -54,6 +55,7 @@ in {
         ];
         "image/*" = [
           "image_viewer"
+          "image_editor"
           "web_browser"
         ];
         "video/*" = [

@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{
   imports = [
     ./hardware-configuration.nix
   ];
@@ -6,10 +6,6 @@
   environment.loginShellInit = ''
     rfkill unblock bluetooth
   '';
-
-  environment.systemPackages = with pkgs; [
-    prismlauncher
-  ];
 
   custom = {
     common.enable = true;

@@ -9,9 +9,7 @@ in {
   colorScheme = inputs.nix-colors.colorSchemes.onedark;
 
   home.packages = with pkgs; [
-    libreoffice-fresh
     nerd-fonts.jetbrains-mono
-    vlc
   ];
 
   custom = {
@@ -19,7 +17,7 @@ in {
 
     global = let
       flakeDir = "${config.home.homeDirectory}/nixos-config";
-    in rec {
+    in {
       inherit flakeDir;
       fontFamily = "JetBrainsMono Nerd Font";
       wallpaperPath = "${flakeDir}/files/wallpapers/custom.png";
@@ -34,18 +32,13 @@ in {
 
     programs = {
       hyprland = {
-        binds = {
-          enable = true;
-          vimMode = true;
-        };
-
+        binds.enable = true;
         autostartApps = with cfg.cmd; {
           "1" = editor;
           "2" = webBrowser;
           "3" = terminal;
           "4" = matrixCli;
         };
-
         input = {
           layout = "pl";
           options = "caps:escape";
@@ -62,12 +55,10 @@ in {
       zen-browser = {
         clearCookies = true;
         defaultSearchEngine = "Startpage";
-
         dns = {
           enable = true;
           provider = "https://firefox.dns.nextdns.io/";
         };
-
         extensions = {
           "78272b6fa58f4a1abaac99321d503a20@proton.me" = {
             urlId = "proton-pass";
@@ -90,7 +81,6 @@ in {
             privateMode = true;
           };
         };
-
         searchEngines = {
           Startpage = {
             template = "https://startpage.com/search";
