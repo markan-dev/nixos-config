@@ -7,7 +7,7 @@ if [ "$host_name" ] && [ "$partition" ]; then
 	sudo mount -o remount,size=20G,noatime /nix/.rw-store
 	sudo nix --experimental-features 'nix-command flakes' \
 		run 'github:nix-community/disko/latest#disko-install' \
-		-- --option experimental-features 'flakes pipe-operators' \
+		-- --option extra-experimental-features 'flakes pipe-operators' \
 		--flake "git+https://codeberg.org/markan/nixos-config#$host_name" \
 		--disk main "$partition"
 else
