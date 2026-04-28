@@ -3,7 +3,9 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nix-colors.url = "github:misterio77/nix-colors";
+    flake-parts.url = "github:hercules-ci/flake-parts";
+    import-tree.url = "github:vic/import-tree";
+    wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -19,33 +21,10 @@
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    nixvim = {
-      url = "github:nix-community/nixvim";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = {nixpkgs, ...} @ inputs:
-    with builtins; let
-      mkSystem = name: {
-        inherit name;
-        value = nixpkgs.lib.nixosSystem {
-          specialArgs = {inherit inputs;};
-          modules = [
-            ./modules/nixos
-            ./hosts/${name}/configuration.nix
-            {custom.hostName = name;}
-          ];
-        };
-      };
-    in {
-      nixosConfigurations =
-        ./hosts
-        |> readDir
-        |> nixpkgs.lib.filterAttrs (_: type: type == "directory")
-        |> attrNames
-        |> map mkSystem
-        |> listToAttrs;
-    };
+  outputs = inputs:
+    inputs.flake-parts.lib.mkFlake
+    {inherit inputs;}
+    (inputs.import-tree ./modules);
 }
