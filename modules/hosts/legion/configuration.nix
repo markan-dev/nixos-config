@@ -5,18 +5,17 @@
 }: {
   flake.nixosModules.legionHost = {
     imports = [
-      self.nixosModules.legionHardware
-
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.legion
-
-      self.nixosModules.common-features
+      self.nixosModules.legionHardware
+      self.nixosModules.host
 
       self.nixosModules.maroUser
 
+      self.nixosModules.common-features
+      self.nixosModules.docker
       self.nixosModules.home-manager
       self.nixosModules.niri
-      self.nixosModules.docker
       self.nixosModules.obs-studio
       self.nixosModules.steam
       self.nixosModules.vial
@@ -25,12 +24,13 @@
     ];
 
     config = {
-      environment.loginShellInit = ''
-        rfkill unblock bluetooth
-      '';
-
       time.timeZone = "Europe/Warsaw";
       networking.hostName = "legion";
+
+      services = {
+        gnome.gnome-keyring.enable = true;
+        udisks2.enable = true;
+      };
 
       prefs = {
         unfreePackages = [

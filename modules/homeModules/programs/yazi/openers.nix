@@ -1,9 +1,11 @@
-{
+{self, ...}: {
   flake.homeModules.yazi = {
     lib,
+    pkgs,
     config,
     ...
   }: let
+    pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
     mkOpeners = builtins.mapAttrs (
       _: {
         run,
@@ -19,39 +21,44 @@
   in {
     options.prefs = {
       yazi.openers = {
-        gitCli = lib.mkOption {};
-        createZip = lib.mkOption {};
-        videoPlayer = lib.mkOption {};
         audioPlayer = lib.mkOption {};
-        imageViewer = lib.mkOption {};
-        imageEditor = lib.mkOption {};
         documentViewer = lib.mkOption {};
+        editor = lib.mkOption {};
+        gitCli = lib.mkOption {};
+        imageEditor = lib.mkOption {};
+        imageViewer = lib.mkOption {};
+        terminal = lib.mkOption {};
+        terminalEditor = lib.mkOption {};
+        videoPlayer = lib.mkOption {};
         webBrowser = lib.mkOption {};
       };
     };
 
-    config = with config.prefs.yazi.openers; {
+    config = let
+      openers = config.prefs.yazi.openers;
+      create-zip = lib.getExe pkgs'.create-zip;
+    in {
       programs.yazi.settings.opener = (
         mkOpeners {
           edit = {
-            run = "$EDITOR %s";
+            run = "${openers.editor} %s";
             desc = "Edit";
           };
           blocking_edit = {
-            run = "$EDITOR %s";
+            run = "${openers.terminalEditor} %s";
             block = true;
             orphan = false;
           };
           terminal = {
-            run = "$TERMINAL -e %s";
+            run = "${openers.terminal} -e %s";
             desc = "Terminal";
           };
           git_cli = {
-            run = "${gitCli} %s";
+            run = "${openers.gitCli} %s";
             desc = "Git CLI";
           };
           create_zip = {
-            run = "$TERMINAL -e ${createZip} %s1";
+            run = "${openers.terminal} -e ${create-zip} %s";
             desc = "Create ZIP";
           };
           extract = {
@@ -59,35 +66,35 @@
             desc = "Extract here";
           };
           select_app = {
-            run = "xdg-open %s";
+            run = "${lib.getExe pkgs'.handlr-regex} %s";
             desc = "Select app";
           };
           play_video = {
-            run = "${videoPlayer} %s";
+            run = "${openers.videoPlayer} %s";
             desc = "Play";
           };
           play_audio = {
-            run = "${audioPlayer} %s";
+            run = "${openers.audioPlayer} %s";
             desc = "Play";
           };
           view_image = {
-            run = "${imageViewer} %s";
+            run = "${openers.imageViewer} %s";
             desc = "View";
           };
           edit_image = {
-            run = "${imageEditor} %s";
+            run = "${openers.imageEditor} %s";
             desc = "Edit";
           };
           view_document = {
-            run = "${documentViewer} %s";
+            run = "${openers.documentViewer} %s";
             desc = "View";
           };
           web_browser = {
-            run = "${webBrowser} %s";
+            run = "${openers.webBrowser} %s";
             desc = "Browser";
           };
           reveal = {
-            run = ''$TERMINAL -d "$(dirname "%s1")"'';
+            run = ''${openers.terminal} -d "$(dirname "%s1")"'';
             desc = "Reveal";
           };
         }

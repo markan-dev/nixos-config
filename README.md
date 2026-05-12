@@ -4,7 +4,6 @@
 
 - [NixOS Config](#nixos-config)
   - [Overview](#overview)
-    - [Important Directories](#important-directories)
     - [Installation](#installation)
   - [License](#license)
 <!--toc:end-->
@@ -15,16 +14,6 @@
 with modules.
 
 ![showcase](./example/showcase.gif)
-
-### Important Directories
-
-- [Host-specific modules](./hosts)
-- [Common host modules](./modules/nixos/common.nix)
-- [User-specific modules](./users)
-- [Common user modules](./modules/home_manager/common.nix)
-- [Default apps](./modules/home_manager/global/cmd.nix)
-- [Keybinds](./modules/home_manager/programs/hyprland/keymaps.nix)
-- [Utility scripts](./modules/home_manager/global/scripts.nix)
 
 ### Installation
 
@@ -41,10 +30,13 @@ sudo dd if=<path_to_nix_iso> of=<path_to_usb_drive> status=progress
 Boot it and run:
 
 ```bash
-sh -c 'bash <(curl -s https://codeberg.org/markan/nixos-config/raw/branch/main/files/installation/install.sh) <hostname> <partition>'
+sh -c 'bash <(curl -s
+https://codeberg.org/markan/nixos-config/raw/branch/main/install.sh) <hostname>
+<partition>'
 ```
 
-> **Note** Replace `<hostname>` and `<partition>` with your preferred values. See available [hosts](hosts).
+> **Note** Replace `<hostname>` and `<partition>` with your preferred values.
+> See available [hosts](modules/hosts).
 
 Reboot the system after installation:
 
@@ -62,9 +54,6 @@ Open a **terminal** (`SUPER + 3`), and set your password:
 ```bash
 passwd
 ```
-
-Open **Element Desktop** (`SUPER + 4`), log in, then go to:
-**Settings > Appearance > Theme** and set it to `custom-theme`.
 
 Generate an **SSH key**:
 

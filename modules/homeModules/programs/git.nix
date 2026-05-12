@@ -5,8 +5,8 @@
     ...
   }: {
     options.prefs = {
-      git = {
-        username = lib.mkOption {};
+      git.user = {
+        name = lib.mkOption {};
         email = lib.mkOption {};
       };
     };
@@ -16,10 +16,9 @@
         enable = true;
 
         settings = {
-          core.editor = "$EDITOR";
           pull.rebase = false;
-          init.defaultBranch = "master";
-          user = config.prefs.git;
+          init.defaultBranch = "main";
+          user = config.prefs.git.user;
         };
       };
     };

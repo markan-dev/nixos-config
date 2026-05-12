@@ -3,11 +3,7 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.home-manager = {
-    config,
-    lib,
-    ...
-  }: {
+  flake.nixosModules.home-manager = {lib, ...}: {
     options.prefs = {
       home-manager.commonModules = lib.mkOption {default = [];};
     };
@@ -16,15 +12,13 @@
       inputs.home-manager.nixosModules.default
     ];
 
-    config = let
-      mkUser = userMod: {
-        imports = [userMod] ++ config.prefs.home-manager.commonModules;
-      };
-    in {
+    config = {
       home-manager = {
         useUserPackages = true;
         useGlobalPkgs = true;
-        users.maro = mkUser self.homeModules.maroUser;
+        users = {
+          maro = self.homeModules.maroUser;
+        };
       };
     };
   };

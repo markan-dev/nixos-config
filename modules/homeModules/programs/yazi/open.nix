@@ -3,10 +3,7 @@
     mkOpenRules = default_rules:
       map (
         {use, ...} @ rule:
-          rule
-          // {
-            use = use ++ default_rules;
-          }
+          rule // {use = use ++ default_rules;}
       );
   in {
     programs.yazi.settings.open = {

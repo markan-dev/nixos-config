@@ -10,85 +10,140 @@
     ...
   }: {
     imports = [
+      inputs.nix-colors.homeManagerModules.default
       self.homeModules.common-features
-
       self.homeModules.direnv
+      self.homeModules.element-desktop
       self.homeModules.fastfetch
       self.homeModules.fish
+      self.homeModules.fuzzel
       self.homeModules.git
       self.homeModules.helix
+      self.homeModules.hyprlock
       self.homeModules.kitty
       self.homeModules.lazygit
+      self.homeModules.mako
+      self.homeModules.sunsetr
+      self.homeModules.udiskie
+      self.homeModules.waybar
+      self.homeModules.wiremix
       self.homeModules.yazi
-      self.homeModules.yazi-filechooser
       self.homeModules.zen-browser
     ];
 
     config = let
       system = pkgs.stdenv.hostPlatform.system;
       pkgs' = self.packages.${system};
+
+      fontFamily = "JetBrainsMono Nerd Font";
+      flakeDir = "${config.home.homeDirectory}/nixos-config";
+      userDirs = [
+        "School"
+        "Work"
+      ];
+
+      audioController = "${terminal} -e ${lib.getExe pkgs.wiremix}";
+      audioPlayer = "${terminal} -e ${lib.getExe pkgs.mpv}";
+      bluetoothCli = "${terminal} -e ${lib.getExe pkgs.bluetui}";
+      documentViewer = lib.getExe pkgs.zathura;
+      editor = "${terminal} -e ${terminalEditor}";
+      fileExplorer = "${terminal} -e ${lib.getExe pkgs.yazi}";
+      gitCli = "${terminal} -e ${lib.getExe pkgs.lazygit}";
+      imageEditor = lib.getExe pkgs.krita;
+      imageViewer = "${lib.getExe pkgs.feh} -d -.";
+      networkManager = "${terminal} -e ${lib.getExe pkgs.impala}";
+      terminal = lib.getExe pkgs.kitty;
+      terminalEditor = lib.getExe pkgs'.helix;
+      videoPlayer = lib.getExe pkgs.mpv;
+      webBrowser = lib.getExe pkgs'.zen-browser;
     in {
       home.packages = with pkgs; [
         pkgs'.libqalculate
-        pkgs'.wiremix
-        pkgs'.feh
-        nerd-fonts.jetbrains-mono
         bluetui
-        fd
-        ripgrep
-        croc
         dua
-        gimp3-with-plugins
         impala
-        bottom
-        element-desktop
-        mpv
-        zathura
-        zoxide
+        krita
         libreoffice-fresh
-        pulseaudio
-        tldr
+        simple-scan
         vlc
       ];
 
-      prefs = let
-        fontFamily = "JetBrainsMono Nerd Font";
-        flakeDir = "${config.home.homeDirectory}/nixos-config";
-        userDirs = [
-          "School"
-          "Work"
-        ];
+      programs = {
+        bottom.enable = true;
+        feh.enable = true;
+        mpv.enable = true;
+        zathura.enable = true;
+        zoxide.enable = true;
+      };
 
-        audioPlayer = "${terminal} -e ${lib.getExe pkgs.mpv}";
-        createZip = "${terminal} -e ${lib.getExe pkgs'.create-zip}";
-        documentViewer = lib.getExe pkgs.zathura;
-        editor = "${terminal} -e ${lib.getExe pkgs.helix}";
-        fileExplorer = "${terminal} -e ${lib.getExe pkgs.yazi}";
-        gitCli = "${terminal} -e ${lib.getExe pkgs.lazygit}";
-        imageEditor = lib.getExe pkgs.gimp3-with-plugins;
-        imageViewer = lib.getExe pkgs'.feh;
-        terminal = lib.getExe pkgs.kitty;
-        videoPlayer = lib.getExe pkgs.mpv;
-        webBrowser = lib.getExe inputs.zen-browser.packages.${system}.default;
-      in {
-        inherit flakeDir;
+      services = {
+        polkit-gnome.enable = true;
+        ssh-agent.enable = true;
+      };
 
+      colorScheme = inputs.nix-colors.colorSchemes.onedark;
+
+      home.shellAliases = {
+        nud = "${lib.getExe pkgs'.nixos-update} ${flakeDir}";
+        nrb = "${lib.getExe pkgs'.nixos-rebuild} ${flakeDir}";
+        ncg = "${lib.getExe pkgs'.nix-collect-garbage}";
+        nds = "${lib.getExe pkgs'.new-dev-shell} ${flakeDir}";
+      };
+
+      prefs = {
         user = {
+          inherit
+            fontFamily
+            terminal
+            terminalEditor
+            ;
           username = "maro";
           dirs = userDirs;
-          inherit fontFamily editor terminal;
+          wallpaper = ./wallpaper.png;
         };
 
-        kitty = {
-          inherit fontFamily;
+        defaultApps = {
+          inherit
+            audioPlayer
+            documentViewer
+            editor
+            fileExplorer
+            gitCli
+            imageEditor
+            imageViewer
+            terminal
+            videoPlayer
+            webBrowser
+            ;
         };
 
-        git = {
-          username = "markan";
+        pointer-cursor = {
+          name = "Bibata-Modern-Ice";
+          package = pkgs.bibata-cursors;
+        };
+
+        git.user = {
+          name = "markan";
           email = "marek.kandulski@proton.me";
         };
 
-        direnv.whitelist = userDirs ++ [config.prefs.flakeDir];
+        direnv.whitelist = userDirs;
+
+        element-desktop = {inherit fontFamily;};
+        fuzzel = {inherit fontFamily;};
+        hyprlock = {inherit fontFamily;};
+        kitty = {inherit fontFamily;};
+        mako = {inherit fontFamily;};
+        zen-browser = {inherit fontFamily;};
+
+        waybar = {
+          inherit
+            audioController
+            bluetoothCli
+            fontFamily
+            networkManager
+            ;
+        };
 
         yazi = {
           goToBinds = {
@@ -106,91 +161,15 @@
             inherit
               audioPlayer
               documentViewer
+              editor
               gitCli
               imageEditor
               imageViewer
+              terminal
+              terminalEditor
               videoPlayer
               webBrowser
-              createZip
               ;
-          };
-        };
-
-        defaultApps = {
-          inherit
-            audioPlayer
-            documentViewer
-            editor
-            fileExplorer
-            gitCli
-            imageEditor
-            imageViewer
-            terminal
-            videoPlayer
-            webBrowser
-            ;
-        };
-        zen-browser = {
-          defaultSearchEngine = "Startpage";
-
-          searchEngines = {
-            Startpage = {
-              template = "https://startpage.com/search";
-              params.q = "{searchTerms}";
-              icon = "https://www.startpage.com/favicon.ico";
-              alias = "@sp";
-            };
-            MyNixOS = {
-              template = "https://mynixos.com/search";
-              params.q = "{searchTerms}";
-              icon = "https://mynixos.com/favicon.ico";
-              alias = "@mn";
-            };
-            Noogle = {
-              template = "https://noogle.dev/q";
-              params.term = "{searchTerms}";
-              icon = "https://noogle.dev/favicon.png";
-              alias = "@ng";
-            };
-            LibreTranslate = {
-              template = "https://libretranslate.com";
-              params = {
-                source = "pl";
-                target = "en";
-                q = "{searchTerms}";
-              };
-              icon = "https://libretranslate.com/static/favicon.ico";
-              alias = "@lt";
-            };
-            NerdFonts = {
-              template = "https://www.nerdfonts.com/cheat-sheet";
-              params.q = "{searchTerms}";
-              icon = "https://www.nerdfonts.com/assets/img/favicon.ico";
-              alias = "@nf";
-            };
-          };
-
-          extensions = {
-            "78272b6fa58f4a1abaac99321d503a20@proton.me" = {
-              urlId = "proton-pass";
-              pin = true;
-              privateMode = true;
-            };
-            "uBlock0@raymondhill.net" = {
-              urlId = "ublock-origin";
-              pin = true;
-              privateMode = true;
-            };
-            "jid1-MnnxcxisBPnSXQ@jetpack" = {
-              urlId = "privacy-badger17";
-              pin = true;
-              privateMode = true;
-            };
-            "CanvasBlocker@kkapsner.de" = {
-              urlId = "canvasblocker";
-              pin = true;
-              privateMode = true;
-            };
           };
         };
       };

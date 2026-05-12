@@ -1,17 +1,29 @@
 {self, ...}: {
-  flake.nixosModules.niri = {pkgs, ...}: {
-    programs = {
-      niri = {
-        enable = true;
-        package = self.packages.${pkgs.stdenv.hostPlatform.system}.niri;
-      };
-      uwsm.enable = true;
+  flake.nixosModules.niri = {
+    lib,
+    pkgs,
+    ...
+  }: let
+    pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
+  in {
+    programs.niri = {
+      enable = true;
+      package = pkgs'.niri;
+      useNautilus = false;
     };
 
-    environment.loginShellInit = ''
-      if uwsm check may-start
-        exec uwsm start niri-session
-      end
-    '';
+    environment.sessionVariables = {
+      NIXOS_OZONE_WL = 1;
+    };
+
+    services.greetd = {
+      enable = true;
+      settings = {
+        default_session = {
+          command = "${lib.getExe pkgs.tuigreet} -t -r -c niri-session";
+          user = "greeter";
+        };
+      };
+    };
   };
 }

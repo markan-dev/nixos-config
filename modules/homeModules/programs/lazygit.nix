@@ -1,17 +1,33 @@
 {
   flake.homeModules.lazygit = {
+    lib,
+    pkgs,
+    ...
+  }: {
     programs.lazygit = {
       enable = true;
 
       settings = {
-        git.autoFetch = false;
+        disableStartupPopups = true;
+        notARepository = "quit";
+        promptToReturnFromSubprocess = false;
 
-        os = {
-          edit = "$EDITOR -- {{filename}}";
-          editAtLine = "$EDITOR -- {{filename}}:{{line}}";
-          editAtLineAndWait = "$EDITOR -- {{filename}}:{{line}}";
-          openDirInEditor = "$EDITOR -- {{dir}}";
-          editInTerminal = true;
+        gui = {
+          skipAmendWarning = true;
+          skipDiscardChangeWarning = true;
+          skipStashWarning = true;
+          skipNoStagedFilesWarning = true;
+          skipRewordInEditorWarning = true;
+          skipSwitchWorktreeOnCheckoutWarning = true;
+          showRandomTip = false;
+          showCommandLog = false;
+        };
+
+        git = {
+          autoFetch = false;
+          pagers = [
+            {pager = "${lib.getExe pkgs.delta} --paging=never";}
+          ];
         };
       };
     };

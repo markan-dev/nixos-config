@@ -1,5 +1,7 @@
-{
-  flake.homeModules.helix = {
+{self, ...}: {
+  flake.homeModules.helix = {pkgs, ...}: let
+    pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
+  in {
     xdg.configFile = {
       "helix/snippets".source = ./snippets;
       "helix/external-snippets.toml".source = ./external-snippets.toml;
@@ -7,6 +9,7 @@
 
     programs.helix = {
       enable = true;
+      package = pkgs'.helix;
 
       settings = {
         theme = "onedark";
