@@ -13,6 +13,7 @@
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
       fontFamily = config.prefs.element-desktop.fontFamily;
     in {
+      services.gnome-keyring.enable = true;
       programs.element-desktop = {
         enable = true;
         package = pkgs'.element-desktop;

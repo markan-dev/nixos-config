@@ -10,6 +10,7 @@
 
     config = {
       security.polkit.enable = true;
+      services.udisks2.enable = true;
 
       nixpkgs.config.allowUnfreePredicate = pkg:
         builtins.elem (lib.getName pkg) config.prefs.unfreePackages;

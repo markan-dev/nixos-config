@@ -22,11 +22,6 @@
       time.timeZone = "Europe/Warsaw";
       networking.hostName = "thinkpad";
 
-      services = {
-        gnome.gnome-keyring.enable = true;
-        udisks2.enable = true;
-      };
-
       prefs = {
         unfreePackages = [
           "7zz"

@@ -27,21 +27,12 @@
       time.timeZone = "Europe/Warsaw";
       networking.hostName = "legion";
 
-      services = {
-        gnome.gnome-keyring.enable = true;
-        udisks2.enable = true;
-      };
-
       prefs = {
         unfreePackages = [
           "7zz"
           "uasm"
           "steam"
           "steam-unwrapped"
-        ];
-
-        home-manager.commonModules = [
-          self.homeModules.steam-patched
         ];
 
         # nvidia = {
