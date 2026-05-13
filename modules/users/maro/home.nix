@@ -136,6 +136,8 @@
         mako = {inherit fontFamily;};
         zen-browser = {inherit fontFamily;};
 
+        lazygit = {inherit terminalEditor;};
+
         waybar = {
           inherit
             audioController
