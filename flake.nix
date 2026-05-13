@@ -1,11 +1,6 @@
 {
   description = "Markan's NixOS config";
 
-  nixConfig = {
-    max-jobs = 24;
-    cores = 0;
-  };
-
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";

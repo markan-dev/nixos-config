@@ -63,25 +63,33 @@
       videoPlayer = lib.getExe pkgs.mpv;
       webBrowser = lib.getExe pkgs'.zen-browser;
     in {
-      home.packages = with pkgs; [
-        pkgs'.libqalculate
-        bluetui
-        dua
-        impala
-        krita
-        libreoffice-fresh
-        nh
-        parted
-        simple-scan
-        vlc
-      ];
-
       colorScheme = inputs.nix-colors.colorSchemes.onedark;
+
+      home = {
+        packages = with pkgs; [
+          pkgs'.libqalculate
+          bluetui
+          dua
+          impala
+          krita
+          libreoffice-fresh
+          nh
+          parted
+          simple-scan
+          vlc
+        ];
+
+        shellAliases = {
+          nfu = "sudo nix flake update --flake ${flakeDir}";
+          nos = "${lib.getExe pkgs.nh} os switch ${flakeDir} -j 24";
+          nca = "${lib.getExe pkgs.nh} clean all";
+          ids = "${lib.getExe pkgs'.init-dev-shell} ${flakeDir}";
+        };
+      };
 
       prefs = {
         user = {
           inherit
-            flakeDir
             fontFamily
             terminal
             terminalEditor

@@ -1,14 +1,12 @@
-{self, ...}: {
+{
   flake.homeModules.user = {
     config,
     lib,
-    pkgs,
     ...
   }: {
     options.prefs = {
       user = {
         dirs = lib.mkOption {default = [];};
-        flakeDir = lib.mkOption {};
         fontFamily = lib.mkOption {};
         terminal = lib.mkOption {};
         terminalEditor = lib.mkOption {};
@@ -18,7 +16,6 @@
     };
 
     config = let
-      pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
       cfg = config.prefs.user;
       homeDirectory = "/home/${cfg.username}";
 
@@ -33,15 +30,9 @@
           mkUserDirs cfg.dirs
         );
 
-        shellAliases = {
-          nfu = "sudo nix flake update --flake ${cfg.flakeDir}";
-          nos = "${lib.getExe pkgs.nh} os switch ${cfg.flakeDir} --accept-flake-config";
-          nca = "${lib.getExe pkgs.nh} clean all";
-          ids = "${lib.getExe pkgs'.init-dev-shell} ${cfg.flakeDir}";
-        };
-
         sessionVariables = {
           EDITOR = cfg.terminalEditor;
+          NIX_BUILD_CORES = 0;
           TERMINAL = cfg.terminal;
           VISUAL = cfg.terminalEditor;
           WALLPAPER = "${homeDirectory}/.config/wallpaper.png";
