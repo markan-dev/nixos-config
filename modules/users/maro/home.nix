@@ -48,7 +48,7 @@
       documentViewer = lib.getExe pkgs.zathura;
       editor = "${terminal} -e ${terminalEditor}";
       fileExplorer = "${terminal} -e ${lib.getExe pkgs.yazi}";
-      gitCli = "${terminal} -e ${lib.getExe pkgs.lazygit}";
+      gitCli = "${terminal} -e ${lib.getExe pkgs.lazygit} -p";
       imageEditor = lib.getExe pkgs.krita;
       imageViewer = "${lib.getExe pkgs.feh} -d -.";
       networkManager = "${terminal} -e ${lib.getExe pkgs.impala}";
