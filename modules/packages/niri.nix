@@ -112,12 +112,6 @@
             ];
             place-within-backdrop = true;
           }
-          {
-            matches = [
-              {namespace = "notifications";}
-            ];
-            block-out-from = "screen-capture";
-          }
         ];
 
         recent-windows = {
