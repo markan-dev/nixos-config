@@ -14,6 +14,8 @@
       programs.hyprlock = {
         enable = true;
         settings = with config.colorScheme.palette; {
+          animations.enabled = false;
+
           background = {
             path = "$WALLPAPER";
             blur_passes = 3;

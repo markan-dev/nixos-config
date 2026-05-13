@@ -207,6 +207,8 @@
           "3" = externalScreen;
         };
 
+        animations.off = {};
+
         binds = let
           terminal = lib.getExe pkgs.kitty;
         in
