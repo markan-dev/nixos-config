@@ -274,6 +274,7 @@
               "WheelScrollUp".focus-column-left = {};
 
               "Print".screenshot = _: {props.show-pointer = false;};
+
               "Escape".spawn = [
                 (lib.getExe' pkgs.mako "makoctl")
                 "dismiss"
@@ -300,7 +301,7 @@
               "P".spawn = [terminal "-e" (lib.getExe pkgs.bottom) "-e"];
               "Q".close-window = {};
               "R".switch-preset-column-width = {};
-              "S".spawn = [terminal "-e" (lib.getExe pkgs.fastfetch)];
+              "S".spawn = [terminal "--hold" "-e" (lib.getExe pkgs.fastfetch)];
               "T".spawn = terminal;
               "U".toggle-window-floating = {};
               "V".switch-focus-between-floating-and-tiling = {};
@@ -309,7 +310,10 @@
               "Y".center-column = {};
             })
             {
-              "Print".screenshot-screen = _: {props.show-pointer = false;};
+              "Print" = {
+                props.repeat = false;
+                content.screenshot-screen = _: {props.show-pointer = false;};
+              };
             }
           ];
       };
