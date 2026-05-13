@@ -1,5 +1,10 @@
 {
-  description = "nixos-config";
+  description = "Markan's NixOS config";
+
+  nixConfig = {
+    max-jobs = 24;
+    cores = 0;
+  };
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";

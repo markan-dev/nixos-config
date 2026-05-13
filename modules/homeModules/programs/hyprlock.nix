@@ -14,8 +14,6 @@
       programs.hyprlock = {
         enable = true;
         settings = with config.colorScheme.palette; {
-          animations.enabled = false;
-
           background = {
             path = "$WALLPAPER";
             blur_passes = 3;
@@ -23,14 +21,13 @@
           };
 
           general = {
-            fail_timeout = 2000;
             hide_cursor = true;
             ignore_empty_input = true;
           };
 
           label = {
             text = ''
-              cmd[update:1000] echo "${config.home.username} $TIME"
+              cmd[update:1000] echo "$USER $TIME"
             '';
             color = "rgb(${base07})";
             font_family = cfg.fontFamily;

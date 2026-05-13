@@ -2,12 +2,11 @@
   perSystem = {pkgs, ...}: let
     pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
   in {
-    packages.new-dev-shell = pkgs.writeShellApplication {
-      name = "new-dev-shell";
+    packages.init-dev-shell = pkgs.writeShellApplication {
+      name = "init-dev-shell";
 
       text = ''
-        flake_dir="$1"
-
+        flake_dir=$1
         common_path="$flake_dir/devShells/common"
         templates_path="$flake_dir/devShells/shells"
 

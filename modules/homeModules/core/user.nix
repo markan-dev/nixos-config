@@ -34,17 +34,16 @@
         );
 
         shellAliases = {
-          nud = "${lib.getExe pkgs'.nixos-update} ${cfg.flakeDir}";
-          nrb = "${lib.getExe pkgs'.nixos-rebuild} ${cfg.flakeDir}";
-          ncg = "${lib.getExe pkgs'.nix-collect-garbage}";
-          nds = "${lib.getExe pkgs'.new-dev-shell} ${cfg.flakeDir}";
+          nfu = "sudo nix flake update --flake ${cfg.flakeDir}";
+          nos = "${lib.getExe pkgs.nh} os switch ${cfg.flakeDir} --accept-flake-config";
+          nca = "${lib.getExe pkgs.nh} clean all";
+          ids = "${lib.getExe pkgs'.init-dev-shell} ${cfg.flakeDir}";
         };
 
         sessionVariables = {
-          TERMINAL = cfg.terminal;
           EDITOR = cfg.terminalEditor;
+          TERMINAL = cfg.terminal;
           VISUAL = cfg.terminalEditor;
-          NIX_BUILD_CORES = 0;
           WALLPAPER = "${homeDirectory}/.config/wallpaper.png";
         };
       };

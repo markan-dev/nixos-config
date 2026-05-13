@@ -70,6 +70,7 @@
         impala
         krita
         libreoffice-fresh
+        nh
         parted
         simple-scan
         vlc
