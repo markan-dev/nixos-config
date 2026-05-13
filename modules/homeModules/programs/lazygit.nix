@@ -1,33 +1,50 @@
 {
   flake.homeModules.lazygit = {
+    config,
     lib,
     pkgs,
     ...
   }: {
-    programs.lazygit = {
-      enable = true;
+    options.prefs = {
+      lazygit.terminalEditor = lib.mkOption {};
+    };
 
-      settings = {
-        disableStartupPopups = true;
-        notARepository = "quit";
-        promptToReturnFromSubprocess = false;
+    config = let
+      terminalEditor = config.prefs.lazygit.terminalEditor;
+    in {
+      programs.lazygit = {
+        enable = true;
 
-        gui = {
-          skipAmendWarning = true;
-          skipDiscardChangeWarning = true;
-          skipStashWarning = true;
-          skipNoStagedFilesWarning = true;
-          skipRewordInEditorWarning = true;
-          skipSwitchWorktreeOnCheckoutWarning = true;
-          showRandomTip = false;
-          showCommandLog = false;
-        };
+        settings = {
+          disableStartupPopups = true;
+          notARepository = "quit";
+          promptToReturnFromSubprocess = false;
 
-        git = {
-          autoFetch = false;
-          pagers = [
-            {pager = "${lib.getExe pkgs.delta} --paging=never";}
-          ];
+          gui = {
+            skipAmendWarning = true;
+            skipDiscardChangeWarning = true;
+            skipStashWarning = true;
+            skipNoStagedFilesWarning = true;
+            skipRewordInEditorWarning = true;
+            skipSwitchWorktreeOnCheckoutWarning = true;
+            showRandomTip = false;
+            showCommandLog = false;
+          };
+
+          git = {
+            autoFetch = false;
+            pagers = [
+              {pager = "${lib.getExe pkgs.delta} --paging=never";}
+            ];
+          };
+
+          os = {
+            edit = "${terminalEditor} -- {{filename}}";
+            editAtLine = "${terminalEditor} -- {{filename}}:{{line}}";
+            editAtLineAndWait = "${terminalEditor} -- {{filename}}:{{line}}";
+            openDirInEditor = "${terminalEditor} -- {{dir}}";
+            editInTerminal = true;
+          };
         };
       };
     };
