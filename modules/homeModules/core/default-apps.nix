@@ -39,7 +39,7 @@
       );
     in {
       home.packages = [
-        (pkgs.writeShellScriptBin "xdg-open" (lib.getExe pkgs'.handlr-regex))
+        pkgs'.xdg-open
       ];
 
       xdg = {
