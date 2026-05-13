@@ -66,7 +66,7 @@
             desc = "Extract here";
           };
           select_app = {
-            run = "${lib.getExe pkgs'.handlr-regex} %s";
+            run = "${lib.getExe pkgs'.xdg-open} %s";
             desc = "Select app";
           };
           play_video = {
