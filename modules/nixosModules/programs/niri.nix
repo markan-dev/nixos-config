@@ -20,7 +20,7 @@
       enable = true;
       settings = {
         default_session = {
-          command = "${lib.getExe pkgs.tuigreet} -t -r -c niri-session";
+          command = "${lib.getExe pkgs'.tuigreet} -c niri-session";
           user = "greeter";
         };
       };

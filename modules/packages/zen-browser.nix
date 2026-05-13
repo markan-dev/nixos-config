@@ -166,9 +166,11 @@
           "browser.search.region" = "US";
           "browser.search.separatePrivateDefault" = false;
           "browser.search.suggest.enabled.private" = true;
+          "browser.startup.page" = 1;
           "browser.tabs.warnOnClose" = false;
           "browser.translations.automaticallyPopup" = false;
           "browser.urlbar.speculativeConnect.enable" = false;
+          "browser.warnOnQuitShortcut" = false;
           "dom.battery.enabled" = false;
           "dom.event.clipboardevents.enabled" = false;
           "general.autoScroll" = true;

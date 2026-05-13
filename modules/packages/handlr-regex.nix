@@ -1,17 +1,29 @@
-{self, ...}: {
+{
+  self,
+  inputs,
+  ...
+}: {
   perSystem = {pkgs, ...}: let
     pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
   in {
-    packages.handlr-regex = pkgs.writeShellApplication {
-      name = "xdg-open";
+    packages.handlr-regex = inputs.wrapper-modules.lib.wrapPackage {
+      inherit pkgs;
+      package = pkgs.handlr-regex;
 
-      text = ''
-        handlr open -s "select-option Open" -e true "$@"
-      '';
-
-      runtimeInputs = with pkgs; [
+      extraPackages = [
         pkgs'.select-option
-        handlr-regex
+      ];
+
+      addFlag = [
+        "open"
+        [
+          "--selector"
+          ''select-option "Open with"''
+        ]
+        [
+          "--enable-selector"
+          "true"
+        ]
       ];
     };
   };

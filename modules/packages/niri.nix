@@ -269,7 +269,7 @@
               "L".move-column-to-monitor-right = {};
             })
             (mkBindsWithMod "Mod+Ctrl" {
-              "E".spawn = ["loginctl" "terminate-user" "$USER"];
+              "E".quit = _: {props.skip-confirmation = true;};
               "H".spawn = ["systemctl" "sleep"];
               "L".spawn = lib.getExe pkgs.hyprlock;
               "R".spawn = ["systemctl" "reboot"];

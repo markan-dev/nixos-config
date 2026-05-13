@@ -8,9 +8,9 @@
         wl-clipboard
       ];
 
-      flags = {
-        "--autocopy" = null;
-      };
+      addFlag = [
+        "--autocopy"
+      ];
     };
   };
 }
