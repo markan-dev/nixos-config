@@ -5,12 +5,7 @@
       package = pkgs.fish;
 
       extraPackages = with pkgs; [
-        croc
-        fd
         fzf
-        killall
-        ripgrep
-        tldr
       ];
     };
   };

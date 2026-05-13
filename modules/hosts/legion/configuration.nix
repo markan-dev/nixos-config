@@ -15,25 +15,31 @@
       self.nixosModules.common-features
       self.nixosModules.docker
       self.nixosModules.home-manager
+      self.nixosModules.localsend
       self.nixosModules.niri
       self.nixosModules.obs-studio
       self.nixosModules.steam
+      self.nixosModules.udisks2
       self.nixosModules.vial
 
       # self.nixosModules.nvidia
     ];
 
     config = {
-      time.timeZone = "Europe/Warsaw";
-      networking.hostName = "legion";
-
       prefs = {
-        unfreePackages = [
-          "7zz"
-          "uasm"
-          "steam"
-          "steam-unwrapped"
-        ];
+        host = {
+          timeZone = "Europe/Warsaw";
+          hostName = "legion";
+
+          unfreePackages = [
+            "7zz"
+            "uasm"
+            "steam"
+            "steam-unwrapped"
+
+            # "nvidia-x11"
+          ];
+        };
 
         # nvidia = {
         #   buses = {

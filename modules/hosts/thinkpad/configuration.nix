@@ -15,18 +15,21 @@
       self.nixosModules.common-features
       self.nixosModules.home-manager
       self.nixosModules.niri
+      self.nixosModules.udisks2
       self.nixosModules.vial
     ];
 
     config = {
-      time.timeZone = "Europe/Warsaw";
-      networking.hostName = "thinkpad";
-
       prefs = {
-        unfreePackages = [
-          "7zz"
-          "uasm"
-        ];
+        host = {
+          timeZone = "Europe/Warsaw";
+          hostName = "thinkpad";
+
+          unfreePackages = [
+            "7zz"
+            "uasm"
+          ];
+        };
       };
     };
   };

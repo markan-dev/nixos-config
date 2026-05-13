@@ -5,15 +5,21 @@
     ...
   }: {
     options.prefs = {
-      unfreePackages = lib.mkOption {default = [];};
+      host = {
+        unfreePackages = lib.mkOption {default = [];};
+        timeZone = lib.mkOption {};
+        hostName = lib.mkOption {};
+      };
     };
 
-    config = {
-      security.polkit.enable = true;
-      services.udisks2.enable = true;
+    config = let
+      cfg = config.prefs.host;
+    in {
+      time.timeZone = cfg.timeZone;
+      networking.hostName = cfg.hostName;
 
       nixpkgs.config.allowUnfreePredicate = pkg:
-        builtins.elem (lib.getName pkg) config.prefs.unfreePackages;
+        builtins.elem (lib.getName pkg) cfg.unfreePackages;
 
       nix.settings = {
         experimental-features = [

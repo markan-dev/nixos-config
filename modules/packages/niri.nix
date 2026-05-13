@@ -122,6 +122,10 @@
           };
         };
 
+        overview = {
+          workspace-shadow.off = {};
+        };
+
         layout = {
           gaps = 16;
           background-color = "transparent";

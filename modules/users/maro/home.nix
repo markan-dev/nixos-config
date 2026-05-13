@@ -11,10 +11,12 @@
   }: {
     imports = [
       inputs.nix-colors.homeManagerModules.default
+      self.homeModules.bottom
       self.homeModules.common-features
       self.homeModules.direnv
       self.homeModules.element-desktop
       self.homeModules.fastfetch
+      self.homeModules.feh
       self.homeModules.fish
       self.homeModules.fuzzel
       self.homeModules.git
@@ -23,17 +25,21 @@
       self.homeModules.kitty
       self.homeModules.lazygit
       self.homeModules.mako
+      self.homeModules.mpv
+      self.homeModules.polkit-gnome
+      self.homeModules.ssh-agent
       self.homeModules.sunsetr
       self.homeModules.udiskie
       self.homeModules.waybar
       self.homeModules.wiremix
       self.homeModules.yazi
+      self.homeModules.zathura
       self.homeModules.zen-browser
+      self.homeModules.zoxide
     ];
 
     config = let
-      system = pkgs.stdenv.hostPlatform.system;
-      pkgs' = self.packages.${system};
+      pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
 
       fontFamily = "JetBrainsMono Nerd Font";
       flakeDir = "${config.home.homeDirectory}/nixos-config";
@@ -64,35 +70,17 @@
         impala
         krita
         libreoffice-fresh
+        parted
         simple-scan
         vlc
       ];
 
-      programs = {
-        bottom.enable = true;
-        feh.enable = true;
-        mpv.enable = true;
-        zathura.enable = true;
-        zoxide.enable = true;
-      };
-
-      services = {
-        polkit-gnome.enable = true;
-        ssh-agent.enable = true;
-      };
-
       colorScheme = inputs.nix-colors.colorSchemes.onedark;
-
-      home.shellAliases = {
-        nud = "${lib.getExe pkgs'.nixos-update} ${flakeDir}";
-        nrb = "${lib.getExe pkgs'.nixos-rebuild} ${flakeDir}";
-        ncg = "${lib.getExe pkgs'.nix-collect-garbage}";
-        nds = "${lib.getExe pkgs'.new-dev-shell} ${flakeDir}";
-      };
 
       prefs = {
         user = {
           inherit
+            flakeDir
             fontFamily
             terminal
             terminalEditor
