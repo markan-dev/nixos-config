@@ -310,7 +310,7 @@
               "Y".center-column = {};
             })
             {
-              "Print" = {
+              "Print" = _: {
                 props.repeat = false;
                 content.screenshot-screen = _: {props.show-pointer = false;};
               };
