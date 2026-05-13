@@ -1,2 +1,1 @@
-niri binds
 readme
