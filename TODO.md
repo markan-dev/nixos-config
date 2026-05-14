@@ -1,2 +1,0 @@
-readme
-sanitize zen-browser
