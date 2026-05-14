@@ -21,6 +21,8 @@
         fi
       '';
 
+      bashOptions = [];
+
       runtimeInputs = [
         pkgs'.select-option
       ];
