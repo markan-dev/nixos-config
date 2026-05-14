@@ -80,10 +80,10 @@
         ];
 
         shellAliases = {
-          nfu = "sudo nix flake update --flake ${flakeDir}";
-          nos = "${lib.getExe pkgs.nh} os switch ${flakeDir} -j 24";
-          nca = "${lib.getExe pkgs.nh} clean all";
-          ids = "${lib.getExe pkgs'.init-dev-shell} ${flakeDir}";
+          nud = "sudo nix flake update --flake ${flakeDir}";
+          nrb = "${lib.getExe pkgs.nh} os switch ${flakeDir} -j 24";
+          ncg = "${lib.getExe pkgs.nh} clean all --no-gcroots";
+          nds = "${lib.getExe pkgs'.new-dev-shell} ${flakeDir}";
         };
       };
 

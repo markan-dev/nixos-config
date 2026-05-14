@@ -2,8 +2,8 @@
   perSystem = {pkgs, ...}: let
     pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
   in {
-    packages.init-dev-shell = pkgs.writeShellApplication {
-      name = "init-dev-shell";
+    packages.new-dev-shell = pkgs.writeShellApplication {
+      name = "new-dev-shell";
 
       text = ''
         flake_dir=$1

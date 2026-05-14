@@ -122,10 +122,6 @@
           };
         };
 
-        overview = {
-          workspace-shadow.off = {};
-        };
-
         layout = {
           gaps = 16;
           background-color = "transparent";
@@ -143,7 +139,7 @@
             width = 8;
             corner-radius = 4;
             gap = 4;
-            gaps-between-tabs = 4;
+            gaps-between-tabs = 8;
             active-color = "#${base09}";
             inactive-color = "#${base04}";
           };
