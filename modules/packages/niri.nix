@@ -94,7 +94,7 @@
             }
             (mkFullScreenApps [
               "Zen Browser"
-              "Krita"
+              "Gimp"
               "Element"
             ])
           ]
