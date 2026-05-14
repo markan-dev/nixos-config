@@ -96,7 +96,7 @@
               {app-id = "zen";}
             ];
             "3" = [
-              {title = "element";}
+              {title = "Element";}
             ];
           })
         ];
