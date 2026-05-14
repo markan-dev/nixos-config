@@ -202,7 +202,7 @@
         };
 
         animations = {
-          slowdown = 0.5;
+          slowdown = 0.7;
         };
 
         binds = let
