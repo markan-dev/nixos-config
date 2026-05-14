@@ -70,8 +70,8 @@
           pkgs'.libqalculate
           bluetui
           dua
+          gimp3-with-plugins
           impala
-          krita
           libreoffice-fresh
           nh
           parted
