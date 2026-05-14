@@ -28,21 +28,9 @@
         })
       ]);
 
-    mkFullScreenApps = titles: {
-      matches = titles |> map (title: {inherit title;});
-      open-maximized = true;
-    };
-
-    mkStartupApps = map lib.getExe;
-
     mkStartupAppWorkspaces = lib.mapAttrsToList (
-      workspace: titles: {
-        matches =
-          titles
-          |> map (title: {
-            inherit title;
-            at-startup = true;
-          });
+      workspace: matchers: {
+        matches = matchers |> map (matcher: matcher // {at-startup = true;});
         open-on-workspace = workspace;
         open-focused = false;
       }
@@ -76,14 +64,13 @@
           "${lib.getExe pkgs.wl-clip-persist} --clipboard regular"
         ];
 
-        spawn-at-startup = with pkgs;
-          mkStartupApps [
-            pkgs'.element-desktop
-            pkgs'.zen-browser
-            kitty
-            sunsetr
-            waybar
-          ];
+        spawn-at-startup = with pkgs; [
+          (lib.getExe pkgs'.element-desktop)
+          (lib.getExe pkgs'.zen-browser)
+          (lib.getExe kitty)
+          (lib.getExe sunsetr)
+          (lib.getExe waybar)
+        ];
 
         window-rules = builtins.concatLists [
           [
@@ -92,16 +79,25 @@
               clip-to-geometry = true;
               draw-border-with-background = false;
             }
-            (mkFullScreenApps [
-              "Zen Browser"
-              "Gimp"
-              "Element"
-            ])
+            {
+              matches = [
+                {app-id = "zen";}
+                {app-id = "gimp";}
+                {title = "Element";}
+              ];
+              open-maximized = true;
+            }
           ]
           (mkStartupAppWorkspaces {
-            "1" = ["Kitty"];
-            "2" = ["Zen Browser"];
-            "3" = ["Element"];
+            "1" = [
+              {app-id = "kitty";}
+            ];
+            "2" = [
+              {app-id = "zen";}
+            ];
+            "3" = [
+              {title = "element";}
+            ];
           })
         ];
 
