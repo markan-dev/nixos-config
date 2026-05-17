@@ -15,10 +15,12 @@
 
     mkMonitors = builtins.mapAttrs (_: {
       position,
+      mode,
       focus ? false,
     }:
       lib.mergeAttrsList [
         {
+          inherit mode;
           position = _: {
             props = position;
           };
@@ -187,6 +189,7 @@
               x = -1280;
               y = 0;
             };
+            mode = "1920x1080@144";
             focus = true;
           };
         };
