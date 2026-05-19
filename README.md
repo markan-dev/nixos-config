@@ -1,10 +1,9 @@
 # NixOS Config
 
 <!--toc:start-->
-
 - [NixOS Config](#nixos-config)
   - [Overview](#overview)
-    - [Installation](#installation)
+  - [Installation](#installation)
   - [License](#license)
 <!--toc:end-->
 
