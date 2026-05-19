@@ -6,18 +6,18 @@
       name = "pick-color";
 
       text = ''
-        pick=$(flock --nonblock /tmp/pick-color.lock -c hyprpicker)
-        color=$(echo "$pick" | grep "^#")
+        color=$(niri msg pick-color | awk '/Hex:/ {print $2}')
 
         if [ "$color" ]; then
+          echo -n "$color" | wl-copy
           show "Color saved" "<b><span foreground='$color'>$color</span></b> copied to the clipboard"
         fi
       '';
 
       runtimeInputs = with pkgs; [
-        pkgs'.hyprpicker
         pkgs'.show
-        flock
+        niri
+        wl-clipboard
       ];
     };
   };
