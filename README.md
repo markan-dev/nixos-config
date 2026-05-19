@@ -15,7 +15,7 @@ with modules.
 
 ![showcase](./example/showcase.gif)
 
-### Installation
+## Installation
 
 Download NixOS [minimal ISO](https://nixos.org/download).
 
