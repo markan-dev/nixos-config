@@ -152,6 +152,11 @@
         formatter.command = lib.getExe pkgs.dockerfmt;
         language-servers = ["dockerfile-language-server"];
       }
+      {
+        name = "latex";
+        auto-format = true;
+        language-servers = ["texlab"];
+      }
     ];
   };
 }

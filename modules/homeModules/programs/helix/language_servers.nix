@@ -136,6 +136,40 @@
       docker-compose-language-service = {
         command = lib.getExe pkgs.docker-compose-language-service;
       };
+      texlab = {
+        command = lib.getExe pkgs.texlab;
+        config.texlab = {
+          chktex = {
+            onOpenAndSave = true;
+            onEdit = true;
+          };
+          forwardSearch = {
+            executable = lib.getExe pkgs.zathura;
+            args = [
+              "--synctex-forward"
+              "%l:%c:%f"
+              "%p"
+            ];
+          };
+          build = {
+            auxDirectory = "build";
+            logDirectory = "build";
+            pdfDirectory = "build";
+            forwardSearchAfter = true;
+            onSave = true;
+            executable = lib.getExe pkgs.tectonic;
+            args = [
+              "-X"
+              "compile"
+              "--synctex"
+              "--keep-logs"
+              "--keep-intermediates"
+              "--outdir=build"
+              "%f"
+            ];
+          };
+        };
+      };
     };
   };
 }
