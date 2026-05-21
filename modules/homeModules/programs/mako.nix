@@ -43,6 +43,7 @@
               background-color = "#${base01}";
               border-color = "#${base04}";
               border-radius = 10;
+              default-timeout = 4000;
               font = "${fontFamily} 13";
               format = ''<b>%s</b>\n<i>%b</i>'';
               history = false;
