@@ -2,8 +2,8 @@
   perSystem = {pkgs, ...}: let
     pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
   in {
-    packages.select-window = pkgs.writeShellApplication {
-      name = "select-window";
+    packages.focus-window = pkgs.writeShellApplication {
+      name = "focus-window";
 
       text = ''
         index=$(niri msg --json windows |

@@ -256,6 +256,8 @@
               "J".focus-monitor-down = {};
               "K".focus-monitor-up = {};
               "L".focus-monitor-right = {};
+
+              "M".spawn = lib.getExe pkgs'.mirror-output;
             })
             (mkBindsWithMod "Mod+Alt+Shift" {
               "H".move-column-to-monitor-left = {};
@@ -286,7 +288,7 @@
               "Period".consume-or-expel-window-right = {};
 
               "Space".spawn = lib.getExe pkgs.fuzzel;
-              "Return".spawn = lib.getExe pkgs'.select-window;
+              "Return".spawn = lib.getExe pkgs'.focus-window;
 
               "A".spawn = [terminal "-e" (lib.getExe pkgs.wiremix)];
               "B".spawn = [terminal "-e" (lib.getExe pkgs.bluetui)];
