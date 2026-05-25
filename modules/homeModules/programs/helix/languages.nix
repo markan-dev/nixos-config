@@ -155,6 +155,10 @@
       {
         name = "latex";
         auto-format = true;
+        formatter = {
+          command = lib.getExe pkgs.tex-fmt;
+          args = ["--stdin"];
+        };
         language-servers = ["texlab"];
       }
     ];

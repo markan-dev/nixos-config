@@ -157,14 +157,9 @@
             pdfDirectory = "build";
             forwardSearchAfter = true;
             onSave = true;
-            executable = lib.getExe pkgs.tectonic;
+            executable = lib.getExe' pkgs.texliveFull "xelatex";
             args = [
-              "-X"
-              "compile"
-              "--synctex"
-              "--keep-logs"
-              "--keep-intermediates"
-              "--outdir=build"
+              "--output-directory=build"
               "%f"
             ];
           };
