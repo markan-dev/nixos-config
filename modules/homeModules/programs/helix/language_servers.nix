@@ -157,7 +157,7 @@
             pdfDirectory = "build";
             forwardSearchAfter = true;
             onSave = true;
-            executable = lib.getExe' pkgs.texliveFull "xelatex";
+            executable = lib.getExe' pkgs.miktex "xelatex";
             args = [
               "--output-directory=build"
               "%f"
