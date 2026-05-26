@@ -12,9 +12,6 @@
       - [Programs](#programs-1)
     - [Packages](#packages)
       - [Utils](#utils)
-      - [Wrapped](#wrapped)
-    - [Users](#users)
-    - [Dev Shells](#dev-shells)
   - [Installation](#installation)
   - [License](#license)
 <!--toc:end-->
@@ -26,7 +23,7 @@
 **NixOS Config** is a **Nix flake** with system configuration organized
 with modules using the [dendritic pattern](https://github.com/mightyiam/dendritic).
 
-[Modules](modules) are separated into:
+Modules are separated into:
 
 - [home modules](modules/homeModules)
 - [hosts](modules/hosts)
@@ -59,7 +56,8 @@ There are your machine definitions. Each host should contain 4 files:
 - `hardware-configuration.nix` with your hardware config
 
 > **Note** You can view your generated hardware config by running
-> `nixos-generate-config --show-hardware-config` or find one in
+> test
+> run `nixos-generate-config --show-hardware-config` or find one in
 > [nixos hardware repo](https://github.com/NixOS/nixos-hardware)
 
 ### NixOS Modules
@@ -107,12 +105,6 @@ This directory contains user configs. Each user should have following files:
 
 > **Note** Optionally you can add your wallpaper file there and refer to it in
 > your `home.nix` file
-
-### Dev Shells
-
-In [devShells](devShells) directory you can find dev shells used by
-[`new-dev-shell.nix`](modules/packages/utils/general/new-dev-shell.nix) script
-which can be invoked from terminal by using the `nds` command.
 
 ## Installation
 
