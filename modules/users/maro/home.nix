@@ -44,7 +44,6 @@
       fontFamily = "JetBrainsMono Nerd Font";
       flakeDir = "${config.home.homeDirectory}/nixos-config";
       userDirs = [
-        "School"
         "Work"
       ];
 
