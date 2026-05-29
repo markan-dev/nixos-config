@@ -4,7 +4,7 @@
       inherit pkgs;
       package = pkgs.helix;
 
-      extraPackages = with pkgs; [
+      runtimePkgs = with pkgs; [
         wl-clipboard
       ];
     };

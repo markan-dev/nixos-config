@@ -2,7 +2,7 @@
   flake.homeModules.fastfetch = {pkgs, ...}: {
     programs.fastfetch = {
       enable = true;
-      package = pkgs.fastfetchMinimal;
+      package = pkgs.fastfetch.minimal;
 
       settings = {
         logo = null;

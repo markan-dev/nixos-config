@@ -1,6 +1,14 @@
 {
   flake.homeModules.yazi = {
     programs.yazi.theme = {
+      git = {
+        modified_sign = " ";
+        added_sign = " ";
+        untracked_sign = "? ";
+        ignored_sign = " ";
+        deleted_sign = " ";
+        updated_sign = " ";
+      };
       mgr = {
         cwd = {
           fg = "cyan";
