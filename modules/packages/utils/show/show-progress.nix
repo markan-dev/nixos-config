@@ -10,7 +10,6 @@
         label=$2
         value=$3
         icon=$(get-value-icon "$value" "''${@:4}")
-        value=$(( value<1 ? 1 : value ))
 
         notify-send -u low -c "$category" -h string:x-dunst-stack-tag:progress \
         "$icon$label" -h int:value:"$value"
