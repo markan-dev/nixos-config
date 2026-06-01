@@ -51,16 +51,7 @@
 
     config = {
       programs.yazi.keymap.mgr.prepend_keymap = lib.concatLists [
-        (mkNormalBinds {
-          "<C-o>" = {
-            run = ["open" "quit"];
-            desc = "Open and quit yazi";
-          };
-          "<C-Enter>" = {
-            run = ["open" "quit"];
-            desc = "Open and quit yazi";
-          };
-        })
+        (mkNormalBinds {})
         (mkPluginBinds {
           "C" = "chmod";
           "M" = "mount";
