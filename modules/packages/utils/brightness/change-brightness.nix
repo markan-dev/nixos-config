@@ -10,7 +10,7 @@
         cur_value=$(brightnessctl g)
         max_value=$(brightnessctl m)
 
-        value=$(( (cur_value * 100 / max_value + by) / by * by ))
+        value=$(( (cur_value * 101 / max_value + by) / by * by ))
         value=$(( value<1 ? 1 : (value>100 ? 100 : value) ))
 
         brightnessctl s "$value%"
