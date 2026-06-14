@@ -26,6 +26,9 @@
           };
         };
       };
+      hx-lsp = {
+        command = lib.getExe pkgs.hx-lsp;
+      };
       harper-ls = {
         command = lib.getExe pkgs.harper;
         args = ["--stdio"];
@@ -38,12 +41,6 @@
             IgnoreLinkTitle = true;
           };
           diagnosticSeverity = "warning";
-        };
-      };
-      scls = {
-        command = lib.getExe pkgs.simple-completion-language-server;
-        config = {
-          feature_snippets = true;
         };
       };
       rust-analyzer = {

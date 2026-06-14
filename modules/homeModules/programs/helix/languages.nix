@@ -3,140 +3,131 @@
     lib,
     pkgs,
     ...
-  }: {
-    programs.helix.languages.language = [
-      {
-        name = "rust";
-        auto-format = true;
-        language-servers = ["scls" "rust-analyzer" "emmet-language-server"];
-      }
-      {
-        name = "nix";
-        auto-format = true;
+  }: let
+    mkLanguages = lib.mapAttrsToList (
+      name: config:
+        config
+        // {
+          inherit name;
+          auto-format = config.auto-format or true;
+        }
+    );
+  in {
+    programs.helix.languages.language = mkLanguages {
+      rust = {
+        language-servers = [
+          "rust-analyzer"
+          "emmet-language-server"
+          "hx-lsp"
+        ];
+      };
+      nix = {
         formatter.command = lib.getExe pkgs.alejandra;
-        language-servers = ["scls" "nil" "nixd"];
-      }
-      {
-        name = "python";
-        auto-format = true;
-        language-servers = ["ty" "ruff"];
-      }
-      {
-        name = "markdown";
-        auto-format = true;
-        language-servers = ["marksman" "rumdl" "harper-ls"];
-      }
-      {
-        name = "yaml";
-        auto-format = true;
+        language-servers = [
+          "nil"
+          "nixd"
+          "hx-lsp"
+        ];
+      };
+      python = {
+        language-servers = [
+          "ty"
+          "ruff"
+          "hx-lsp"
+        ];
+      };
+      markdown = {
+        language-servers = [
+          "marksman"
+          "rumdl"
+          "harper-ls"
+          "hx-lsp"
+        ];
+      };
+      yaml = {
         language-servers = [
           "yaml-language-server"
           "docker-compose-language-service"
+          "hx-lsp"
         ];
-      }
-      {
-        name = "toml";
-        auto-format = true;
-        language-servers = ["taplo"];
-      }
-      {
-        name = "json";
-        auto-format = true;
+      };
+      toml = {
+        language-servers = [
+          "taplo"
+          "hx-lsp"
+        ];
+      };
+      json = {
         language-servers = [
           {
             name = "vscode-json-languageserver";
             except-features = ["format"];
           }
           "biome"
+          "hx-lsp"
         ];
-      }
-      {
-        name = "jsonc";
-        auto-format = true;
+      };
+      jsonc = {
         language-servers = [
           {
             name = "vscode-json-languageserver";
             except-features = ["format"];
           }
           "biome"
+          "hx-lsp"
         ];
-      }
-      {
-        name = "cpp";
-        auto-format = true;
-        language-servers = ["clangd"];
-      }
-      {
-        name = "cmake";
-        auto-format = true;
+      };
+      cpp = {
+        language-servers = [
+          "clangd"
+          "hx-lsp"
+        ];
+      };
+      cmake = {
         formatter = {
           command = lib.getExe pkgs.gersemi;
           args = ["-"];
         };
-        language-servers = ["neocmakelsp"];
-      }
-      {
-        name = "bash";
-        auto-format = true;
+        language-servers = [
+          "neocmakelsp"
+          "hx-lsp"
+        ];
+      };
+      bash = {
         formatter.command = lib.getExe pkgs.shfmt;
-        language-servers = ["bash-language-server"];
-      }
-      {
-        name = "html";
-        auto-format = true;
+        language-servers = [
+          "bash-language-server"
+          "hx-lsp"
+        ];
+      };
+      html = {
         language-servers = [
           "superhtml"
           "emmet-language-server"
+          "hx-lsp"
         ];
-      }
-      {
-        name = "css";
-        auto-format = true;
+      };
+      css = {
         language-servers = [
           {
             name = "vscode-css-languageserver";
             except-features = ["format"];
           }
           "biome"
+          "hx-lsp"
         ];
-      }
-      {
-        name = "javascript";
-        auto-format = true;
+      };
+      javascript = {
         language-servers = [
           {
             name = "typescript-language-server";
             except-features = ["format"];
           }
           "biome"
+          "hx-lsp"
         ];
-      }
-      {
-        name = "jsx";
-        auto-format = true;
-        language-servers = [
-          {
-            name = "typescript-language-server";
-            except-features = ["format"];
-          }
-          "biome"
-          "emmet-language-server"
-        ];
-      }
-      {
-        name = "typescript";
-        auto-format = true;
-        language-servers = [
-          {
-            name = "typescript-language-server";
-            except-features = ["format"];
-          }
-          "biome"
-        ];
-      }
-      {
-        name = "tsx";
-        auto-format = true;
+      };
+      jsx = {
         language-servers = [
           {
             name = "typescript-language-server";
@@ -144,23 +135,44 @@
           }
           "biome"
           "emmet-language-server"
+          "hx-lsp"
         ];
-      }
-      {
-        name = "dockerfile";
-        auto-format = true;
+      };
+      typescript = {
+        language-servers = [
+          {
+            name = "typescript-language-server";
+            except-features = ["format"];
+          }
+          "biome"
+          "hx-lsp"
+        ];
+      };
+      tsx = {
+        language-servers = [
+          {
+            name = "typescript-language-server";
+            except-features = ["format"];
+          }
+          "biome"
+          "emmet-language-server"
+          "hx-lsp"
+        ];
+      };
+      dockerfile = {
         formatter.command = lib.getExe pkgs.dockerfmt;
         language-servers = ["dockerfile-language-server"];
-      }
-      {
-        name = "latex";
-        auto-format = true;
+      };
+      latex = {
         formatter = {
           command = lib.getExe pkgs.tex-fmt;
           args = ["--stdin"];
         };
-        language-servers = ["texlab"];
-      }
-    ];
+        language-servers = [
+          "texlab"
+          "hx-lsp"
+        ];
+      };
+    };
   };
 }
