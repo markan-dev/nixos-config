@@ -13,7 +13,6 @@
       inputs.nix-colors.homeManagerModules.default
       self.homeModules.bottom
       self.homeModules.common-features
-      self.homeModules.direnv
       self.homeModules.element-desktop
       self.homeModules.fastfetch
       self.homeModules.feh
@@ -43,9 +42,6 @@
 
       fontFamily = "JetBrainsMono Nerd Font";
       flakeDir = "${config.home.homeDirectory}/nixos-config";
-      userDirs = [
-        "Work"
-      ];
 
       audioController = "${terminal} -e ${lib.getExe pkgs.wiremix}";
       audioPlayer = "${terminal} -e ${lib.getExe pkgs.mpv}";
@@ -66,14 +62,16 @@
 
       home = {
         packages = with pkgs; [
-          pkgs'.libqalculate
           bluetui
+          devenv
           dua
           gimp3-with-plugins
           impala
           libreoffice-fresh
           nh
           parted
+          pkgs'.libqalculate
+          secretspec
           simple-scan
           vlc
         ];
@@ -94,7 +92,9 @@
             terminalEditor
             ;
           username = "maro";
-          dirs = userDirs;
+          dirs = [
+            "Work"
+          ];
           wallpaper = ./wallpaper.png;
         };
 
@@ -123,7 +123,9 @@
           email = "marek.kandulski@proton.me";
         };
 
-        direnv.whitelist = userDirs;
+        fish.shellInit = ''
+          devenv hook fish | source
+        '';
 
         element-desktop = {inherit fontFamily;};
         fuzzel = {inherit fontFamily;};
