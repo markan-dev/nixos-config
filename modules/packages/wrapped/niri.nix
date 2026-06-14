@@ -291,7 +291,7 @@
               "A".spawn = [terminal "-e" (lib.getExe pkgs.wiremix)];
               "B".spawn = [terminal "-e" (lib.getExe pkgs.bluetui)];
               "C".spawn = [terminal "-e" (lib.getExe pkgs'.libqalculate)];
-              "D".spawn = [terminal "-e" (lib.getExe pkgs.dua) "i" "/"];
+              "D".spawn-sh = "${terminal} -e ${lib.getExe pkgs.dua} i $HOME";
               "E".spawn = [terminal "-e" (lib.getExe pkgs.yazi)];
               "F".fullscreen-window = {};
               "G".toggle-column-tabbed-display = {};
