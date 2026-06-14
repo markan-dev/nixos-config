@@ -22,12 +22,16 @@
         builtins.elem (lib.getName pkg) cfg.unfreePackages;
 
       nix.settings = {
+        auto-optimise-store = true;
         experimental-features = [
           "nix-command"
           "flakes"
           "pipe-operators"
         ];
-        auto-optimise-store = true;
+        trusted-users = [
+          "root"
+          "@wheel"
+        ];
       };
 
       system.stateVersion = "25.05";
