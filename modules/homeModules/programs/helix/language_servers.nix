@@ -44,6 +44,7 @@
         };
       };
       rust-analyzer = {
+        command = lib.getExe pkgs.rust-analyzer;
         config = {
           check.command = "clippy";
         };
@@ -104,6 +105,7 @@
         args = ["stdio"];
       };
       clangd = {
+        command = lib.getExe' pkgs.clang-tools "clangd";
         args = [
           "-background-index"
           "-compile-commands-dir=build"
