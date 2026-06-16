@@ -1,4 +1,4 @@
-{
+{self, ...}: {
   flake.homeModules.lazygit = {
     config,
     lib,
@@ -11,9 +11,11 @@
 
     config = let
       terminalEditor = config.prefs.lazygit.terminalEditor;
+      pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
     in {
       programs.lazygit = {
         enable = true;
+        package = pkgs'.lazygit;
 
         settings = {
           disableStartupPopups = true;

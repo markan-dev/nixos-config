@@ -1,4 +1,4 @@
-{
+{self, ...}: {
   flake.homeModules.helix = {
     lib,
     pkgs,
@@ -15,6 +15,7 @@
           ":set mouse true"
         ]
       ];
+    pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
   in {
     programs.helix.settings.keys = {
       normal = {
@@ -39,7 +40,7 @@
           ":insert-output ${lib.getExe pkgs.scooter} --no-stdin > /dev/tty"
         ];
         C-g = mkOpener [
-          ":insert-output ${lib.getExe pkgs.lazygit} > /dev/tty"
+          ":insert-output ${lib.getExe pkgs'.lazygit} > /dev/tty"
         ];
       };
     };
