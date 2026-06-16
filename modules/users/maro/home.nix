@@ -50,7 +50,7 @@
       editor = "${terminal} -e ${terminalEditor}";
       fileExplorer = "${terminal} -e ${lib.getExe pkgs.yazi}";
       gitCli = "${terminal} -e ${lib.getExe pkgs.lazygit} -p";
-      imageEditor = lib.getExe pkgs.gimp3-with-plugins;
+      imageEditor = lib.getExe pkgs'.gimp3;
       imageViewer = "${lib.getExe pkgs.feh} -d -.";
       networkManager = "${terminal} -e ${lib.getExe pkgs.impala}";
       terminal = lib.getExe pkgs.kitty;
@@ -62,15 +62,15 @@
 
       home = {
         packages = with pkgs; [
+          pkgs'.gimp3
+          pkgs'.libqalculate
           bluetui
           devenv
           dua
-          gimp3-with-plugins
           impala
           libreoffice-fresh
           nh
           parted
-          pkgs'.libqalculate
           secretspec
           simple-scan
           vlc
