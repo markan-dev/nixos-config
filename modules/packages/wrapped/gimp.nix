@@ -1,8 +1,8 @@
 {inputs, ...}: {
   perSystem = {pkgs, ...}: {
-    packages.gimp3 = inputs.wrapper-modules.lib.wrapPackage {
+    packages.gimp = inputs.wrapper-modules.lib.wrapPackage {
       inherit pkgs;
-      package = pkgs.gimp3-with-plugins.overrideAttrs (_: {
+      package = pkgs.gimp.overrideAttrs (_: {
         __structuredAttrs = false;
       });
     };
