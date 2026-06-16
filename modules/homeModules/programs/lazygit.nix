@@ -21,6 +21,7 @@
           promptToReturnFromSubprocess = false;
 
           gui = {
+            useHunkModeInStagingView = false;
             skipAmendWarning = true;
             skipDiscardChangeWarning = true;
             skipStashWarning = true;
