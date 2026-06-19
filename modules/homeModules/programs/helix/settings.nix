@@ -4,7 +4,6 @@
   in {
     xdg.configFile = {
       "helix/snippets".source = ./snippets;
-      "helix/external-snippets.toml".source = ./external-snippets.toml;
     };
 
     programs.helix = {
