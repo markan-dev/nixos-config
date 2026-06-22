@@ -288,7 +288,7 @@
               "Space".spawn = lib.getExe pkgs.fuzzel;
               "Return".spawn = lib.getExe pkgs'.focus-window;
 
-              "A".spawn = [terminal "-e" (lib.getExe pkgs.wiremix)];
+              "A".spawn = [terminal "-e" (lib.getExe pkgs'.wiremix)];
               "B".spawn = [terminal "-e" (lib.getExe pkgs.bluetui)];
               "C".spawn = [terminal "-e" (lib.getExe pkgs'.libqalculate)];
               "D".spawn-sh = "${terminal} -e ${lib.getExe pkgs.dua} i $HOME";
@@ -302,7 +302,7 @@
               "P".spawn = [terminal "-e" (lib.getExe pkgs.bottom) "-e"];
               "Q".close-window = {};
               "R".switch-preset-column-width = {};
-              "S".spawn = [terminal "--hold" "-e" (lib.getExe pkgs.fastfetch)];
+              "S".spawn = [terminal "--hold" "-e" (lib.getExe pkgs'.fastfetch)];
               "T".spawn = terminal;
               "U".toggle-window-floating = {};
               "V".switch-focus-between-floating-and-tiling = {};

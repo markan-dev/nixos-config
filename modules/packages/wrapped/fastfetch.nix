@@ -1,8 +1,7 @@
-{
-  flake.homeModules.fastfetch = {pkgs, ...}: {
-    programs.fastfetch = {
-      enable = true;
-      package = pkgs.fastfetch.minimal;
+{inputs, ...}: {
+  perSystem = {pkgs, ...}: {
+    packages.fastfetch = inputs.wrapper-modules.wrappers.fastfetch.wrap {
+      inherit pkgs;
 
       settings = {
         logo = null;

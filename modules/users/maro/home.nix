@@ -11,11 +11,8 @@
   }: {
     imports = [
       inputs.nix-colors.homeManagerModules.default
-      self.homeModules.bottom
       self.homeModules.common-features
       self.homeModules.element-desktop
-      self.homeModules.fastfetch
-      self.homeModules.feh
       self.homeModules.fish
       self.homeModules.fuzzel
       self.homeModules.git
@@ -24,17 +21,13 @@
       self.homeModules.kitty
       self.homeModules.lazygit
       self.homeModules.mako
-      self.homeModules.mpv
       self.homeModules.polkit-gnome
       self.homeModules.ssh-agent
       self.homeModules.sunsetr
       self.homeModules.udiskie
       self.homeModules.waybar
-      self.homeModules.wiremix
       self.homeModules.yazi
-      self.homeModules.zathura
       self.homeModules.zen-browser
-      self.homeModules.zoxide
     ];
 
     config = let
@@ -43,7 +36,7 @@
       fontFamily = "JetBrainsMono Nerd Font";
       flakeDir = "${config.home.homeDirectory}/nixos-config";
 
-      audioController = "${terminal} -e ${lib.getExe pkgs.wiremix}";
+      audioController = "${terminal} -e ${lib.getExe pkgs'.wiremix}";
       audioPlayer = "${terminal} -e ${lib.getExe pkgs.mpv}";
       bluetoothCli = "${terminal} -e ${lib.getExe pkgs.bluetui}";
       documentViewer = lib.getExe pkgs.zathura;
@@ -62,23 +55,31 @@
 
       home = {
         packages = with pkgs; [
-          pkgs'.gimp
-          pkgs'.libqalculate
           bluetui
+          bottom
           devenv
           dua
+          feh
           impala
           libreoffice-fresh
+          mpv
           nh
           parted
+          pkgs'.fastfetch
+          pkgs'.gimp
+          pkgs'.helix
+          pkgs'.libqalculate
+          pkgs'.wiremix
           secretspec
           simple-scan
           vlc
+          zathura
+          zoxide
         ];
 
         shellAliases = {
           nud = "sudo nix flake update --flake ${flakeDir}";
-          nrb = "${lib.getExe pkgs.nh} os switch ${flakeDir} -j 24";
+          nrb = "${lib.getExe pkgs.nh} os switch ${flakeDir}";
           ncg = "${lib.getExe pkgs.nh} clean all";
           nde = "${lib.getExe pkgs'.new-dev-env} ${flakeDir}";
         };
@@ -92,9 +93,7 @@
             terminalEditor
             ;
           username = "maro";
-          dirs = [
-            "Work"
-          ];
+          dirs = ["Work"];
           wallpaper = ./wallpaper.png;
         };
 
@@ -125,6 +124,7 @@
 
         fish.shellInit = ''
           devenv hook fish | source
+          zoxide init fish | source
         '';
 
         element-desktop = {inherit fontFamily;};
