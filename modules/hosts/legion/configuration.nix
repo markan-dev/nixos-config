@@ -3,7 +3,7 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.legionHost = {
+  flake.nixosModules.legionHost = {pkgs, ...}: {
     imports = [
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.legion
@@ -25,7 +25,13 @@
       # self.nixosModules.nvidia
     ];
 
-    config = {
+    config = let
+      pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
+    in {
+      environment.systemPackages = [
+        pkgs'.bottles
+      ];
+
       prefs = {
         host = {
           timeZone = "Europe/Warsaw";
