@@ -14,6 +14,7 @@
 
       self.nixosModules.common-features
       self.nixosModules.docker
+      self.nixosModules.flatpak
       self.nixosModules.home-manager
       self.nixosModules.localsend
       self.nixosModules.niri
