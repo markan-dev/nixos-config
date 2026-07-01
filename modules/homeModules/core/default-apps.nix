@@ -82,10 +82,10 @@
               "Web Browser"
             ];
             "inode/directory" = [
-              "Audio Player"
               "File Explorer"
               "Git CLI"
               "Image Viewer"
+              "Audio Player"
               "Video Player"
             ];
             "text/*" = [
