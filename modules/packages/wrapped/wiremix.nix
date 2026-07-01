@@ -11,6 +11,7 @@
       flags = {
         "--max-volume-percent" = "100";
         "--tab" = "output";
+        "--tabs" = ["output" "input" "configuration"];
       };
     };
   };
