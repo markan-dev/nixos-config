@@ -34,6 +34,11 @@
           ];
           q = ":buffer-close-others";
         };
+        C-k = [
+          "split_selection_on_newline"
+          ":sort"
+          "merge_selections"
+        ];
         C-h = ":reset-diff-change";
         C-q = ":buffer-close";
         C-r = mkOpener [
