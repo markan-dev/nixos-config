@@ -41,7 +41,7 @@
       bluetoothCli = "${terminal} -e ${lib.getExe pkgs.bluetui}";
       documentViewer = lib.getExe pkgs.zathura;
       editor = "${terminal} -e ${terminalEditor}";
-      fileExplorer = "${terminal} -e ${lib.getExe pkgs.yazi}";
+      fileExplorer = "${terminal} -e ${lib.getExe pkgs'.yazi}";
       gitCli = "${terminal} -e ${lib.getExe pkgs'.lazygit} -p";
       imageEditor = lib.getExe pkgs'.gimp;
       imageViewer = "${lib.getExe pkgs.feh} -d -.";

@@ -22,13 +22,13 @@
         space = {
           e = mkOpener [
             ":sh rm -f /tmp/unique-file-h21a434"
-            '':insert-output ${lib.getExe pkgs.yazi} "%{buffer_name}" --chooser-file=/tmp/unique-file-h21a434''
+            '':insert-output ${lib.getExe pkgs'.yazi} "%{buffer_name}" --chooser-file=/tmp/unique-file-h21a434''
             ":sh printf '\x1b[?1049h\x1b[?2004h' > /dev/tty"
             ":open %sh{cat /tmp/unique-file-h21a434}"
           ];
           E = mkOpener [
             ":sh rm -f /tmp/unique-file-h21a434"
-            '':insert-output ${lib.getExe pkgs.yazi} --chooser-file=/tmp/unique-file-h21a434''
+            '':insert-output ${lib.getExe pkgs'.yazi} --chooser-file=/tmp/unique-file-h21a434''
             ":sh printf '\x1b[?1049h\x1b[?2004h' > /dev/tty"
             ":open %sh{cat /tmp/unique-file-h21a434}"
           ];

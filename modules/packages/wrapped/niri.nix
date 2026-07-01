@@ -154,10 +154,6 @@
         input = {
           disable-power-key-handling = {};
 
-          warp-mouse-to-focus = _: {
-            props.mode = "center-xy";
-          };
-
           focus-follows-mouse = _: {
             props.max-scroll-amount = "25%";
           };
@@ -292,7 +288,7 @@
               "B".spawn = [terminal "-e" (lib.getExe pkgs.bluetui)];
               "C".spawn = [terminal "-e" (lib.getExe pkgs'.libqalculate)];
               "D".spawn-sh = "${terminal} -e ${lib.getExe pkgs.dua} i $HOME";
-              "E".spawn = [terminal "-e" (lib.getExe pkgs.yazi)];
+              "E".spawn = [terminal "-e" (lib.getExe pkgs'.yazi)];
               "F".fullscreen-window = {};
               "G".toggle-column-tabbed-display = {};
               "I".spawn = lib.getExe pkgs'.pick-color;

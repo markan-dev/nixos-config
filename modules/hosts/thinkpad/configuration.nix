@@ -24,11 +24,6 @@
         host = {
           timeZone = "Europe/Warsaw";
           hostName = "thinkpad";
-
-          unfreePackages = [
-            "7zz"
-            "uasm"
-          ];
         };
       };
     };
