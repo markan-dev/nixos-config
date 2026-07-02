@@ -93,7 +93,7 @@
             terminalEditor
             ;
           username = "maro";
-          dirs = ["Work"];
+          dirs = ["Work" "Shortcuts"];
           wallpaper = ./wallpaper.png;
         };
 
@@ -152,9 +152,8 @@
               desc = "Flake";
             };
             "p".dir = "~/Pictures";
-            "s".dir = "~/School";
+            "s".dir = "~/Shortcuts";
             "w".dir = "~/Work";
-            "v".dir = "~/Videos";
           };
 
           openers = {
