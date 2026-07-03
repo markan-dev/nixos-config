@@ -10,14 +10,14 @@
 
         if [ "$pid" ]; then
           kill "$pid"
-          show-kill "Killed window with pid: $pid"
+          show-system "Killed window with pid: $pid"
         else
-          show-kill "There is no window to kill"
+          show-system "There is no window to kill"
         fi
       '';
 
       runtimeInputs = with pkgs; [
-        pkgs'.show-kill
+        pkgs'.show-system
         jq
         niri
       ];

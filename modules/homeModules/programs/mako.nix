@@ -57,10 +57,8 @@
               width = 400;
             }
             (mkColorRules {
-              gamemode = "#${base0C}";
-              kill = "#${base08}";
-              player = "#${base0E}";
               system = "#${base09}";
+              player = "#${base0E}";
             })
             (mkProgressRules {
               audio = "#${base0B}";

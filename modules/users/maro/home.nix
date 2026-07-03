@@ -24,6 +24,7 @@
       self.homeModules.polkit-gnome
       self.homeModules.ssh-agent
       self.homeModules.sunsetr
+      self.homeModules.swayidle
       self.homeModules.udiskie
       self.homeModules.waybar
       self.homeModules.yazi

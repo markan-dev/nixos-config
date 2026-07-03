@@ -63,15 +63,15 @@
 
         spawn-sh-at-startup = [
           "${lib.getExe pkgs.swaybg} -i $WALLPAPER -m fill"
-          "${lib.getExe pkgs.wl-clip-persist} --clipboard regular"
         ];
 
         spawn-at-startup = with pkgs; [
+          (lib.getExe kitty)
           (lib.getExe pkgs'.element-desktop)
           (lib.getExe pkgs'.zen-browser)
-          (lib.getExe kitty)
           (lib.getExe sunsetr)
           (lib.getExe waybar)
+          [(lib.getExe pkgs.wl-clip-persist) "--clipboard" "regular"]
         ];
 
         window-rules = builtins.concatLists [
@@ -293,7 +293,7 @@
               "A".spawn = [terminal "-e" (lib.getExe pkgs'.wiremix)];
               "B".spawn = [terminal "-e" (lib.getExe pkgs.bluetui)];
               "C".spawn = [terminal "-e" (lib.getExe pkgs'.libqalculate)];
-              "D".spawn-sh = "${terminal} -e ${lib.getExe pkgs.dua} i $HOME";
+              "D".spawn = "${terminal} -e ${lib.getExe pkgs.dua} i";
               "E".spawn = [terminal "-e" (lib.getExe pkgs'.yazi)];
               "F".fullscreen-window = {};
               "G".toggle-column-tabbed-display = {};
