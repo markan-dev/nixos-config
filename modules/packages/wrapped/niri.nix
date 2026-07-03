@@ -89,6 +89,12 @@
               ];
               open-maximized = true;
             }
+            {
+              matches = [
+                {app-id = "at.yrlf.wl_mirror";}
+              ];
+              open-fullscreen = true;
+            }
           ]
           (mkStartupAppWorkspaces {
             "1" = [
