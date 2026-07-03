@@ -6,9 +6,8 @@
   }: {
     services.swayidle = let
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
-      lock = lib.getExe pkgs.hyprlock;
-      display = status: "${lib.getExe pkgs.niri} msg action power-${status}-monitors";
-      mkEvents = lib.mapAttrsToList (event: command: {inherit event command;});
+      lock = lib.getExe pkgs'.lock-screen;
+      powerOnMonitors = "${lib.getExe pkgs.niri} msg action power-on-monitors";
     in {
       enable = true;
       timeouts = [
@@ -21,20 +20,15 @@
           command = lock;
         }
         {
-          timeout = 300;
-          command = display "off";
-          resumeCommand = display "on";
-        }
-        {
           timeout = 1800;
-          command = "${pkgs.systemd}/bin/systemctl suspend";
+          command = "${lib.getExe' pkgs.systemd "systemctl"} suspend";
         }
       ];
-      events = mkEvents {
-        before-sleep = "${display "off"}; ${lock}";
-        after-resume = display "on";
-        lock = "${display "off"}; ${lock}";
-        unlock = display "on";
+      events = {
+        after-resume = powerOnMonitors;
+        before-sleep = lock;
+        inherit lock;
+        unlock = powerOnMonitors;
       };
     };
   };

@@ -268,7 +268,7 @@
             (mkBindsWithMod "Mod+Ctrl" {
               "E".quit = _: {props.skip-confirmation = true;};
               "H".spawn = ["systemctl" "sleep"];
-              "L".spawn = lib.getExe pkgs.hyprlock;
+              "L".spawn = lib.getExe pkgs'.lock-screen;
               "R".spawn = ["systemctl" "reboot"];
               "S".spawn = ["systemctl" "poweroff"];
             })
