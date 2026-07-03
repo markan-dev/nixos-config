@@ -1,7 +1,6 @@
-{self, ...}: {
+{
   flake.homeModules.helix = {
     lib,
-    osConfig,
     pkgs,
     ...
   }: {
@@ -11,20 +10,6 @@
       };
       nixd = {
         command = lib.getExe pkgs.nixd;
-        config = {
-          nixd = {
-            config.nixd = let
-              flake = ''(builtins.getFlake "${toString self}")'';
-              nixosOpts = "${flake}.nixosConfigurations.${osConfig.networking.hostName}.options";
-            in {
-              nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
-              options = {
-                nixos.expr = nixosOpts;
-                home-manager.expr = "${nixosOpts}.home-manager.users.type.getSubOptions []";
-              };
-            };
-          };
-        };
       };
       hx-lsp = {
         command = lib.getExe pkgs.hx-lsp;
@@ -63,6 +48,7 @@
       };
       mpls = {
         command = lib.getExe pkgs.mpls;
+        args = ["--theme" "dark"];
       };
       marksman = {
         command = lib.getExe pkgs.marksman;
