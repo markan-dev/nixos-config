@@ -15,9 +15,11 @@
       self.nixosModules.common-features
       self.nixosModules.docker
       self.nixosModules.home-manager
+      self.nixosModules.iwd
       self.nixosModules.localsend
       self.nixosModules.niri
       self.nixosModules.obs-studio
+      self.nixosModules.pipewire
       self.nixosModules.steam
       self.nixosModules.udisks2
       self.nixosModules.vial
