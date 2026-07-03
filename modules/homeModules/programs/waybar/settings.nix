@@ -65,7 +65,7 @@
               format-disconnected = "󰤯  ×";
               max-length = 20;
               on-click = cfg.networkManager;
-              tooltip = false;
+              tooltip-format = "{essid}";
             };
 
             bluetooth = {
@@ -75,7 +75,7 @@
               format-off = "󰂯  off";
               format-disabled = "󰂲";
               on-click = cfg.bluetoothCli;
-              tooltip = false;
+              tooltip-format = "{device_alias}";
             };
 
             backlight = {
@@ -103,7 +103,7 @@
               on-scroll-up = "${lib.getExe pkgs'.change-volume} 5";
               on-scroll-down = "${lib.getExe pkgs'.change-volume} -5";
               on-click = cfg.audioController;
-              tooltip = false;
+              tooltip-format = "{desc}";
             };
 
             battery = {
@@ -127,8 +127,7 @@
                 ];
                 plugged = "";
               };
-              interval = 5;
-              tooltip = false;
+              tooltip-format = "{time}";
             };
 
             clock = {
