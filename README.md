@@ -63,7 +63,7 @@ ssh-keygen -t ed25519 -a 100
 Clone this repository to home directory:
 
 ```bash
-git clone https://codeberg.org/markan/nixos-config ~/nixos-config
+git clone git@codeberg.org:markan/nixos-config ~/nixos-config
 ```
 
 ## License
