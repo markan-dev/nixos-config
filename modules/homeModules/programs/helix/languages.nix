@@ -40,6 +40,7 @@
         language-servers = [
           "marksman"
           "rumdl"
+          "mpls"
           "harper-ls"
           "hx-lsp"
         ];

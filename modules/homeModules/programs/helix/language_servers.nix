@@ -61,6 +61,9 @@
         command = lib.getExe pkgs.ruff;
         args = ["server"];
       };
+      mpls = {
+        command = lib.getExe pkgs.mpls;
+      };
       marksman = {
         command = lib.getExe pkgs.marksman;
       };
