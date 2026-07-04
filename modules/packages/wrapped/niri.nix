@@ -311,6 +311,7 @@
               "W".spawn = lib.getExe pkgs'.zen-browser;
               "X".spawn = lib.getExe pkgs'.force-kill;
               "Y".center-column = {};
+              "Z".spawn = [terminal "-e" (lib.getExe pkgs.calcure)];
             })
             {
               "Print" = _: {

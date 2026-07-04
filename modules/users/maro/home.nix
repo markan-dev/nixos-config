@@ -11,6 +11,7 @@
   }: {
     imports = [
       inputs.nix-colors.homeManagerModules.default
+      self.homeModules.calcure
       self.homeModules.common-features
       self.homeModules.element-desktop
       self.homeModules.fish
@@ -40,6 +41,7 @@
       audioController = "${terminal} -e ${lib.getExe pkgs'.wiremix}";
       audioPlayer = "${terminal} -e ${lib.getExe pkgs.mpv}";
       bluetoothCli = "${terminal} -e ${lib.getExe pkgs.bluetui}";
+      calendar = "${terminal} -e ${lib.getExe pkgs.calcure}";
       documentViewer = lib.getExe pkgs.zathura;
       editor = "${terminal} -e ${terminalEditor}";
       fileExplorer = "${terminal} -e ${lib.getExe pkgs'.yazi}";
@@ -141,6 +143,7 @@
           inherit
             audioController
             bluetoothCli
+            calendar
             fontFamily
             networkManager
             ;

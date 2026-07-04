@@ -9,6 +9,7 @@
       waybar = {
         audioController = lib.mkOption {};
         bluetoothCli = lib.mkOption {};
+        calendar = lib.mkOption {};
         networkManager = lib.mkOption {};
       };
     };
@@ -142,6 +143,7 @@
                   today = "<span color='#${base08}'>{}</span>";
                 };
               };
+              on-click = cfg.calendar;
               actions = {
                 on-scroll-up = "shift_up";
                 on-scroll-down = "shift_down";
