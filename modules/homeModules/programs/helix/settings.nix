@@ -14,6 +14,15 @@
         theme = "onedark";
 
         editor = {
+          auto-pairs = {
+            "(" = ")";
+            "{" = "}";
+            "[" = "]";
+            "\"" = "\"";
+            "`" = "`";
+            "<" = ">";
+          };
+
           color-modes = true;
           completion-timeout = 5;
           completion-trigger-len = 1;
