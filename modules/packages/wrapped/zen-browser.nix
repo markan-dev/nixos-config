@@ -6,7 +6,7 @@
   }: let
     mkTemplateParams = params:
       params
-      |> lib.mapAttrsToList (name: value: "${name}=${value}")
+      |> lib.mapAttrsToList (name: value: lib.concatStrings [name "=" value])
       |> lib.concatStringsSep "&";
 
     mkSearchEngines = lib.mapAttrsToList (
@@ -17,7 +17,8 @@
         alias,
       }: {
         Name = name;
-        URLTemplate = "${template}?${mkTemplateParams params}";
+        URLTemplate =
+          lib.concatStrings [template "?" (mkTemplateParams params)];
         IconURL = icon;
         Alias = alias;
       }

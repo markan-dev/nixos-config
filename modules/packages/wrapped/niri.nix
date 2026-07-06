@@ -49,7 +49,8 @@
 
     mkBindsWithMod = mod:
       lib.mapAttrs' (
-        bind: action: lib.nameValuePair "${mod}+${bind}" action
+        bind: action:
+          lib.nameValuePair (lib.concatStrings [mod "+" bind]) action
       );
   in {
     packages.niri = inputs.wrapper-modules.wrappers.niri.wrap {

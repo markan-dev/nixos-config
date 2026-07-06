@@ -12,18 +12,20 @@
     config = let
       devTools = config.prefs.zen-browser.devTools;
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
-      stringify = c:
-        if builtins.isBool c
+
+      serialize = c:
+        if builtins.isString c
+        then ''"${c}"''
+        else if lib.isBool c
         then
           if c
           then "true"
           else "false"
-        else if builtins.isInt c || builtins.isFloat c
-        then toString c
-        else ''"${c}"'';
+        else toString c;
+
       mkPreferences = prefs:
         prefs
-        |> lib.mapAttrsToList (n: v: ''user_pref("${n}", ${stringify v});'')
+        |> lib.mapAttrsToList (n: v: ''user_pref("${n}", ${serialize v});'')
         |> lib.concatLines;
     in {
       home.packages = [
@@ -31,17 +33,19 @@
       ];
 
       xdg.configFile = {
-        "zen/profiles.ini".text = ''
-          [General]
-          StartWithLastProfile=1
-          Version=2
+        "zen/profiles.ini".text = lib.generators.toINI {} {
+          General = {
+            StartWithLastProfile = 1;
+            Version = 2;
+          };
 
-          [Profile0]
-          Default=1
-          IsRelative=1
-          Name=default
-          Path=default
-        '';
+          Profile0 = {
+            Default = 1;
+            IsRelative = 1;
+            Name = "default";
+            Path = "default";
+          };
+        };
 
         "zen/default/user.js".text = with config.colorScheme.palette;
           mkPreferences {
