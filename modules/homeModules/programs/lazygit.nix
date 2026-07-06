@@ -31,6 +31,10 @@
             skipSwitchWorktreeOnCheckoutWarning = true;
             showRandomTip = false;
             showCommandLog = false;
+            spinner = {
+              frames = ["⣾" "⣷" "⣯" "⣟" "⡿" "⢿" "⣻" "⣽"];
+              rate = 80;
+            };
           };
 
           git = {
