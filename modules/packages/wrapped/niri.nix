@@ -138,6 +138,7 @@
             width = 2;
             active-color = "#${base0D}";
             inactive-color = "#${base04}";
+            urgent-color = "#${base08}";
           };
 
           tab-indicator = {
@@ -147,6 +148,7 @@
             gaps-between-tabs = 8;
             active-color = "#${base09}";
             inactive-color = "#${base04}";
+            urgent-color = "#${base08}";
           };
 
           insert-hint = {
