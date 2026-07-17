@@ -26,10 +26,14 @@
           color-modes = true;
           completion-timeout = 5;
           completion-trigger-len = 1;
+          cursorline = true;
           end-of-line-diagnostics = "warning";
           indent-guides.render = true;
           inline-diagnostics.cursor-line = "hint";
-          lsp.display-progress-messages = true;
+          line-number = "relative";
+          lsp = {
+            display-progress-messages = true;
+          };
           rulers = [80];
           scrolloff = 30;
 
