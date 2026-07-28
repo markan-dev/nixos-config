@@ -17,8 +17,8 @@
       ];
     pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
   in {
-    programs.helix.settings.keys = {
-      normal = {
+    programs.helix.settings.keys = let
+      keymaps = {
         space = {
           e = mkOpener [
             ":sh rm -f /tmp/unique-file-h21a434"
@@ -48,6 +48,9 @@
           ":insert-output ${lib.getExe pkgs'.lazygit} > /dev/tty"
         ];
       };
+    in {
+      normal = keymaps;
+      select = keymaps;
     };
   };
 }
