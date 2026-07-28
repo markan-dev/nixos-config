@@ -7,7 +7,7 @@
       );
   in {
     programs.yazi.settings.open = {
-      rules = mkOpenRules ["select_app" "reveal"] [
+      rules = mkOpenRules ["reveal" "select_app"] [
         {
           url = "bulk-{create,rename}.txt";
           use = ["blocking_edit"];
