@@ -12,12 +12,12 @@
     };
 
     config = {
-      home.pointerCursor =
-        {
-          gtk.enable = true;
-          size = 24;
-        }
-        // config.prefs.pointer-cursor;
+      home.pointerCursor = with config.prefs.pointer-cursor; {
+        inherit name package;
+        enable = true;
+        gtk.enable = true;
+        size = 24;
+      };
     };
   };
 }
