@@ -58,6 +58,7 @@
 
       home = {
         packages = with pkgs; [
+          audacity
           bluetui
           bottom
           devenv
