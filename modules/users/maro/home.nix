@@ -19,6 +19,7 @@
       self.homeModules.git
       self.homeModules.helix
       self.homeModules.hyprlock
+      self.homeModules.keepassxc
       self.homeModules.kitty
       self.homeModules.lazygit
       self.homeModules.librewolf
