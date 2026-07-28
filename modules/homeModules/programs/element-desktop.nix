@@ -1,7 +1,7 @@
 {self, ...}: {
   flake.homeModules.element-desktop = {
-    config,
     lib,
+    config,
     pkgs,
     ...
   }: {
@@ -19,11 +19,11 @@
         package = pkgs'.element-desktop;
 
         settings = {
-          default_theme = "custom-default";
+          default_theme = "custom-dark";
           setting_defaults = {
             custom_themes = with config.colorScheme.palette; [
               {
-                name = "default";
+                name = "dark";
                 is_dark = true;
 
                 fonts = {
@@ -34,7 +34,6 @@
                 colors = {
                   roomlist-separator-color = "#${base04}";
                   timeline-background-color = "#${base00}";
-                  timeline-highlights-color = "#${base01}";
                 };
               }
             ];
