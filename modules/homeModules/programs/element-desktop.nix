@@ -34,6 +34,7 @@
                 colors = {
                   roomlist-separator-color = "#${base04}";
                   timeline-background-color = "#${base00}";
+                  timeline-highlights-color = "#${base01}";
                 };
               }
             ];
