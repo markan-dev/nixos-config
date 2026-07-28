@@ -13,6 +13,7 @@
       self.nixosModules.maroUser
 
       self.nixosModules.common-features
+      self.nixosModules.greetd
       self.nixosModules.home-manager
       self.nixosModules.iwd
       self.nixosModules.niri
