@@ -12,20 +12,11 @@
     config = let
       devTools = config.prefs.zen-browser.devTools;
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
-
-      serialize = c:
-        if builtins.isString c
-        then ''"${c}"''
-        else if lib.isBool c
-        then
-          if c
-          then "true"
-          else "false"
-        else toString c;
+      profileName = "profile0";
 
       mkPreferences = prefs:
         prefs
-        |> lib.mapAttrsToList (n: v: ''user_pref("${n}", ${serialize v});'')
+        |> lib.mapAttrsToList (n: v: ''user_pref("${n}", ${lib.toJSON v});'')
         |> lib.concatLines;
     in {
       home.packages = [
@@ -42,12 +33,12 @@
           Profile0 = {
             Default = 1;
             IsRelative = 1;
-            Name = "default";
-            Path = "default";
+            Name = profileName;
+            Path = profileName;
           };
         };
 
-        "zen/default/user.js".text = with config.colorScheme.palette;
+        "zen/${profileName}/user.js".text = with config.colorScheme.palette;
           mkPreferences {
             "cookiebanners.service.mode" = 2;
             "cookiebanners.service.mode.privateBrowsing" = 2;
