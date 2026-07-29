@@ -25,25 +25,15 @@
     );
 
     mkExtensions = extensions:
-      lib.mergeAttrsList [
-        {"*".installation_mode = "blocked";}
-        (extensions
-          |> builtins.mapAttrs (
-            _: {
-              urlId,
-              pin ? false,
-              privateMode ? false,
-            }: {
-              install_url = "https://addons.mozilla.org/en-US/firefox/downloads/latest/${urlId}/latest.xpi";
-              installation_mode = "force_installed";
-              private_browsing = privateMode;
-              default_area =
-                if pin
-                then "navbar"
-                else "menupanel";
-            }
-          ))
-      ];
+      extensions
+      |> builtins.mapAttrs (
+        _: urlId: {
+          install_url = "https://addons.mozilla.org/en-US/firefox/downloads/latest/${urlId}/latest.xpi";
+          installation_mode = "force_installed";
+          private_browsing = true;
+          default_area = "navbar";
+        }
+      );
   in {
     packages.zen-browser = pkgs.wrapFirefox inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.zen-browser-unwrapped {
       extraPolicies = {
@@ -72,26 +62,9 @@
         };
 
         ExtensionSettings = mkExtensions {
-          "78272b6fa58f4a1abaac99321d503a20@proton.me" = {
-            urlId = "proton-pass";
-            pin = true;
-            privateMode = true;
-          };
-          "uBlock0@raymondhill.net" = {
-            urlId = "ublock-origin";
-            pin = true;
-            privateMode = true;
-          };
-          "jid1-MnnxcxisBPnSXQ@jetpack" = {
-            urlId = "privacy-badger17";
-            pin = true;
-            privateMode = true;
-          };
-          "CanvasBlocker@kkapsner.de" = {
-            urlId = "canvasblocker";
-            pin = true;
-            privateMode = true;
-          };
+          "CanvasBlocker@kkapsner.de" = "canvasblocker";
+          "keepassxc-browser@keepassxc.org" = "keepassxc-browser";
+          "uBlock0@raymondhill.net" = "ublock-origin";
         };
 
         FirefoxHome = {
@@ -104,11 +77,6 @@
           SponsoredTopSites = false;
           Stories = false;
           TopSites = false;
-        };
-
-        DNSOverHTTPS = {
-          Enabled = true;
-          ProviderURL = "https://firefox.dns.nextdns.io/";
         };
 
         SearchEngines = {
@@ -182,7 +150,6 @@
           "network.trr.mode" = 3;
           "places.history.enabled" = false;
           "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-          "widget.use-xdg-desktop-portal.file-picker" = 1;
         };
       };
     };

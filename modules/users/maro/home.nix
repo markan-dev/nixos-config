@@ -22,7 +22,6 @@
       self.homeModules.keepassxc
       self.homeModules.kitty
       self.homeModules.lazygit
-      self.homeModules.librewolf
       self.homeModules.mako
       self.homeModules.polkit-gnome
       self.homeModules.ssh-agent
@@ -31,6 +30,7 @@
       self.homeModules.udiskie
       self.homeModules.waybar
       self.homeModules.yazi
+      self.homeModules.zen-browser
     ];
 
     config = let
@@ -53,7 +53,7 @@
       terminal = lib.getExe pkgs.kitty;
       terminalEditor = lib.getExe pkgs'.helix;
       videoPlayer = lib.getExe pkgs.mpv;
-      webBrowser = lib.getExe pkgs'.librewolf;
+      webBrowser = lib.getExe pkgs'.zen-browser;
     in {
       colorScheme = inputs.nix-colors.colorSchemes.onedark;
 
@@ -137,7 +137,7 @@
         hyprlock = {inherit fontFamily;};
         kitty = {inherit fontFamily;};
         mako = {inherit fontFamily;};
-        librewolf = {inherit fontFamily;};
+        zen-browser = {inherit fontFamily;};
 
         lazygit = {inherit terminalEditor;};
 

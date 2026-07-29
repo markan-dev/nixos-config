@@ -18,9 +18,8 @@
           --custom-color: #${base07};
           --custom-bookmarks: #${base0C};
           --custom-extensions: #${base0C};
-          --custom-proton-pass: #${base0E};
           --custom-canvasblocker: #${base0B};
-          --custom-privacy-badger: #${base0A};
+          --custom-keepassxc: #${base0A};
           --custom-ublock: #${base08};
           --custom-menu: #${base09};
           --custom-close: #${base09};
@@ -159,15 +158,15 @@
             padding-right: 4px;
           }
 
-          #canvasblocker_kkapsner_de-BAP .toolbarbutton-badge {
+          #keepassxc-browser_keepassxc_org-BAP .toolbarbutton-badge {
             &, &::before {
-              color: var(--custom-canvasblocker) !important;
+              color: var(--custom-keepassxc) !important;
             }
           }
 
-          #jid1-mnnxcxisbpnsxq_jetpack-BAP .toolbarbutton-badge {
+          #canvasblocker_kkapsner_de-BAP .toolbarbutton-badge {
             &, &::before {
-              color: var(--custom-privacy-badger) !important;
+              color: var(--custom-canvasblocker) !important;
             }
           }
 
@@ -182,25 +181,14 @@
             }
           }
 
-          #jid1-mnnxcxisbpnsxq_jetpack-BAP,
           #canvasblocker_kkapsner_de-BAP,
+          #keepassxc-browser_keepassxc_org-BAP,
           #ublock0_raymondhill_net-BAP {
             .toolbarbutton-badge {
               &::before {
                 content: " ";
                 padding-inline: 1px 5px;
               }
-            }
-          }
-
-          #\37 8272b6fa58f4a1abaac99321d503a20_proton_me-BAP .toolbarbutton-badge {
-            &, &::before {
-              color: var(--custom-proton-pass) !important;
-            }
-
-            &::before {
-              content: " ";
-              padding-right: 5px;
             }
           }
 
@@ -211,11 +199,9 @@
           }
 
           #unified-extensions-button,
+          #keepassxc-browser_keepassxc_org-BAP,
           #canvasblocker_kkapsner_de-BAP,
-          #\37 8272b6fa58f4a1abaac99321d503a20_proton_me-BAP,
-          #\37 esoorv3_alefvanoon_anonaddy_me-BAP,
           #ublock0_raymondhill_net-BAP,
-          #jid1-mnnxcxisbpnsxq_jetpack-BAP,
           #PanelUI-menu-button {
             cursor: pointer !important;
             margin-right: 20px !important;
