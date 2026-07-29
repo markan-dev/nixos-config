@@ -1,4 +1,4 @@
-{inputs, ...}: {
+{
   perSystem = {
     lib,
     pkgs,
@@ -35,7 +35,7 @@
         }
       );
   in {
-    packages.zen-browser = pkgs.wrapFirefox inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.zen-browser-unwrapped {
+    packages.librewolf = pkgs.wrapFirefox pkgs.librewolf-unwrapped {
       extraPolicies = {
         AutofillAddressEnabled = true;
         AutofillCreditCardEnabled = false;
@@ -123,33 +123,6 @@
             "Wikipedia (en)"
             "Perplexity"
           ];
-        };
-
-        Preferences = {
-          "browser.aboutConfig.showWarning" = false;
-          "browser.cache.offline.enable" = false;
-          "browser.display.document_color_use" = 0;
-          "browser.gesture.swipe.left" = "";
-          "browser.gesture.swipe.right" = "";
-          "browser.newtabpage.activity-stream.default.sites" = "";
-          "browser.search.region" = "US";
-          "browser.search.separatePrivateDefault" = false;
-          "browser.search.suggest.enabled.private" = true;
-          "browser.startup.page" = 1;
-          "browser.tabs.warnOnClose" = false;
-          "browser.translations.automaticallyPopup" = false;
-          "browser.urlbar.speculativeConnect.enable" = false;
-          "browser.warnOnQuitShortcut" = false;
-          "dom.battery.enabled" = false;
-          "dom.event.clipboardevents.enabled" = false;
-          "general.autoScroll" = true;
-          "media.navigator.enabled" = false;
-          "media.videocontrols.picture-in-picture.enabled" = false;
-          "media.webspeech.synth.dont_notify_on_error" = true;
-          "network.cookie.cookieBehavior" = 1;
-          "network.trr.mode" = 3;
-          "places.history.enabled" = false;
-          "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
         };
       };
     };

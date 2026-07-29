@@ -69,7 +69,7 @@
         spawn-at-startup = with pkgs; [
           (lib.getExe kitty)
           (lib.getExe pkgs'.element-desktop)
-          (lib.getExe pkgs'.zen-browser)
+          (lib.getExe pkgs'.librewolf)
           (lib.getExe sunsetr)
           (lib.getExe waybar)
           [(lib.getExe pkgs.wl-clip-persist) "--clipboard" "regular"]
@@ -84,7 +84,7 @@
             }
             {
               matches = [
-                {app-id = "zen";}
+                {app-id = "librewolf";}
                 {app-id = "gimp";}
                 {title = "Element";}
               ];
@@ -102,7 +102,7 @@
               {app-id = "kitty";}
             ];
             "2" = [
-              {app-id = "zen";}
+              {app-id = "librewolf";}
             ];
             "3" = [
               {title = "Element";}
@@ -311,7 +311,7 @@
               "T".spawn = terminal;
               "U".toggle-window-floating = {};
               "V".switch-focus-between-floating-and-tiling = {};
-              "W".spawn = lib.getExe pkgs'.zen-browser;
+              "W".spawn = lib.getExe pkgs'.librewolf;
               "X".spawn = lib.getExe pkgs'.force-kill;
               "Y".center-column = {};
               "Z".spawn = [terminal "-e" (lib.getExe pkgs.calcure)];
