@@ -13,8 +13,6 @@
 
         echo "''${icons[index]}"
       '';
-
-      runtimeInputs = [];
     };
   };
 }
