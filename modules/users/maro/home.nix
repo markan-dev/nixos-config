@@ -98,7 +98,7 @@
             terminalEditor
             ;
           username = "maro";
-          dirs = ["Work" "Shortcuts"];
+          dirs = ["Work" "Shortcuts" ".secrets"];
           wallpaper = ./wallpaper.png;
         };
 
