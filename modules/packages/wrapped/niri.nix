@@ -67,6 +67,7 @@
         ];
 
         spawn-at-startup = with pkgs; [
+          (lib.getExe keepassxc)
           (lib.getExe kitty)
           (lib.getExe pkgs'.element-desktop)
           (lib.getExe pkgs'.librewolf)
@@ -296,7 +297,7 @@
               "A".spawn = [terminal "-e" (lib.getExe pkgs'.wiremix)];
               "B".spawn = [terminal "-e" (lib.getExe pkgs.bluetui)];
               "C".spawn = [terminal "-e" (lib.getExe pkgs'.libqalculate)];
-              "D".spawn = "${terminal} -e ${lib.getExe pkgs.dua} i";
+              "D".spawn = [terminal "-e" (lib.getExe pkgs.dua) "i"];
               "E".spawn = [terminal "-e" (lib.getExe pkgs'.yazi)];
               "F".fullscreen-window = {};
               "G".toggle-column-tabbed-display = {};
