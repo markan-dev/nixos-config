@@ -75,7 +75,6 @@
           pkgs'.helix
           pkgs'.libqalculate
           pkgs'.wiremix
-          secretspec
           simple-scan
           vlc
           zathura
