@@ -67,7 +67,6 @@
         ];
 
         spawn-at-startup = with pkgs; [
-          (lib.getExe keepassxc)
           (lib.getExe kitty)
           (lib.getExe pkgs'.element-desktop)
           (lib.getExe pkgs'.librewolf)
