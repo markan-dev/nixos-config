@@ -14,20 +14,6 @@
       hx-lsp = {
         command = lib.getExe pkgs.hx-lsp;
       };
-      harper-ls = {
-        command = lib.getExe pkgs.harper;
-        args = ["--stdio"];
-        config.harper-ls = {
-          linters = {
-            SentenceCapitalization = false;
-            Spaces = false;
-          };
-          markdown = {
-            IgnoreLinkTitle = true;
-          };
-          diagnosticSeverity = "warning";
-        };
-      };
       rust-analyzer = {
         command = lib.getExe pkgs.rust-analyzer;
         config = {
