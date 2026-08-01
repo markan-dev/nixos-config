@@ -13,6 +13,7 @@
       inputs.nix-colors.homeManagerModules.default
       self.homeModules.calcure
       self.homeModules.common-features
+      self.homeModules.direnv
       self.homeModules.element-desktop
       self.homeModules.fish
       self.homeModules.fuzzel
@@ -62,7 +63,6 @@
           audacity
           bluetui
           bottom
-          devenv
           dua
           feh
           impala
@@ -82,10 +82,10 @@
         ];
 
         shellAliases = {
-          nud = "sudo nix flake update --flake ${flakeDir}";
-          nrb = "${lib.getExe pkgs.nh} os switch ${flakeDir}";
+          nfu = "sudo nix flake update --flake ${flakeDir}";
+          nrs = "${lib.getExe pkgs.nh} os switch ${flakeDir}";
           ncg = "${lib.getExe pkgs.nh} clean all";
-          nde = "${lib.getExe pkgs'.new-dev-env} ${flakeDir}";
+          nds = "${lib.getExe pkgs'.new-dev-shell} ${flakeDir}";
         };
       };
 
@@ -127,7 +127,6 @@
         };
 
         fish.shellInit = ''
-          devenv hook fish | source
           zoxide init fish | source
         '';
 
