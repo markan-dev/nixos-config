@@ -4,48 +4,45 @@
     pkgs,
     ...
   }: let
-    mkOpener = commands:
-      lib.concatLists [
-        [":write-all"]
-        commands
-        [
-          ":redraw"
-          ":reload-all"
-          ":set mouse false"
-          ":set mouse true"
-        ]
-      ];
     pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
   in {
     programs.helix.settings.keys = let
       keymaps = {
         space = {
-          e = mkOpener [
-            ":sh rm -f /tmp/unique-file-h21a434"
-            '':insert-output ${lib.getExe pkgs'.yazi} "%{buffer_name}" --chooser-file=/tmp/unique-file-h21a434''
-            ":sh printf '\x1b[?1049h\x1b[?2004h' > /dev/tty"
-            ":open %sh{cat /tmp/unique-file-h21a434}"
+          e = [
+            '':sh rm -f /tmp/unique-file1''
+            '':insert-output yazi "%{buffer_name}" --chooser-file=/tmp/unique-file1''
+            '':sh printf "\x1b[?1049h\x1b[?2004h" > /dev/tty''
+            '':open %sh{cat /tmp/unique-file1}''
+            '':redraw''
+            '':reload-all''
+            '':set mouse false''
+            '':set mouse true''
           ];
-          E = mkOpener [
-            ":sh rm -f /tmp/unique-file-h21a434"
-            '':insert-output ${lib.getExe pkgs'.yazi} --chooser-file=/tmp/unique-file-h21a434''
-            ":sh printf '\x1b[?1049h\x1b[?2004h' > /dev/tty"
-            ":open %sh{cat /tmp/unique-file-h21a434}"
+          E = [
+            '':sh rm -f /tmp/unique-file2''
+            '':insert-output yazi --chooser-file=/tmp/unique-file2''
+            '':sh printf "\x1b[?1049h\x1b[?2004h" > /dev/tty''
+            '':open %sh{cat /tmp/unique-file2}''
+            '':redraw''
+            '':reload-all''
+            '':set mouse false''
+            '':set mouse true''
           ];
-          q = ":buffer-close-others";
+          u = ":reset-diff-change";
+          q = ":buffer-close";
+          Q = ":buffer-close-others";
+          o = [
+            "split_selection_on_newline"
+            ":sort"
+            "merge_selections"
+          ];
         };
-        C-k = [
-          "split_selection_on_newline"
-          ":sort"
-          "merge_selections"
-        ];
-        C-h = ":reset-diff-change";
-        C-q = ":buffer-close";
-        C-r = mkOpener [
-          ":insert-output ${lib.getExe pkgs.scooter} --no-stdin > /dev/tty"
-        ];
-        C-g = mkOpener [
-          ":insert-output ${lib.getExe pkgs'.lazygit} > /dev/tty"
+        C-r = [
+          '':write-all''
+          '':insert-output ${lib.getExe pkgs'.find-and-replace} "%{selection}" >/dev/tty''
+          '':redraw''
+          '':reload-all''
         ];
       };
     in {
