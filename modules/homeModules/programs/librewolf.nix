@@ -26,10 +26,12 @@
             isDefault = true;
 
             userChrome = ''
-              #nav-bar, #navigator-toolbox {
-                *, *::before, *::after {
-                  font-family: ${cfg.fontFamily};
-                }
+              * {
+                font-family: ${cfg.fontFamily};
+              }
+
+              .browser-toolbar > * #alltabs-button {
+                display: none;
               }
             '';
 
