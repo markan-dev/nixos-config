@@ -75,6 +75,7 @@
               "browser.startup.homepage" = "chrome://browser/content/blanktab.html";
               "browser.startup.homepage_override.mstone" = "ignore";
               "browser.startup.page" = 0;
+              "browser.tabs.closeWindowWithLastTab" = false;
               "browser.tabs.crashReporting.sendReport" = false;
               "browser.tabs.searchclipboardfor.middleclick" = false;
               "browser.toolbars.bookmarks.visibility" = "never";
