@@ -70,6 +70,7 @@
           libreoffice-fresh
           mpv
           parted
+          pkgs'.create-zip
           pkgs'.fastfetch
           pkgs'.gimp
           pkgs'.helix
