@@ -10,7 +10,9 @@
           jq -r '.[].name' |
           select-option "Mirror")
 
-        wl-mirror "$output";
+        if [ -n "$output" ]; then
+          wl-mirror "$output";
+        fi
       '';
 
       runtimeInputs = with pkgs; [

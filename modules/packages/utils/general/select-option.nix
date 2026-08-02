@@ -4,7 +4,7 @@
       name = "select-option";
 
       text = ''
-        fuzzel -d --placeholder "$@"
+        fuzzel -d --placeholder "$@" || true
       '';
 
       runtimeInputs = with pkgs; [
