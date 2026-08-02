@@ -92,6 +92,12 @@
             }
             {
               matches = [
+                {app-id = "udiskie";}
+              ];
+              open-floating = true;
+            }
+            {
+              matches = [
                 {app-id = "at.yrlf.wl_mirror";}
               ];
               open-fullscreen = true;
