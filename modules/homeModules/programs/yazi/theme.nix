@@ -10,9 +10,8 @@
         updated_sign = " ";
       };
       mgr = {
-        cwd = {
-          fg = "cyan";
-        };
+        cwd.fg = "cyan";
+
         find_keyword = {
           fg = "yellow";
           bold = true;
@@ -54,7 +53,7 @@
           bg = "yellow";
         };
         border_symbol = "│";
-        border_style = {fg = "gray";};
+        border_style.fg = "gray";
       };
 
       tabs = {
@@ -102,11 +101,11 @@
       };
 
       status = {
-        perm_sep = {fg = "gray";};
-        perm_type = {fg = "blue";};
-        perm_read = {fg = "yellow";};
-        perm_write = {fg = "red";};
-        perm_exec = {fg = "green";};
+        perm_sep.fg = "gray";
+        perm_type.fg = "blue";
+        perm_read.fg = "yellow";
+        perm_write.fg = "red";
+        perm_exec.fg = "green";
 
         progress_label = {
           fg = "white";
@@ -123,7 +122,7 @@
       };
 
       pick = {
-        border = {fg = "blue";};
+        border.fg = "blue";
         active = {
           fg = "magenta";
           bold = true;
@@ -132,18 +131,18 @@
       };
 
       input = {
-        border = {fg = "blue";};
+        border.fg = "blue";
         title = {};
         value = {};
-        selected = {reversed = true;};
+        selected.reversed = true;
       };
 
       cmp = {
-        border = {fg = "blue";};
+        border.fg = "blue";
       };
 
       tasks = {
-        border = {fg = "blue";};
+        border.fg = "blue";
         title = {};
         hovered = {
           fg = "magenta";
@@ -152,17 +151,17 @@
       };
 
       which = {
-        mask = {bg = "black";};
-        cand = {fg = "cyan";};
-        rest = {fg = "darkgray";};
-        desc = {fg = "magenta";};
+        mask.bg = "black";
+        cand.fg = "cyan";
+        rest.fg = "darkgray";
+        desc.fg = "magenta";
         separator = " -> ";
-        separator_style = {fg = "gray";};
+        separator_style.fg = "gray";
       };
 
       help = {
-        on = {fg = "cyan";};
-        run = {fg = "magenta";};
+        on.fg = "cyan";
+        run.fg = "magenta";
         hovered = {
           reversed = true;
           bold = true;
@@ -174,9 +173,9 @@
       };
 
       spot = {
-        border = {fg = "blue";};
-        title = {fg = "blue";};
-        tbl_col = {fg = "cyan";};
+        border.fg = "blue";
+        title.fg = "blue";
+        tbl_col.fg = "cyan";
         tbl_cell = {
           fg = "magenta";
           bg = "darkgray";
@@ -184,9 +183,9 @@
       };
 
       notify = {
-        title_info = {fg = "green";};
-        title_warn = {fg = "yellow";};
-        title_error = {fg = "red";};
+        title_info.fg = "green";
+        title_warn.fg = "yellow";
+        title_error.fg = "red";
       };
 
       filetype = {
