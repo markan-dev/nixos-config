@@ -25,6 +25,7 @@
       self.homeModules.lazygit
       self.homeModules.librewolf
       self.homeModules.mako
+      self.homeModules.nh
       self.homeModules.polkit-gnome
       self.homeModules.ssh-agent
       self.homeModules.sunsetr
@@ -68,7 +69,6 @@
           impala
           libreoffice-fresh
           mpv
-          nh
           parted
           pkgs'.fastfetch
           pkgs'.gimp
@@ -132,6 +132,8 @@
         mako = {inherit fontFamily;};
 
         lazygit = {inherit terminalEditor;};
+
+        nh = {inherit flakeDir;};
 
         waybar = {
           inherit
