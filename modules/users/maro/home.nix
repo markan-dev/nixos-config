@@ -74,19 +74,13 @@
           pkgs'.gimp
           pkgs'.helix
           pkgs'.libqalculate
+          pkgs'.new-dev-shell
           pkgs'.wiremix
           simple-scan
           vlc
           zathura
           zoxide
         ];
-
-        shellAliases = {
-          nfu = "sudo nix flake update --flake ${flakeDir}";
-          nrs = "${lib.getExe pkgs.nh} os switch ${flakeDir}";
-          ncg = "${lib.getExe pkgs.nh} clean all";
-          nds = "${lib.getExe pkgs'.new-dev-shell} ${flakeDir}";
-        };
       };
 
       prefs = {

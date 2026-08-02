@@ -6,11 +6,11 @@
       name = "new-dev-shell";
 
       text = ''
-        config_dir="$1/devshell"
+        config_dir="$HOME/.config/devshell"
 
         template=$(for dir in "$config_dir/templates"/*/; do basename "$dir"; done | select-option "Choose template")
 
-        if [ "$template" ]; then
+        if [ -n "$template" ]; then
           echo "Selected template: $template"
           cp -arvT "$config_dir/common" .
           cp -arvT "$config_dir/templates/$template" .
@@ -20,8 +20,6 @@
           echo "Canceled"
         fi
       '';
-
-      bashOptions = [];
 
       runtimeInputs = with pkgs; [
         pkgs'.select-option

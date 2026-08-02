@@ -40,6 +40,7 @@
       };
 
       xdg.configFile."wallpaper.png".source = cfg.wallpaper;
+      xdg.configFile."devshell".source = ../../../devshell;
 
       gtk = {
         enable = true;
