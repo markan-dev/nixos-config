@@ -8,7 +8,7 @@
       text = ''
         color=$(niri msg pick-color | awk '/Hex:/ {print $2}')
 
-        if [ "$color" ]; then
+        if [ -n "$color" ]; then
           echo -n "$color" | wl-copy
           show "Color saved" "<b><span foreground='$color'>$color</span></b> copied to the clipboard"
         fi

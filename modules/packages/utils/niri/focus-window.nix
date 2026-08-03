@@ -10,7 +10,7 @@
           jq -r '.[] | "(\(.workspace_id)) [\(.app_id)] - \(.title)"' |
           select-option "Focus" --index)
 
-        if [ "$index" ]; then
+        if [ -n "$index" ]; then
           id=$(niri msg --json windows | jq -r --argjson i "$index" '.[$i].id')
           niri msg action focus-window --id "$id"
         fi

@@ -6,13 +6,11 @@
       name = "force-kill";
 
       text = ''
-        pid=$(niri msg --json focused-window | jq '.pid')
+        pid=$(niri msg --json focused-window | jq '.pid // empty')
 
-        if [ "$pid" ]; then
+        if [ -n "$pid" ]; then
           kill "$pid"
           show-system "Killed window with pid: $pid"
-        else
-          show-system "There is no window to kill"
         fi
       '';
 
