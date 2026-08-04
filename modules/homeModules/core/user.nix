@@ -7,9 +7,6 @@
     options.prefs = {
       user = {
         dirs = lib.mkOption {default = [];};
-        fontFamily = lib.mkOption {};
-        terminal = lib.mkOption {};
-        terminalEditor = lib.mkOption {};
         username = lib.mkOption {};
         wallpaper = lib.mkOption {};
       };
@@ -31,20 +28,18 @@
         );
 
         sessionVariables = {
-          EDITOR = cfg.terminalEditor;
-          NIX_BUILD_CORES = 0;
-          TERMINAL = cfg.terminal;
-          VISUAL = cfg.terminalEditor;
           WALLPAPER = "${homeDirectory}/.config/wallpaper.png";
         };
       };
 
-      xdg.configFile."wallpaper.png".source = cfg.wallpaper;
-      xdg.configFile."devshell".source = ../../../devshell;
+      xdg.configFile = {
+        "wallpaper.png".source = cfg.wallpaper;
+        "devshell".source = ../../../devshell;
+      };
 
       gtk = {
         enable = true;
-        font.name = cfg.fontFamily;
+        font.name = "JetBrainsMono Nerd Font";
       };
 
       home.stateVersion = "25.05";

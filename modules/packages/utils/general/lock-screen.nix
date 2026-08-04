@@ -1,5 +1,7 @@
-{
-  perSystem = {pkgs, ...}: {
+{self, ...}: {
+  perSystem = {pkgs, ...}: let
+    pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
+  in {
     packages.lock-screen = pkgs.writeShellApplication {
       name = "lock-screen";
 
@@ -9,7 +11,7 @@
       '';
 
       runtimeInputs = with pkgs; [
-        hyprlock
+        pkgs'.hyprlock
         niri
       ];
     };

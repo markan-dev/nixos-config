@@ -45,7 +45,7 @@
         )
       );
 
-    mkWorkspaceBinds = range: bind: range |> map bind |> lib.mergeAttrsList;
+    genBinds = range: bind: range |> map bind |> lib.mergeAttrsList;
 
     mkBindsWithMod = mod:
       lib.mapAttrs' (
@@ -67,11 +67,13 @@
         ];
 
         spawn-at-startup = with pkgs; [
-          (lib.getExe kitty)
           (lib.getExe pkgs'.element-desktop)
+          (lib.getExe pkgs'.kitty)
           (lib.getExe pkgs'.librewolf)
+          (lib.getExe pkgs'.mako)
+          (lib.getExe pkgs'.swayidle)
+          (lib.getExe pkgs'.waybar)
           (lib.getExe sunsetr)
-          (lib.getExe waybar)
           [(lib.getExe pkgs.wl-clip-persist) "--clipboard" "regular"]
         ];
 
@@ -214,7 +216,7 @@
         animations.off = {};
 
         binds = let
-          terminal = lib.getExe pkgs.kitty;
+          terminal = lib.getExe pkgs'.kitty;
         in
           lib.mergeAttrsList [
             (mkBindsWithProps {allow-when-locked = true;} {
@@ -241,7 +243,7 @@
                 "-10"
               ];
             })
-            (mkWorkspaceBinds (lib.range 1 9) (i: {
+            (genBinds (lib.range 1 9) (i: {
               "Mod+${toString i}".focus-workspace = i;
               "Mod+Shift+${toString i}".move-column-to-workspace = i;
             }))
@@ -288,7 +290,7 @@
               "Print".screenshot = _: {props.show-pointer = false;};
 
               "Escape".spawn = [
-                (lib.getExe' pkgs.mako "makoctl")
+                (lib.getExe' pkgs'.mako "makoctl")
                 "dismiss"
                 "-a"
               ];
@@ -296,7 +298,7 @@
               "Comma".consume-or-expel-window-left = {};
               "Period".consume-or-expel-window-right = {};
 
-              "Space".spawn = lib.getExe pkgs.fuzzel;
+              "Space".spawn = lib.getExe pkgs'.fuzzel;
               "Return".spawn = lib.getExe pkgs'.focus-window;
 
               "A".spawn = [terminal "-e" (lib.getExe pkgs'.wiremix)];

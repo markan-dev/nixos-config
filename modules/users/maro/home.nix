@@ -16,46 +16,19 @@
       self.homeModules.direnv
       self.homeModules.element-desktop
       self.homeModules.fish
-      self.homeModules.fuzzel
-      self.homeModules.git
-      self.homeModules.helix
-      self.homeModules.hyprlock
+      self.homeModules.helix-snippets
       self.homeModules.keepassxc
-      self.homeModules.kitty
       self.homeModules.lazygit
       self.homeModules.librewolf
-      self.homeModules.mako
-      self.homeModules.nh
       self.homeModules.polkit-gnome
       self.homeModules.ssh-agent
       self.homeModules.sunsetr
-      self.homeModules.swayidle
       self.homeModules.udiskie
-      self.homeModules.waybar
-      self.homeModules.yazi
+      self.homeModules.yazi-desktop-entry
     ];
 
     config = let
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
-
-      fontFamily = "JetBrainsMono Nerd Font";
-      flakeDir = "${config.home.homeDirectory}/nixos-config";
-
-      audioController = "${terminal} -e ${lib.getExe pkgs'.wiremix}";
-      audioPlayer = "${terminal} -e ${lib.getExe pkgs.mpv}";
-      bluetoothCli = "${terminal} -e ${lib.getExe pkgs.bluetui}";
-      calendar = "${terminal} -e ${lib.getExe pkgs.calcure}";
-      documentViewer = lib.getExe pkgs.zathura;
-      editor = "${terminal} -e ${terminalEditor}";
-      fileExplorer = "${terminal} -e ${lib.getExe pkgs'.yazi}";
-      gitCli = "${terminal} -e ${lib.getExe pkgs'.lazygit} -p";
-      imageEditor = lib.getExe pkgs'.gimp;
-      imageViewer = "${lib.getExe pkgs.feh} -d -.";
-      networkManager = "${terminal} -e ${lib.getExe pkgs.impala}";
-      terminal = lib.getExe pkgs.kitty;
-      terminalEditor = lib.getExe pkgs'.helix;
-      videoPlayer = lib.getExe pkgs.mpv;
-      webBrowser = lib.getExe pkgs'.librewolf;
     in {
       colorScheme = inputs.nix-colors.colorSchemes.onedark;
 
@@ -65,113 +38,63 @@
           bluetui
           bottom
           dua
-          feh
+          gimp
           impala
           libreoffice-fresh
           mpv
+          nh
           parted
           pkgs'.create-zip
           pkgs'.fastfetch
-          pkgs'.gimp
+          pkgs'.feh
+          pkgs'.fuzzel
           pkgs'.helix
+          pkgs'.hyprlock
+          pkgs'.kitty
           pkgs'.libqalculate
+          pkgs'.mako
           pkgs'.new-dev-shell
+          pkgs'.swayidle
+          pkgs'.waybar
           pkgs'.wiremix
+          pkgs'.yazi
           simple-scan
           vlc
           zathura
           zoxide
         ];
+
+        sessionVariables = {
+          NH_OS_FLAKE = "${config.home.homeDirectory}/nixos-config";
+        };
       };
 
       prefs = {
         user = {
-          inherit
-            fontFamily
-            terminal
-            terminalEditor
-            ;
           username = "maro";
           dirs = ["Work" "Shortcuts" ".secrets"];
           wallpaper = ./wallpaper.png;
         };
 
-        defaultApps = {
-          inherit
-            audioPlayer
-            documentViewer
-            editor
-            fileExplorer
-            gitCli
-            imageEditor
-            imageViewer
-            terminal
-            videoPlayer
-            webBrowser
-            ;
-        };
-
-        pointer-cursor = {
-          name = "Bibata-Modern-Ice";
-          package = pkgs.bibata-cursors;
-        };
-
-        git.user = {
-          name = "markan";
-          email = "marek.kandulski@proton.me";
+        defaultApps = let
+          terminal = lib.getExe pkgs'.kitty;
+          openInTerminal = cmd: lib.concatStringsSep " " [terminal "-e" cmd];
+        in {
+          audioPlayer = openInTerminal (lib.getExe pkgs.mpv);
+          documentViewer = lib.getExe pkgs.zathura;
+          editor = openInTerminal (lib.getExe pkgs'.helix);
+          fileExplorer = openInTerminal (lib.getExe pkgs'.yazi);
+          gitCli = openInTerminal "${lib.getExe pkgs'.lazygit} -p";
+          imageEditor = lib.getExe pkgs.gimp;
+          imageViewer = lib.getExe pkgs'.feh;
+          terminal = lib.getExe pkgs'.kitty;
+          videoPlayer = lib.getExe pkgs.mpv;
+          webBrowser = lib.getExe pkgs'.librewolf;
         };
 
         fish.shellInit = ''
           zoxide init fish | source
         '';
-
-        element-desktop = {inherit fontFamily;};
-        fuzzel = {inherit fontFamily;};
-        hyprlock = {inherit fontFamily;};
-        kitty = {inherit fontFamily;};
-        librewolf = {inherit fontFamily;};
-        mako = {inherit fontFamily;};
-
-        lazygit = {inherit terminalEditor;};
-
-        nh = {inherit flakeDir;};
-
-        waybar = {
-          inherit
-            audioController
-            bluetoothCli
-            calendar
-            fontFamily
-            networkManager
-            ;
-        };
-
-        yazi = {
-          goToBinds = {
-            "f" = {
-              dir = flakeDir;
-              desc = "Flake";
-            };
-            "p".dir = "~/Pictures";
-            "s".dir = "~/Shortcuts";
-            "w".dir = "~/Work";
-          };
-
-          openers = {
-            inherit
-              audioPlayer
-              documentViewer
-              editor
-              gitCli
-              imageEditor
-              imageViewer
-              terminal
-              terminalEditor
-              videoPlayer
-              webBrowser
-              ;
-          };
-        };
       };
     };
   };

@@ -1,17 +1,11 @@
 {self, ...}: {
   flake.homeModules.element-desktop = {
-    lib,
     config,
     pkgs,
     ...
   }: {
-    options.prefs = {
-      element-desktop.fontFamily = lib.mkOption {};
-    };
-
     config = let
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
-      fontFamily = config.prefs.element-desktop.fontFamily;
     in {
       services.gnome-keyring.enable = true;
       programs.element-desktop = {
@@ -26,7 +20,9 @@
                 name = "dark";
                 is_dark = true;
 
-                fonts = {
+                fonts = let
+                  fontFamily = "JetBrainsMono Nerd Font";
+                in {
                   general = fontFamily;
                   monospace = fontFamily;
                 };

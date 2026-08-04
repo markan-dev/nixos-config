@@ -1,5 +1,7 @@
-{
-  perSystem = {pkgs, ...}: {
+{self, ...}: {
+  perSystem = {pkgs, ...}: let
+    pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
+  in {
     packages.select-option = pkgs.writeShellApplication {
       name = "select-option";
 
@@ -7,8 +9,8 @@
         fuzzel -d --placeholder "$@" || true
       '';
 
-      runtimeInputs = with pkgs; [
-        fuzzel
+      runtimeInputs = [
+        pkgs'.fuzzel
       ];
     };
   };

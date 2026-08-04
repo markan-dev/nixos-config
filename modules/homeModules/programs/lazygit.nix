@@ -1,16 +1,10 @@
 {self, ...}: {
   flake.homeModules.lazygit = {
-    config,
     lib,
     pkgs,
     ...
   }: {
-    options.prefs = {
-      lazygit.terminalEditor = lib.mkOption {};
-    };
-
     config = let
-      terminalEditor = config.prefs.lazygit.terminalEditor;
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
     in {
       programs.lazygit = {
@@ -44,11 +38,13 @@
             ];
           };
 
-          os = {
-            edit = "${terminalEditor} -- {{filename}}";
-            editAtLine = "${terminalEditor} -- {{filename}}:{{line}}";
-            editAtLineAndWait = "${terminalEditor} -- {{filename}}:{{line}}";
-            openDirInEditor = "${terminalEditor} -- {{dir}}";
+          os = let
+            editor = lib.getExe pkgs'.helix;
+          in {
+            edit = "${editor} -- {{filename}}";
+            editAtLine = "${editor} -- {{filename}}:{{line}}";
+            editAtLineAndWait = "${editor} -- {{filename}}:{{line}}";
+            openDirInEditor = "${editor} -- {{dir}}";
             editInTerminal = true;
           };
         };

@@ -1,23 +1,11 @@
 {
-  flake.homeModules.pointer-cursor = {
-    config,
-    lib,
-    ...
-  }: {
-    options.prefs = {
-      pointer-cursor = {
-        name = lib.mkOption {};
-        package = lib.mkOption {};
-      };
-    };
-
-    config = {
-      home.pointerCursor = with config.prefs.pointer-cursor; {
-        inherit name package;
-        enable = true;
-        gtk.enable = true;
-        size = 24;
-      };
+  flake.homeModules.pointer-cursor = {pkgs, ...}: {
+    home.pointerCursor = {
+      enable = true;
+      gtk.enable = true;
+      name = "Bibata-Modern-Ice";
+      package = pkgs.bibata-cursors;
+      size = 24;
     };
   };
 }

@@ -27,7 +27,7 @@
 
             userChrome = ''
               * {
-                font-family: ${cfg.fontFamily};
+                font-family: JetBrainsMono Nerd Font;
               }
 
               .browser-toolbar > * #alltabs-button {

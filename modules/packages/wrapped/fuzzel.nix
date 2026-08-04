@@ -1,0 +1,45 @@
+{inputs, ...}: {
+  perSystem = {pkgs, ...}: let
+    mkColors = builtins.mapAttrs (_: color: "${color}ff");
+  in {
+    packages.fuzzel = inputs.wrapper-modules.wrappers.fuzzel.wrap {
+      inherit pkgs;
+
+      settings = {
+        main = {
+          dpi-aware = "no";
+          font = "JetBrainsMono Nerd Font:size=13:weight=medium";
+          horizontal-pad = 12;
+          inner-pad = 6;
+          line-height = 34;
+          lines = 6;
+          placeholder = "Run";
+          prompt = ''" ❱ "'';
+          width = 42;
+        };
+
+        colors = with inputs.nix-colors.colorSchemes.onedark.palette;
+          mkColors {
+            background = base01;
+            border = base04;
+            counter = base0D;
+            input = base07;
+            match = base0B;
+            message = base07;
+            placeholder = base04;
+            prompt = base0D;
+            selection = base0D;
+            selection-match = base00;
+            selection-text = base04;
+            text = base07;
+          };
+
+        border = {
+          radius = 16;
+          selection-radius = 8;
+          width = 2;
+        };
+      };
+    };
+  };
+}
