@@ -136,7 +136,6 @@
               today = "<span color='#${base08}'>{}</span>";
             };
           };
-          on-click = openInTerminal (lib.getExe pkgs.calcure);
           actions = {
             on-scroll-up = "shift_up";
             on-scroll-down = "shift_down";

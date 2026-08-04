@@ -11,7 +11,6 @@
   }: {
     imports = [
       inputs.nix-colors.homeManagerModules.default
-      self.homeModules.calcure
       self.homeModules.common-features
       self.homeModules.direnv
       self.homeModules.element-desktop
