@@ -34,7 +34,6 @@
 
       xdg.configFile = {
         "wallpaper.png".source = cfg.wallpaper;
-        "devshell".source = ../../../devshell;
       };
 
       gtk = {

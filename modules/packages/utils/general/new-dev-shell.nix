@@ -6,7 +6,7 @@
       name = "new-dev-shell";
 
       text = ''
-        config_dir="$HOME/.config/devshell"
+        config_dir="$HOME/nixos-config/devshell"
 
         template=$(for dir in "$config_dir/templates"/*/; do basename "$dir"; done | select-option "Choose template")
 
@@ -14,8 +14,7 @@
           echo "Selected template: $template"
           cp -arvT "$config_dir/common" .
           cp -arvT "$config_dir/templates/$template" .
-          devenv allow
-          devenv shell
+          direnv allow
         else
           echo "Canceled"
         fi
@@ -23,7 +22,7 @@
 
       runtimeInputs = with pkgs; [
         pkgs'.select-option
-        devenv
+        direnv
       ];
     };
   };
