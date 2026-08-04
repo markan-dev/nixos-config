@@ -4,7 +4,7 @@
   in {
     users.users.maro = {
       isNormalUser = true;
-      extraGroups = ["wheel"];
+      extraGroups = ["wheel" "dialout" "tty"];
       initialPassword = "maro";
       shell = pkgs.fish;
     };
