@@ -112,7 +112,7 @@
                 desc = "Terminal";
               };
               git_cli = {
-                run = "${openInTerminal (lib.getExe pkgs.lazygit)} -p %s";
+                run = "${openInTerminal (lib.getExe pkgs'.lazygit)} -p %s";
                 desc = "Git CLI";
               };
               create_zip = {
