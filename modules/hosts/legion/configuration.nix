@@ -19,6 +19,7 @@
       self.nixosModules.iwd
       self.nixosModules.localsend
       self.nixosModules.niri
+      self.nixosModules.nix-ld
       self.nixosModules.obs-studio
       self.nixosModules.pipewire
       self.nixosModules.steam
