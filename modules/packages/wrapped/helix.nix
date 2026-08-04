@@ -178,9 +178,8 @@
           superhtml = {
             command = lib.getExe pkgs.superhtml;
           };
-          taplo = {
-            command = lib.getExe pkgs.taplo;
-            args = ["lsp" "stdio"];
+          tombi = {
+            command = lib.getExe pkgs.tombi;
           };
           texlab = {
             command = lib.getExe pkgs.texlab;
@@ -284,7 +283,7 @@
           };
           toml = {
             language-servers = [
-              "taplo"
+              "tombi"
               "hx-lsp"
             ];
           };
