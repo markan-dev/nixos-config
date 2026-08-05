@@ -10,14 +10,20 @@
 
         template=$(for dir in "$config_dir/templates"/*/; do basename "$dir"; done | select-option "Choose template")
 
-        if [ -n "$template" ]; then
-          echo "Selected template: $template"
-          cp -arvT "$config_dir/common" .
-          cp -arvT "$config_dir/templates/$template" .
-          direnv allow
-        else
+        if [ ! -n "$template" ]; then
           echo "Canceled"
+          exit
         fi
+
+        echo "Selected template: $template"
+        echo "Copying files..."
+
+        cp -arT "$config_dir/common" .
+        cp -arT "$config_dir/templates/$template" .
+
+        echo "done."
+
+        direnv allow
       '';
 
       runtimeInputs = with pkgs; [

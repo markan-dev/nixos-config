@@ -8,7 +8,7 @@
       text = ''
         status=$(playerctl status)
 
-        [ "$status" = "Playing" ] || return
+        [ "$status" = "Playing" ] || exit
         playerctl stop
         show-player "   Stopped" ""
       '';

@@ -12,7 +12,7 @@
         dir="$(dirname "$1")"
         file_name="$(basename "$1")"
 
-        cd "$dir" || return
+        cd "$dir" || exit
         zip -r "$file_name.zip" "$file_name"
       '';
 
