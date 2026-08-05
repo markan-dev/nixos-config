@@ -10,7 +10,7 @@
 
         [ "$status" = "Playing" ] || return
         playerctl stop
-        show-player "" "   Stopped"
+        show-player "   Stopped" ""
       '';
 
       runtimeInputs = with pkgs; [

@@ -8,7 +8,7 @@
       text = ''
         title=$(query-player "next" "metadata title")
 
-        if [ "$title" ]; then
+        if [ -n "$title" ]; then
           show-player "     Next" "$title"
         fi
       '';

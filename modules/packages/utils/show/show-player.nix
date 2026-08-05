@@ -4,7 +4,7 @@
       name = "show-player";
 
       text = ''
-        notify-send -u low -c "player" -h string:x-dunst-stack-tag:player "$2" "$1"
+        notify-send -u low -c "player" -h string:x-dunst-stack-tag:player "$1" "$2"
       '';
 
       runtimeInputs = with pkgs; [

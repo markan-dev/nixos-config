@@ -10,9 +10,9 @@
         title=$(playerctl metadata title)
 
         if [ "$status" = "Playing" ]; then
-          show-player "$title" "   Playing"
+          show-player "   Playing" "$title"
         elif [ "$status" = "Paused" ]; then
-          show-player "$title" "   Paused"
+          show-player "   Paused" "$title"
         fi
       '';
 
