@@ -89,6 +89,12 @@
               icon = "https://www.startpage.com/favicon.ico";
               alias = "@sp";
             };
+            "DuckDuckGo" = {
+              template = "https://duckduckgo.com/search";
+              params.q = "{searchTerms}";
+              icon = "https://duckduckgo.com/favicon.ico";
+              alias = "@ddg";
+            };
             "NixOS Options" = {
               template = "https://search.nixos.org/options";
               params = {
