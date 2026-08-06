@@ -29,6 +29,7 @@
       };
       Security = {
         ClearClipboard = false;
+        IconDownloadFallback = true;
         LockDatabaseIdle = false;
       };
     });
