@@ -15,7 +15,7 @@
       self.homeModules.direnv
       self.homeModules.element-desktop
       self.homeModules.fish
-      self.homeModules.helix-snippets
+      self.homeModules.helix
       self.homeModules.keepassxc
       self.homeModules.lazygit
       self.homeModules.librewolf
@@ -47,7 +47,6 @@
           pkgs'.fastfetch
           pkgs'.feh
           pkgs'.fuzzel
-          pkgs'.helix
           pkgs'.hyprlock
           pkgs'.kitty
           pkgs'.libqalculate
