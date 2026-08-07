@@ -89,8 +89,8 @@
               icon = "https://www.startpage.com/favicon.ico";
               alias = "@sp";
             };
-            "DuckDuckGo" = {
-              template = "https://duckduckgo.com/search";
+            "DuckDuckGo (No AI)" = {
+              template = "https://noai.duckduckgo.com/search";
               params.q = "{searchTerms}";
               icon = "https://duckduckgo.com/favicon.ico";
               alias = "@ddg";
