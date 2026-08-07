@@ -17,6 +17,7 @@
       self.nixosModules.home-manager
       self.nixosModules.iwd
       self.nixosModules.niri
+      self.nixosModules.nix-ld
       self.nixosModules.pipewire
       self.nixosModules.udisks2
       self.nixosModules.vial
