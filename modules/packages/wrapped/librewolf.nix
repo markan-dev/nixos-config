@@ -80,20 +80,20 @@
         };
 
         SearchEngines = {
-          Default = "Startpage";
+          Default = "DuckDuckGo (No AI)";
           PreventInstalls = true;
           Add = mkSearchEngines {
-            "Startpage" = {
-              template = "https://startpage.com/search";
-              params.q = "{searchTerms}";
-              icon = "https://www.startpage.com/favicon.ico";
-              alias = "@sp";
-            };
             "DuckDuckGo (No AI)" = {
               template = "https://noai.duckduckgo.com/search";
               params.q = "{searchTerms}";
               icon = "https://duckduckgo.com/favicon.ico";
               alias = "@ddg";
+            };
+            "Lumo AI" = {
+              template = "https://lumo.proton.me/guest";
+              params.q = "{searchTerms}";
+              icon = "https://lumo.proton.me/assets/static/favicon.c3c7c9e00e0d5ffdc91f.svg";
+              alias = "@lm";
             };
             "NixOS Options" = {
               template = "https://search.nixos.org/options";
