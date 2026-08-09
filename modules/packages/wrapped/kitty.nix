@@ -58,6 +58,10 @@
               keys = ["ctrl" "shift" "t"];
               action = "new_tab_with_cwd";
             }
+            {
+              keys = ["ctrl" "shift" "0"];
+              action = "restore_font_size";
+            }
           ]
           (genBinds (lib.range 1 9) (i: {
             keys = ["alt" i];
