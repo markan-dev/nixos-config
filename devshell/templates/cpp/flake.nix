@@ -19,10 +19,6 @@
             clang-tools
             cmake
           ];
-
-          shellHook = ''
-            cmake -B build
-          '';
         };
       }
     );

@@ -23,10 +23,6 @@
             buildInputs = [
               (rust-bin.fromRustupToolchainFile ./rust-toolchain.toml)
             ];
-
-            shellHook = ''
-              [ -f "Cargo.toml" ] || cargo init
-            '';
           };
       }
     );

@@ -18,11 +18,6 @@
             python3
             uv
           ];
-
-          shellHook = ''
-            [ -f "pyproject.toml" ] || uv init
-            uv sync
-          '';
         };
       }
     );
