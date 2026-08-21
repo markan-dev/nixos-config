@@ -33,6 +33,7 @@
             mkYaziPlugins [
               fzf-fish
               hydro
+              sponge
             ];
 
           interactiveShellInit = with config.colorScheme.palette;
