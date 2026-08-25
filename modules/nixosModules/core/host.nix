@@ -28,10 +28,6 @@
           "flakes"
           "pipe-operators"
         ];
-        trusted-users = [
-          "root"
-          "@wheel"
-        ];
       };
 
       system.stateVersion = "25.05";

@@ -19,8 +19,6 @@
       self.homeModules.keepassxc
       self.homeModules.lazygit
       self.homeModules.librewolf
-      self.homeModules.polkit-gnome
-      self.homeModules.ssh-agent
       self.homeModules.sunsetr
       self.homeModules.udiskie
       self.homeModules.yazi-desktop-entry
@@ -30,6 +28,11 @@
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
     in {
       colorScheme = inputs.nix-colors.colorSchemes.onedark;
+
+      services = {
+        polkit-gnome.enable = true;
+        ssh-agent.enable = true;
+      };
 
       home = {
         packages = with pkgs; [

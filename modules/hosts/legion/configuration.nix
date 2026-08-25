@@ -16,14 +16,10 @@
       self.nixosModules.docker
       self.nixosModules.greetd
       self.nixosModules.home-manager
-      self.nixosModules.iwd
-      self.nixosModules.localsend
       self.nixosModules.niri
-      self.nixosModules.nix-ld
       self.nixosModules.obs-studio
       self.nixosModules.pipewire
       self.nixosModules.steam
-      self.nixosModules.udisks2
       self.nixosModules.vial
 
       # self.nixosModules.nvidia
@@ -32,6 +28,17 @@
     config = let
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
     in {
+      networking.wireless.iwd.enable = true;
+
+      programs = {
+        localsend.enable = true;
+        nix-ld.enable = true;
+      };
+
+      services = {
+        udisks2.enable = true;
+      };
+
       environment.systemPackages = [
         pkgs'.bottles
       ];

@@ -15,15 +15,23 @@
       self.nixosModules.common-features
       self.nixosModules.greetd
       self.nixosModules.home-manager
-      self.nixosModules.iwd
       self.nixosModules.niri
-      self.nixosModules.nix-ld
       self.nixosModules.pipewire
-      self.nixosModules.udisks2
       self.nixosModules.vial
     ];
 
     config = {
+      networking.wireless.iwd.enable = true;
+
+      programs = {
+        localsend.enable = true;
+        nix-ld.enable = true;
+      };
+
+      services = {
+        udisks2.enable = true;
+      };
+
       prefs = {
         host = {
           timeZone = "Europe/Warsaw";
