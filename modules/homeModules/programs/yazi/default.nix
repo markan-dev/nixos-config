@@ -81,23 +81,30 @@
       enable = true;
 
       shellWrapperName = "y";
-      initLua = ./init.lua;
 
       extraPackages = with pkgs; [
-        mediainfo
         nushell
         ueberzugpp
       ];
 
-      plugins = with pkgs.yaziPlugins; {
-        inherit
-          chmod
-          git
-          mediainfo
-          mount
-          sudo
-          ;
-      };
+      plugins = let
+        git = {
+          package = pkgs.yaziPlugins.git;
+          setup = true;
+          settings = {
+            order = 1500;
+          };
+        };
+      in
+        with pkgs.yaziPlugins; {
+          inherit
+            chmod
+            git
+            mount
+            piper
+            sudo
+            ;
+        };
 
       settings = {
         mgr = {
@@ -118,16 +125,23 @@
               group = "git";
             }
           ];
-          prepend_preloaders = [
-            {
-              mime = "{audio,video,image}/*";
-              run = "mediainfo";
-            }
-          ];
           prepend_previewers = [
             {
-              mime = "{audio,video,image}/*";
-              run = "mediainfo";
+              mime = "audio/*";
+              run = lib.concatStringsSep " " [
+                "piper"
+                "--"
+                (lib.getExe pkgs.exiftool)
+                "-q"
+                "-S"
+                "-Title"
+                "-Artist"
+                "-Album"
+                "-Genre"
+                "-Track"
+                "-Year"
+                ''"$1"''
+              ];
             }
           ];
         };
