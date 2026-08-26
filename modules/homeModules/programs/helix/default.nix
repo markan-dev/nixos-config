@@ -75,7 +75,7 @@
             space = {
               e = [
                 '':sh rm -f /tmp/unique-file1''
-                '':insert-output yazi "%{buffer_name}" --chooser-file=/tmp/unique-file1''
+                '':insert-output ${lib.getExe pkgs.yazi} "%{buffer_name}" --chooser-file=/tmp/unique-file1''
                 '':sh printf "\x1b[?1049h\x1b[?2004h" > /dev/tty''
                 '':open %sh{cat /tmp/unique-file1}''
                 '':redraw''
@@ -85,7 +85,7 @@
               ];
               E = [
                 '':sh rm -f /tmp/unique-file2''
-                '':insert-output yazi --chooser-file=/tmp/unique-file2''
+                '':insert-output ${lib.getExe pkgs.yazi} --chooser-file=/tmp/unique-file2''
                 '':sh printf "\x1b[?1049h\x1b[?2004h" > /dev/tty''
                 '':open %sh{cat /tmp/unique-file2}''
                 '':redraw''

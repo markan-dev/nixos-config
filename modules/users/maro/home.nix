@@ -21,7 +21,7 @@
       self.homeModules.librewolf
       self.homeModules.sunsetr
       self.homeModules.udiskie
-      self.homeModules.yazi-desktop-entry
+      self.homeModules.yazi
     ];
 
     config = let
@@ -58,7 +58,6 @@
           pkgs'.swayidle
           pkgs'.waybar
           pkgs'.wiremix
-          pkgs'.yazi
           simple-scan
           vlc
           zathura
@@ -84,7 +83,7 @@
           audioPlayer = openInTerminal (lib.getExe pkgs.mpv);
           documentViewer = lib.getExe pkgs.zathura;
           editor = openInTerminal (lib.getExe pkgs'.helix);
-          fileExplorer = openInTerminal (lib.getExe pkgs'.yazi);
+          fileExplorer = openInTerminal (lib.getExe pkgs.yazi);
           gitCli = openInTerminal "${lib.getExe pkgs'.lazygit} -p";
           imageEditor = lib.getExe pkgs.gimp;
           imageViewer = lib.getExe pkgs'.feh;
