@@ -246,6 +246,13 @@
               "hx-lsp"
             ];
           };
+          text = {
+            file-types = ["txt" {glob = "yazi-1000/*";}];
+            scope = "source.plain-text";
+            language-servers = [
+              "hx-lsp"
+            ];
+          };
           nix = {
             formatter.command = lib.getExe pkgs.alejandra;
             language-servers = [
