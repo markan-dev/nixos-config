@@ -206,6 +206,9 @@
               experimental.autoImport = true;
             };
           };
+          lua-language-server = {
+            command = lib.getExe pkgs.lua-language-server;
+          };
           typescript-language-server = {
             command = lib.getExe pkgs.typescript-language-server;
           };
@@ -247,7 +250,10 @@
             ];
           };
           text = {
-            file-types = ["txt" {glob = "yazi-1000/*";}];
+            file-types = [
+              "txt"
+              {glob = "yazi-1000/*";}
+            ];
             scope = "source.plain-text";
             language-servers = [
               "hx-lsp"
@@ -258,6 +264,14 @@
             language-servers = [
               "nil"
               "nixd"
+              "hx-lsp"
+            ];
+          };
+          lua = {
+            formatter={
+              command = lib.getExe pkgs.stylua;args= ["-"];};
+            language-servers = [
+              "lua-language-server"
               "hx-lsp"
             ];
           };
