@@ -124,15 +124,15 @@
               desc = "Select app";
             };
             play_video = {
-              run = "${lib.getExe pkgs.mpv} %s";
+              run = "${lib.getExe pkgs.showtime} %s";
               desc = "Play";
             };
             play_audio = {
-              run = "${openInTerminal (lib.getExe pkgs.mpv)} %s";
+              run = "${lib.getExe pkgs.decibels} %s";
               desc = "Play";
             };
             view_image = {
-              run = "${lib.getExe pkgs'.feh} %s";
+              run = "${lib.getExe pkgs.loupe} %s";
               desc = "View";
             };
             edit_image = {
@@ -140,7 +140,7 @@
               desc = "Edit";
             };
             view_document = {
-              run = "${lib.getExe pkgs.zathura} %s";
+              run = "${lib.getExe pkgs.papers} %s";
               desc = "View";
             };
             web_browser = {

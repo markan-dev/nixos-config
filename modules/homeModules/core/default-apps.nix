@@ -84,9 +84,6 @@
             "inode/directory" = [
               "File Explorer"
               "Git CLI"
-              "Image Viewer"
-              "Audio Player"
-              "Video Player"
             ];
             "text/*" = [
               "Editor"

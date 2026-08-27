@@ -39,16 +39,16 @@
           audacity
           bluetui
           bottom
+          decibels
           dua
           gimp
+          gnome-disk-utility
           impala
           libreoffice-fresh
-          mpv
+          loupe
           nh
-          parted
           pkgs'.create-zip
           pkgs'.fastfetch
-          pkgs'.feh
           pkgs'.fuzzel
           pkgs'.hyprlock
           pkgs'.kitty
@@ -58,9 +58,11 @@
           pkgs'.swayidle
           pkgs'.waybar
           pkgs'.wiremix
+          rhythmbox
+          showtime
           simple-scan
-          vlc
-          zathura
+          tone
+          papers
           zoxide
         ];
 
@@ -80,15 +82,15 @@
           terminal = lib.getExe pkgs'.kitty;
           openInTerminal = cmd: lib.concatStringsSep " " [terminal "-e" cmd];
         in {
-          audioPlayer = openInTerminal (lib.getExe pkgs.mpv);
-          documentViewer = lib.getExe pkgs.zathura;
+          audioPlayer = lib.getExe pkgs.decibels;
+          documentViewer = lib.getExe pkgs.papers;
           editor = openInTerminal (lib.getExe pkgs'.helix);
           fileExplorer = openInTerminal (lib.getExe pkgs.yazi);
           gitCli = openInTerminal "${lib.getExe pkgs'.lazygit} -p";
           imageEditor = lib.getExe pkgs.gimp;
-          imageViewer = lib.getExe pkgs'.feh;
+          imageViewer = lib.getExe pkgs.loupe;
           terminal = lib.getExe pkgs'.kitty;
-          videoPlayer = lib.getExe pkgs.mpv;
+          videoPlayer = lib.getExe pkgs.showtime;
           webBrowser = lib.getExe pkgs'.librewolf;
         };
 
