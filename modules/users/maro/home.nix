@@ -68,6 +68,8 @@
 
         sessionVariables = {
           NH_OS_FLAKE = "${config.home.homeDirectory}/nixos-config";
+          EDITOR = lib.getExe pkgs'.helix;
+          VISUAL = lib.getExe pkgs'.helix;
         };
       };
 
