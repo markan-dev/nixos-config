@@ -73,27 +73,55 @@
         };
       };
 
-      prefs = {
+      prefs = let
+        terminal = lib.getExe pkgs'.kitty;
+        openInTerminal = cmd: lib.concatStringsSep " " [terminal "-e" cmd];
+
+        audioPlayer = lib.getExe pkgs.decibels;
+        documentViewer = lib.getExe pkgs.papers;
+        editor = openInTerminal terminalEditor;
+        fileExplorer = openInTerminal (lib.getExe pkgs.yazi);
+        gitCli = openInTerminal "${lib.getExe pkgs'.lazygit} -p";
+        imageEditor = lib.getExe pkgs.gimp;
+        imageViewer = lib.getExe pkgs.loupe;
+        terminalEditor = lib.getExe pkgs'.helix;
+        videoPlayer = lib.getExe pkgs.showtime;
+        webBrowser = lib.getExe pkgs'.librewolf;
+      in {
         user = {
           username = "maro";
           dirs = ["Work" "Shortcuts" ".secrets"];
           wallpaper = ./wallpaper.png;
         };
 
-        defaultApps = let
-          terminal = lib.getExe pkgs'.kitty;
-          openInTerminal = cmd: lib.concatStringsSep " " [terminal "-e" cmd];
-        in {
-          audioPlayer = lib.getExe pkgs.decibels;
-          documentViewer = lib.getExe pkgs.papers;
-          editor = openInTerminal (lib.getExe pkgs'.helix);
-          fileExplorer = openInTerminal (lib.getExe pkgs.yazi);
-          gitCli = openInTerminal "${lib.getExe pkgs'.lazygit} -p";
-          imageEditor = lib.getExe pkgs.gimp;
-          imageViewer = lib.getExe pkgs.loupe;
-          terminal = lib.getExe pkgs'.kitty;
-          videoPlayer = lib.getExe pkgs.showtime;
-          webBrowser = lib.getExe pkgs'.librewolf;
+        defaultApps = {
+          inherit
+            audioPlayer
+            documentViewer
+            editor
+            fileExplorer
+            gitCli
+            imageEditor
+            imageViewer
+            terminal
+            videoPlayer
+            webBrowser
+            ;
+        };
+
+        yazi = {
+          inherit
+            audioPlayer
+            documentViewer
+            editor
+            gitCli
+            imageEditor
+            imageViewer
+            terminal
+            terminalEditor
+            videoPlayer
+            webBrowser
+            ;
         };
 
         fish.shellInit = ''
