@@ -13,7 +13,6 @@
       self.nixosModules.maroUser
 
       self.nixosModules.common-features
-      self.nixosModules.greetd
       self.nixosModules.home-manager
       self.nixosModules.niri
       self.nixosModules.pipewire
@@ -30,6 +29,10 @@
 
       services = {
         udisks2.enable = true;
+        displayManager = {
+          defaultSession = "niri";
+          gdm.enable = true;
+        };
       };
 
       prefs = {

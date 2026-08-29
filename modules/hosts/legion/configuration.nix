@@ -14,7 +14,6 @@
 
       self.nixosModules.common-features
       self.nixosModules.docker
-      self.nixosModules.greetd
       self.nixosModules.home-manager
       self.nixosModules.niri
       self.nixosModules.obs-studio
@@ -37,6 +36,10 @@
 
       services = {
         udisks2.enable = true;
+        displayManager = {
+          defaultSession = "niri";
+          gdm.enable = true;
+        };
       };
 
       environment.systemPackages = [
