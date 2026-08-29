@@ -36,7 +36,6 @@
 
       home = {
         packages = with pkgs; [
-          audacity
           bluetui
           bottom
           decibels
@@ -47,6 +46,7 @@
           libreoffice-fresh
           loupe
           nh
+          papers
           pkgs'.create-zip
           pkgs'.fastfetch
           pkgs'.fuzzel
@@ -62,7 +62,6 @@
           showtime
           simple-scan
           tone
-          papers
           zoxide
         ];
 
