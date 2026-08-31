@@ -143,6 +143,10 @@
         };
       };
       "style.css".content = with inputs.nix-colors.colorSchemes.onedark.palette; ''
+        #workspaces button {
+          color: #${base07};
+        }
+
         #workspaces button.active {
           color: #${base08};
         }
