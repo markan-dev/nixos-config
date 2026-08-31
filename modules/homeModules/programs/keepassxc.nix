@@ -18,6 +18,7 @@
         HttpAuthPermission = true;
       };
       GUI = {
+        ApplicationTheme = "dark";
         CompactMode = true;
         MinimizeOnClose = true;
         MinimizeToTray = true;
