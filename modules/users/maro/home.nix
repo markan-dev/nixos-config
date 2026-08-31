@@ -40,9 +40,11 @@
           bottom
           decibels
           dua
+          ffmpeg
           gimp
           gnome-disk-utility
           impala
+          kid3
           libreoffice-fresh
           loupe
           nh
@@ -58,10 +60,9 @@
           pkgs'.swayidle
           pkgs'.waybar
           pkgs'.wiremix
-          rhythmbox
+          rufin
           showtime
           simple-scan
-          tone
           zoxide
         ];
 
