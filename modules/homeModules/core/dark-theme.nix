@@ -11,16 +11,16 @@
     gtk = {
       enable = true;
       theme = {
-        name = "Adwaita-dark";
-        package = pkgs.gnome-themes-extra;
+        name = "adw-gtk3-dark";
+        package = pkgs.adw-gtk3;
       };
       gtk4.theme = config.gtk.theme;
     };
 
     qt = {
       enable = true;
-      platformTheme.name = "gtk3";
-      style.name = "gtk2";
+      platformTheme.name = "kvantum";
+      style.name = "kvantum";
     };
   };
 }
