@@ -108,11 +108,11 @@
           opener = (
             mkOpeners {
               edit = {
-                run = "${cfg.terminalEditor} %s";
+                run = "${cfg.editor} %s";
                 desc = "Edit";
               };
               blocking_edit = {
-                run = "${cfg.editor} %s";
+                run = "${cfg.terminalEditor} %s";
                 block = true;
                 orphan = false;
               };
