@@ -44,6 +44,7 @@
           decibels
           dua
           eartag
+          ffmpeg
           gimp
           gnome-disk-utility
           impala
