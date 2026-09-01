@@ -4,12 +4,7 @@
       inherit pkgs;
       package = pkgs.wiremix;
 
-      addFlag = [
-        "--enforce-max-volume"
-      ];
-
       flags = {
-        "--max-volume-percent" = "100";
         "--tab" = "output";
       };
     };
