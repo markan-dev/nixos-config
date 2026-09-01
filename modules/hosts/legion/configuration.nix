@@ -8,16 +8,16 @@
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.legion
       self.nixosModules.legionHardware
-      self.nixosModules.host
-
       self.nixosModules.maroUser
 
-      self.nixosModules.common-features
       self.nixosModules.docker
+      self.nixosModules.fonts
       self.nixosModules.home-manager
+      self.nixosModules.host
       self.nixosModules.niri
       self.nixosModules.obs-studio
       self.nixosModules.pipewire
+      self.nixosModules.printing
       self.nixosModules.steam
       self.nixosModules.vial
 
@@ -28,6 +28,11 @@
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
     in {
       networking.wireless.iwd.enable = true;
+      hardware.bluetooth.enable = true;
+      security.polkit.enable = true;
+
+      time.timeZone = "Europe/Warsaw";
+      networking.hostName = "legion";
 
       programs = {
         localsend.enable = true;
@@ -47,17 +52,12 @@
       ];
 
       prefs = {
-        host = {
-          timeZone = "Europe/Warsaw";
-          hostName = "legion";
+        host.unfreePackages = [
+          "steam"
+          "steam-unwrapped"
 
-          unfreePackages = [
-            "steam"
-            "steam-unwrapped"
-
-            # "nvidia-x11"
-          ];
-        };
+          # "nvidia-x11"
+        ];
 
         # nvidia = {
         #   buses = {

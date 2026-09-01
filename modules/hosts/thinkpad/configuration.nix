@@ -8,19 +8,25 @@
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.thinkpad
       self.nixosModules.thinkpadHardware
-      self.nixosModules.host
 
       self.nixosModules.maroUser
 
-      self.nixosModules.common-features
+      self.nixosModules.fonts
       self.nixosModules.home-manager
+      self.nixosModules.host
       self.nixosModules.niri
       self.nixosModules.pipewire
+      self.nixosModules.printing
       self.nixosModules.vial
     ];
 
     config = {
       networking.wireless.iwd.enable = true;
+      hardware.bluetooth.enable = true;
+      security.polkit.enable = true;
+
+      time.timeZone = "Europe/Warsaw";
+      networking.hostName = "thinkpad";
 
       programs = {
         localsend.enable = true;
@@ -32,13 +38,6 @@
         displayManager = {
           defaultSession = "niri";
           gdm.enable = true;
-        };
-      };
-
-      prefs = {
-        host = {
-          timeZone = "Europe/Warsaw";
-          hostName = "thinkpad";
         };
       };
     };

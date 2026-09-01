@@ -11,7 +11,8 @@
   }: {
     imports = [
       inputs.nix-colors.homeManagerModules.default
-      self.homeModules.common-features
+      self.homeModules.dark-theme
+      self.homeModules.default-apps
       self.homeModules.direnv
       self.homeModules.element-desktop
       self.homeModules.fish
@@ -19,8 +20,10 @@
       self.homeModules.keepassxc
       self.homeModules.lazygit
       self.homeModules.librewolf
+      self.homeModules.pointer-cursor
       self.homeModules.sunsetr
       self.homeModules.udiskie
+      self.homeModules.user
       self.homeModules.yazi
     ];
 
