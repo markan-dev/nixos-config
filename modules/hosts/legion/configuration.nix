@@ -14,6 +14,7 @@
       self.nixosModules.fonts
       self.nixosModules.home-manager
       self.nixosModules.host
+      self.nixosModules.lampp
       self.nixosModules.niri
       self.nixosModules.obs-studio
       self.nixosModules.pipewire
