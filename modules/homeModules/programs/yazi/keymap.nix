@@ -86,7 +86,7 @@
           cmd = "hardlink";
         };
         "a" = {
-          cmd = "mk";
+          cmd = "create";
         };
         "d" = {
           cmd = "remove";
