@@ -52,7 +52,6 @@
         categories = ["FileManager"];
       };
 
-      programs.nushell.enable = true;
       programs.yazi = {
         enable = true;
 
