@@ -63,7 +63,7 @@
         gestures.hot-corners.off = {};
 
         spawn-sh-at-startup = [
-          "${lib.getExe pkgs.swaybg} -i $WALLPAPER -m fill"
+          ''${lib.getExe pkgs.swaybg} -i "$HOME/.config/wallpaper.png" -m fill''
         ];
 
         spawn-at-startup = with pkgs; [

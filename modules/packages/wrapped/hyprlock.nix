@@ -7,7 +7,7 @@
         animations.enabled = false;
 
         background = {
-          path = "$WALLPAPER";
+          path = "$HOME/.config/wallpaper.png";
           blur_passes = 3;
           blur_size = 3;
         };

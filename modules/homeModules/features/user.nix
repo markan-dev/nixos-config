@@ -26,19 +26,10 @@
         activation.dirs = lib.hm.dag.entryAfter ["writeBoundary"] (
           mkUserDirs cfg.dirs
         );
-
-        sessionVariables = {
-          WALLPAPER = "${homeDirectory}/.config/wallpaper.png";
-        };
       };
 
       xdg.configFile = {
         "wallpaper.png".source = cfg.wallpaper;
-      };
-
-      gtk = {
-        enable = true;
-        font.name = "JetBrainsMono Nerd Font";
       };
 
       home.stateVersion = "25.05";
