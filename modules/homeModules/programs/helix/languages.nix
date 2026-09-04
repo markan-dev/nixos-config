@@ -56,6 +56,13 @@
           "hx-lsp"
         ];
       };
+      php = {
+        language-servers = [
+          "phpantom-lsp"
+          "emmet-language-server"
+          "hx-lsp"
+        ];
+      };
       markdown = {
         language-servers = [
           "marksman"

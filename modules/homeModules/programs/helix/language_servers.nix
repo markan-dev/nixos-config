@@ -30,6 +30,9 @@
       hx-lsp = {
         command = lib.getExe pkgs.hx-lsp;
       };
+      phpantom-lsp = {
+        command = lib.getExe pkgs.phpantom-lsp;
+      };
       marksman = {
         command = lib.getExe pkgs.marksman;
       };
