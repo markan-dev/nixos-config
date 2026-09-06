@@ -20,7 +20,7 @@
       enable = true;
       font.name = "JetBrainsMono Nerd Font";
       theme = {
-        name = "adwaita-dark";
+        name = "Adwaita-dark";
         package = pkgs.gnome-themes-extra;
       };
       gtk4.theme = config.gtk.theme;
