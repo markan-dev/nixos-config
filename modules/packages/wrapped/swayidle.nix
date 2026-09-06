@@ -15,21 +15,6 @@
     packages.swayidle = inputs.wrapper-modules.wrappers.swayidle.wrap {
       inherit pkgs;
 
-      timeouts = [
-        {
-          timeout = 295;
-          command = "${lib.getExe pkgs'.show-system} 'Locking in 5 seconds'";
-        }
-        {
-          timeout = 300;
-          command = lock;
-        }
-        {
-          timeout = 1800;
-          command = "${lib.getExe' pkgs.systemd "systemctl"} suspend";
-        }
-      ];
-
       events = {
         after-resume = powerOnMonitors;
         before-sleep = lock;
