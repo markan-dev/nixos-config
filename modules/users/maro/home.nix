@@ -11,7 +11,6 @@
   }: {
     imports = [
       inputs.nix-colors.homeManagerModules.default
-      self.homeModules.dark-theme
       self.homeModules.default-apps
       self.homeModules.direnv
       self.homeModules.element-desktop
@@ -19,10 +18,9 @@
       self.homeModules.keepassxc
       self.homeModules.lazygit
       self.homeModules.librewolf
-      self.homeModules.nushell
-      self.homeModules.pointer-cursor
-      self.homeModules.starship
+      self.homeModules.shell
       self.homeModules.sunsetr
+      self.homeModules.theme
       self.homeModules.udiskie
       self.homeModules.user
       self.homeModules.yazi
@@ -47,19 +45,9 @@
     in {
       colorScheme = inputs.nix-colors.colorSchemes.onedark;
 
-      programs = {
-        zoxide.enable = true;
-        fzf.enable = true;
-      };
-
       services = {
         polkit-gnome.enable = true;
         ssh-agent.enable = true;
-      };
-
-      gtk = {
-        enable = true;
-        font.name = "JetBrainsMono Nerd Font";
       };
 
       home.packages = with pkgs; [
