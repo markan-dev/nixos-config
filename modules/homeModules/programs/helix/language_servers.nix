@@ -40,6 +40,10 @@
         command = lib.getExe pkgs.mpls;
         args = ["--theme" "dark"];
       };
+      nu-lsp = {
+        command = lib.getExe pkgs.nushell;
+        args = ["--lsp"];
+      };
       neocmakelsp = {
         command = lib.getExe pkgs.neocmakelsp;
         args = ["stdio"];

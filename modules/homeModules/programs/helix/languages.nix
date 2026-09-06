@@ -84,6 +84,12 @@
           "hx-lsp"
         ];
       };
+      nu = {
+        language-servers = [
+          "nu-lsp"
+          "hx-lsp"
+        ];
+      };
       json = {
         language-servers = [
           {
