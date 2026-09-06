@@ -19,6 +19,7 @@
       self.nixosModules.obs-studio
       self.nixosModules.pipewire
       self.nixosModules.printing
+      self.nixosModules.regreet
       self.nixosModules.steam
       self.nixosModules.vial
 
@@ -42,10 +43,6 @@
 
       services = {
         udisks2.enable = true;
-        displayManager = {
-          defaultSession = "niri";
-          gdm.enable = true;
-        };
       };
 
       environment.systemPackages = [
