@@ -33,8 +33,8 @@
 
           git = {
             autoFetch = false;
-            pagers = [
-              {pager = "${lib.getExe pkgs.delta} --paging=never";}
+            diffRenderers = [
+              {command = "${lib.getExe pkgs.delta} --paging=never";}
             ];
           };
 

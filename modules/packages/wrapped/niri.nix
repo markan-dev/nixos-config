@@ -68,11 +68,11 @@
 
         spawn-at-startup = with pkgs; [
           (lib.getExe pkgs'.element-desktop)
-          (lib.getExe pkgs'.kitty)
           (lib.getExe pkgs'.librewolf)
           (lib.getExe pkgs'.mako)
           (lib.getExe pkgs'.swayidle)
           (lib.getExe pkgs'.waybar)
+          (lib.getExe pkgs.ghostty)
           (lib.getExe sunsetr)
           [(lib.getExe pkgs.wl-clip-persist) "--clipboard" "regular"]
         ];
@@ -107,7 +107,7 @@
           ]
           (mkStartupAppWorkspaces {
             "1" = [
-              {app-id = "kitty";}
+              {app-id = "ghostty";}
             ];
             "2" = [
               {app-id = "librewolf";}
@@ -216,7 +216,7 @@
         animations.off = {};
 
         binds = let
-          terminal = lib.getExe pkgs'.kitty;
+          terminal = lib.getExe pkgs.ghostty;
         in
           lib.mergeAttrsList [
             (mkBindsWithProps {allow-when-locked = true;} {
@@ -258,9 +258,6 @@
               "J".move-window-down-or-to-workspace-down = {};
               "K".move-window-up-or-to-workspace-up = {};
               "L".move-column-right = {};
-
-              "N".move-workspace-down = {};
-              "P".move-workspace-up = {};
             })
             (mkBindsWithMod "Mod+Alt" {
               "H".focus-monitor-left = {};

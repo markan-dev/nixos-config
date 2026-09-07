@@ -4,7 +4,6 @@
   ...
 }: {
   flake.homeModules.maroUser = {
-    config,
     lib,
     pkgs,
     ...
@@ -14,6 +13,7 @@
       self.homeModules.default-apps
       self.homeModules.direnv
       self.homeModules.element-desktop
+      self.homeModules.ghostty
       self.homeModules.helix
       self.homeModules.keepassxc
       self.homeModules.lazygit
@@ -29,7 +29,7 @@
     config = let
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
 
-      terminal = lib.getExe pkgs'.kitty;
+      terminal = lib.getExe pkgs.ghostty;
       openInTerminal = cmd: lib.concatStringsSep " " [terminal "-e" cmd];
 
       audioPlayer = lib.getExe pkgs.decibels;
@@ -60,7 +60,7 @@
         gimp
         gnome-disk-utility
         impala
-        libreoffice-fresh
+        libreoffice-stable
         loupe
         nh
         papers
@@ -69,7 +69,6 @@
         pkgs'.fuzzel
         pkgs'.git
         pkgs'.hyprlock
-        pkgs'.kitty
         pkgs'.libqalculate
         pkgs'.mako
         pkgs'.new-dev-shell
@@ -79,12 +78,6 @@
         showtime
         simple-scan
       ];
-
-      programs.nushell.environmentVariables = {
-        NH_OS_FLAKE = "${config.home.homeDirectory}/nixos-config";
-        EDITOR = editor;
-        VISUAL = editor;
-      };
 
       prefs = {
         user = {

@@ -10,7 +10,7 @@
   }: let
     pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
     openInTerminal = cmd:
-      lib.concatStringsSep " " [(lib.getExe pkgs'.kitty) "-e" cmd];
+      lib.concatStringsSep " " [(lib.getExe pkgs.ghostty) "-e" cmd];
   in {
     packages.waybar = inputs.wrapper-modules.wrappers.waybar.wrap {
       inherit pkgs;

@@ -1,6 +1,6 @@
 {
   flake.nixosModules.regreet = {pkgs, ...}: {
-    programs.regreet = {
+    services.displayManager.regreet = {
       enable = true;
       cageArgs = ["-s" "-d" "-m" "last"];
       font = {

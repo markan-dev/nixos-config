@@ -57,7 +57,7 @@
           desc = "Trash";
         };
         "f" = {
-          dir = "$NH_OS_FLAKE";
+          dir = "~/nixos-config";
           desc = "Flake";
         };
         "p".dir = "~/Pictures";

@@ -1,8 +1,18 @@
-{
+{self, ...}: {
   flake.homeModules.shell = {
+    pkgs,
+    config,
+    ...
+  }: let
+    pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
+  in {
     programs = {
       nushell = {
         enable = true;
+        environmentVariables = {
+          NH_OS_FLAKE = "${config.home.homeDirectory}/nixos-config";
+          EDITOR = pkgs'.helix;
+        };
         settings = {
           show_banner = false;
           edit_mode = "vi";
@@ -21,13 +31,8 @@
         };
       };
 
-      atuin.enable = true;
-      broot.enable = true;
       carapace.enable = true;
-      dircolors.enable = true;
       fzf.enable = true;
-      nix-index.enable = true;
-      pay-respects.enable = true;
       zoxide.enable = true;
     };
   };
