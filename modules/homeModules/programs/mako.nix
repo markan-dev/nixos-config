@@ -1,7 +1,7 @@
-{inputs, ...}: {
-  perSystem = {
-    pkgs,
+{
+  flake.homeModules.mako = {
     lib,
+    config,
     ...
   }: let
     mkColorRules = lib.mapAttrs' (
@@ -27,10 +27,10 @@
         }
     );
   in {
-    packages.mako = inputs.wrapper-modules.wrappers.mako.wrap {
-      inherit pkgs;
+    services.mako = {
+      enable = true;
 
-      settings = with inputs.nix-colors.colorSchemes.onedark.palette;
+      settings = with config.colorScheme.palette;
         lib.mergeAttrsList [
           {
             background-color = "#${base01}";

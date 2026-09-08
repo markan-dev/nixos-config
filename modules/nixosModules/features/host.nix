@@ -4,10 +4,8 @@
     config,
     ...
   }: {
-    options.prefs = {
-      host = {
-        unfreePackages = lib.mkOption {default = [];};
-      };
+    options.prefs.host = {
+      unfreePackages = lib.mkOption {};
     };
 
     config = let

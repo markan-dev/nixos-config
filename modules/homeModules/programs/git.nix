@@ -1,8 +1,7 @@
-{inputs, ...}: {
-  perSystem = {pkgs, ...}: {
-    packages.git = inputs.wrapper-modules.wrappers.git.wrap {
-      inherit pkgs;
-
+{
+  flake.homeModules.git = {
+    programs.git = {
+      enable = true;
       settings = {
         pull.rebase = false;
         init.defaultBranch = "main";

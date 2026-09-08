@@ -4,12 +4,9 @@
     lib,
     ...
   }: {
-    options.prefs = {
-      user = {
-        dirs = lib.mkOption {default = [];};
-        username = lib.mkOption {};
-        wallpaper = lib.mkOption {};
-      };
+    options.prefs.user = {
+      dirs = lib.mkOption {};
+      username = lib.mkOption {};
     };
 
     config = let
@@ -26,10 +23,6 @@
         activation.dirs = lib.hm.dag.entryAfter ["writeBoundary"] (
           mkUserDirs cfg.dirs
         );
-      };
-
-      xdg.configFile = {
-        "wallpaper.png".source = cfg.wallpaper;
       };
 
       home.stateVersion = "25.05";

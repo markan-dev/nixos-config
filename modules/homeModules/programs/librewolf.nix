@@ -1,26 +1,124 @@
-{self, ...}: {
+{
   flake.homeModules.librewolf = {
     config,
     lib,
-    pkgs,
     ...
   }: {
-    options.prefs = {
-      librewolf = {
-        devTools = lib.mkOption {default = false;};
-        fontFamily = lib.mkOption {};
-      };
+    options.prefs.librewolf = {
+      devTools = lib.mkOption {};
     };
 
     config = let
-      pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
       cfg = config.prefs.librewolf;
+      mkTemplateParams = params:
+        params
+        |> lib.mapAttrsToList (name: value: lib.concatStrings [name "=" value])
+        |> lib.concatStringsSep "&";
+
+      mkSearchEngines = lib.mapAttrsToList (
+        name: {
+          icon,
+          template,
+          params,
+          alias,
+        }: {
+          Name = name;
+          URLTemplate =
+            lib.concatStrings [template "?" (mkTemplateParams params)];
+          IconURL = icon;
+          Alias = alias;
+        }
+      );
+
+      mkExtensions = extensions:
+        extensions
+        |> builtins.mapAttrs (
+          _: urlId: {
+            install_url = "https://addons.mozilla.org/en-US/firefox/downloads/latest/${urlId}/latest.xpi";
+            installation_mode = "force_installed";
+            private_browsing = true;
+            default_area = "navbar";
+          }
+        );
     in {
-      programs.firefox = {
+      programs.librewolf = {
         enable = true;
-        package = pkgs'.librewolf;
         configPath = "${config.xdg.configHome}/librewolf/librewolf";
 
+        policies = {
+          ExtensionSettings = mkExtensions {
+            "CanvasBlocker@kkapsner.de" = "canvasblocker";
+            "keepassxc-browser@keepassxc.org" = "keepassxc-browser";
+            "uBlock0@raymondhill.net" = "ublock-origin";
+          };
+
+          SearchEngines = {
+            Default = "DuckDuckGo";
+            PreventInstalls = true;
+            Add = mkSearchEngines {
+              "DuckDuckGo" = {
+                alias = "@ddg";
+                icon = "https://duckduckgo.com/favicon.ico";
+                params.q = "{searchTerms}";
+                template = "https://noai.duckduckgo.com/search";
+              };
+              "Lumo AI" = {
+                template = "https://lumo.proton.me/guest";
+                params.q = "{searchTerms}";
+                icon = "https://lumo.proton.me/assets/static/favicon.c3c7c9e00e0d5ffdc91f.svg";
+                alias = "@lm";
+              };
+              "NixOS Options" = {
+                template = "https://search.nixos.org/options";
+                params = {
+                  channel = "unstable";
+                  query = "{searchTerms}";
+                };
+                icon = "https://search.nixos.org/images/nixos-logomark-default-gradient-none.svg";
+                alias = "@no";
+              };
+              "NixOS Packages" = {
+                template = "https://search.nixos.org/packages";
+                params = {
+                  channel = "unstable";
+                  query = "{searchTerms}";
+                };
+                icon = "https://search.nixos.org/images/nixos-logomark-default-gradient-none.svg";
+                alias = "@np";
+              };
+              "NixOS Wiki" = {
+                template = "https://wiki.nixos.org/w/index.php";
+                params.search = "{searchTerms}";
+                icon = "https://wiki.nixos.org/favicon.ico";
+                alias = "@nw";
+              };
+              "Noogle" = {
+                template = "https://noogle.dev/q";
+                params.term = "{searchTerms}";
+                icon = "https://noogle.dev/favicon.png";
+                alias = "@ng";
+              };
+              "Diki" = {
+                template = "https://www.diki.pl/slownik-angielskiego";
+                params.q = "{searchTerms}";
+                icon = "https://www.diki.pl/images/favicon/diki/favicon-16x16.png";
+                alias = "@dk";
+              };
+              "Nerd Fonts" = {
+                template = "https://www.nerdfonts.com/cheat-sheet";
+                params.q = "{searchTerms}";
+                icon = "https://www.nerdfonts.com/assets/img/favicon.ico";
+                alias = "@nf";
+              };
+            };
+            Remove = [
+              "DuckDuckGo No-AI"
+              "Mojeek"
+              "Startpage"
+              "Wikipedia (en)"
+            ];
+          };
+        };
         profiles = {
           profile0 = {
             isDefault = true;
@@ -167,6 +265,7 @@
               "privacy.fingerprintingProtection" = true;
               "privacy.fingerprintingProtection.overrides" = "+AllTargets,-CSSPrefersColorScheme";
               "privacy.firstparty.isolate" = false;
+              "privacy.resistFingerprinting" = false;
               "privacy.resistFingerprinting.block_mozAddonManager" = true;
               "privacy.sanitize.sanitizeOnShutdown" = true;
               "privacy.sanitize.timeSpan" = 0;
@@ -177,6 +276,7 @@
               "privacy.userContext.ui.enabled" = true;
               "privacy.window.maxInnerHeight" = 900;
               "privacy.window.maxInnerWidth" = 1600;
+              "security.OCSP.require" = false;
               "security.cert_pinning.enforcement_level" = 2;
               "security.csp.reporting.enabled" = false;
               "security.dialog_enable_delay" = 1000;

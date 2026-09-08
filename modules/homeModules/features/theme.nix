@@ -1,9 +1,5 @@
 {
-  flake.homeModules.theme = {
-    pkgs,
-    config,
-    ...
-  }: {
+  flake.homeModules.theme = {pkgs, ...}: {
     home.pointerCursor = {
       enable = true;
       gtk.enable = true;

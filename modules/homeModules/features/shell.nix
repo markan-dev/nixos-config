@@ -1,39 +1,46 @@
-{self, ...}: {
+{
   flake.homeModules.shell = {
-    pkgs,
     config,
+    lib,
     ...
-  }: let
-    pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
-  in {
-    programs = {
-      nushell = {
-        enable = true;
-        environmentVariables = {
-          NH_OS_FLAKE = "${config.home.homeDirectory}/nixos-config";
-          EDITOR = pkgs'.helix;
-        };
-        settings = {
-          show_banner = false;
-          edit_mode = "vi";
-        };
-      };
+  }: {
+    options.prefs.shell = {
+      flakeDir = lib.mkOption {};
+      terminalEditor = lib.mkOption {};
+    };
 
-      nix-your-shell = {
-        enable = true;
-        nix-output-monitor.enable = true;
-      };
-
-      starship = {
-        enable = true;
-        settings = {
-          add_newline = false;
+    config = let
+      cfg = config.prefs.shell;
+    in {
+      programs = {
+        nushell = {
+          enable = true;
+          environmentVariables = {
+            NH_OS_FLAKE = cfg.flakeDir;
+            EDITOR = cfg.terminalEditor;
+          };
+          settings = {
+            show_banner = false;
+            buffer_editor = cfg.terminalEditor;
+          };
         };
-      };
 
-      carapace.enable = true;
-      fzf.enable = true;
-      zoxide.enable = true;
+        nix-your-shell = {
+          enable = true;
+          nix-output-monitor.enable = true;
+        };
+
+        starship = {
+          enable = true;
+          settings = {
+            add_newline = false;
+          };
+        };
+
+        carapace.enable = true;
+        fzf.enable = true;
+        zoxide.enable = true;
+      };
     };
   };
 }

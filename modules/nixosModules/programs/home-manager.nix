@@ -3,11 +3,7 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.home-manager = {lib, ...}: {
-    options.prefs = {
-      home-manager.commonModules = lib.mkOption {default = [];};
-    };
-
+  flake.nixosModules.home-manager = {
     imports = [
       inputs.home-manager.nixosModules.default
     ];
@@ -16,10 +12,12 @@
       home-manager = {
         useUserPackages = true;
         useGlobalPkgs = true;
-        users = {
-          maro = self.homeModules.maroUser;
-        };
+        users.maro = self.homeModules.maroUser;
       };
+      environment.pathsToLink = [
+        "/share/applications"
+        "/share/xdg-desktop-portal"
+      ];
     };
   };
 }

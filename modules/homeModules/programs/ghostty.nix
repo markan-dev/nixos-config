@@ -3,6 +3,9 @@
     programs.ghostty = {
       enable = true;
       settings = {
+        background-blur = true;
+        background-opacity = 0.9;
+        background-opacity-cells = true;
         confirm-close-surface = false;
         cursor-style = "block";
         font-family = "JetbrainsMono Nerd Font";

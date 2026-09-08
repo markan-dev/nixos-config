@@ -5,23 +5,22 @@
     pkgs,
     ...
   }: {
-    options.prefs = {
-      defaultApps = {
-        audioPlayer = lib.mkOption {};
-        documentViewer = lib.mkOption {};
-        editor = lib.mkOption {};
-        fileExplorer = lib.mkOption {};
-        gitCli = lib.mkOption {};
-        imageViewer = lib.mkOption {};
-        imageEditor = lib.mkOption {};
-        terminal = lib.mkOption {};
-        videoPlayer = lib.mkOption {};
-        webBrowser = lib.mkOption {};
-      };
+    options.prefs.defaultApps = {
+      audioPlayer = lib.mkOption {};
+      documentViewer = lib.mkOption {};
+      editor = lib.mkOption {};
+      fileExplorer = lib.mkOption {};
+      gitCli = lib.mkOption {};
+      imageViewer = lib.mkOption {};
+      imageEditor = lib.mkOption {};
+      terminal = lib.mkOption {};
+      videoPlayer = lib.mkOption {};
+      webBrowser = lib.mkOption {};
     };
 
     config = let
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
+      cfg = config.prefs.defaultApps;
 
       mkDesktopEntries = builtins.mapAttrs (
         name: exec: {
@@ -43,19 +42,18 @@
       ];
 
       xdg = {
-        desktopEntries = with config.prefs.defaultApps;
-          mkDesktopEntries {
-            "Audio Player" = audioPlayer;
-            "Document Viewer" = documentViewer;
-            "Editor" = editor;
-            "File Explorer" = fileExplorer;
-            "Git CLI" = gitCli;
-            "Image Viewer" = imageViewer;
-            "Image Editor" = imageEditor;
-            "Terminal" = terminal;
-            "Video Player" = videoPlayer;
-            "Web Browser" = webBrowser;
-          };
+        desktopEntries = mkDesktopEntries {
+          "Audio Player" = cfg.audioPlayer;
+          "Document Viewer" = cfg.documentViewer;
+          "Editor" = cfg.editor;
+          "File Explorer" = cfg.fileExplorer;
+          "Git CLI" = cfg.gitCli;
+          "Image Viewer" = cfg.imageViewer;
+          "Image Editor" = cfg.imageEditor;
+          "Terminal" = cfg.terminal;
+          "Video Player" = cfg.videoPlayer;
+          "Web Browser" = cfg.webBrowser;
+        };
 
         mimeApps = {
           enable = true;

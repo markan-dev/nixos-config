@@ -12,12 +12,11 @@
       self.nixosModules.maroUser
 
       self.nixosModules.fonts
+      self.nixosModules.greeter
       self.nixosModules.home-manager
       self.nixosModules.host
-      self.nixosModules.niri
       self.nixosModules.pipewire
       self.nixosModules.printing
-      self.nixosModules.regreet
       self.nixosModules.vial
     ];
 

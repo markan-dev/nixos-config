@@ -4,12 +4,10 @@
     lib,
     ...
   }: {
-    options.prefs = {
-      nvidia.buses = {
-        amdgpu = lib.mkOption {default = "";};
-        intel = lib.mkOption {default = "";};
-        nvidia = lib.mkOption {default = "";};
-      };
+    options.prefs.nvidia.buses = {
+      amdgpu = lib.mkOption {};
+      intel = lib.mkOption {};
+      nvidia = lib.mkOption {};
     };
 
     config = let

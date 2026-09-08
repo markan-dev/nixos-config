@@ -1,9 +1,9 @@
-{inputs, ...}: {
-  perSystem = {pkgs, ...}: let
+{
+  flake.homeModules.fuzzel = {config, ...}: let
     mkColors = builtins.mapAttrs (_: color: "${color}ff");
   in {
-    packages.fuzzel = inputs.wrapper-modules.wrappers.fuzzel.wrap {
-      inherit pkgs;
+    programs.fuzzel = {
+      enable = true;
 
       settings = {
         main = {
@@ -18,7 +18,7 @@
           width = 42;
         };
 
-        colors = with inputs.nix-colors.colorSchemes.onedark.palette;
+        colors = with config.colorScheme.palette;
           mkColors {
             background = base01;
             border = base04;

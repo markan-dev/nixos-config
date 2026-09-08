@@ -12,14 +12,13 @@
 
       self.nixosModules.docker
       self.nixosModules.fonts
+      self.nixosModules.greeter
       self.nixosModules.home-manager
       self.nixosModules.host
       self.nixosModules.lampp
-      self.nixosModules.niri
       self.nixosModules.obs-studio
       self.nixosModules.pipewire
       self.nixosModules.printing
-      self.nixosModules.regreet
       self.nixosModules.steam
       self.nixosModules.vial
 
@@ -59,8 +58,9 @@
 
         # nvidia = {
         #   buses = {
-        #     nvidia = "PCI:1:0:0";
         #     amdgpu = "PCI:34:0:0";
+        #     intel = ""
+        #     nvidia = "PCI:1:0:0";
         #   };
         # };
       };
