@@ -3,12 +3,16 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.legionHost = {pkgs, ...}: {
+  flake.nixosModules.legion-host = {
+    lib,
+    pkgs,
+    ...
+  }: {
     imports = [
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.legion
       self.nixosModules.legionHardware
-      self.nixosModules.maroUser
+      self.nixosModules.maro-user
 
       self.nixosModules.docker
       self.nixosModules.fonts
@@ -37,6 +41,10 @@
 
       programs = {
         localsend.enable = true;
+        niri = {
+          enable = true;
+          useNautilus = false;
+        };
         nix-ld.enable = true;
       };
 
@@ -44,14 +52,25 @@
         udisks2.enable = true;
       };
 
-      environment.systemPackages = [
+      environment.systemPackages = with pkgs; [
         pkgs'.bottles
+        spotify
       ];
 
       prefs = {
+        home-manager = {
+          users.maro = self.homeModules.maro-user;
+          sharedModules = [
+            self.homeModules.lib'
+          ];
+        };
+
+        greeter.defaultSession = lib.getExe' pkgs.niri "niri-session";
+
         host.unfreePackages = [
           "steam"
           "steam-unwrapped"
+          "spotify"
 
           # "nvidia-x11"
         ];

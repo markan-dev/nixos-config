@@ -1,17 +1,18 @@
-{self, ...}: {
+{
   flake.homeModules.yazi = {
     lib,
-    pkgs,
     config,
     ...
   }: {
     options.prefs.yazi.opener = {
+      defaultOpener = lib.mkOption {};
       audioPlayer = lib.mkOption {};
+      createZip = lib.mkOption {};
       documentViewer = lib.mkOption {};
       editor = lib.mkOption {};
-      gitCli = lib.mkOption {};
       imageEditor = lib.mkOption {};
       imageViewer = lib.mkOption {};
+      reveal = lib.mkOption {};
       terminal = lib.mkOption {};
       terminalEditor = lib.mkOption {};
       videoPlayer = lib.mkOption {};
@@ -19,7 +20,6 @@
     };
 
     config = let
-      pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
       cfg = config.prefs.yazi.opener;
 
       mkOpeners = builtins.mapAttrs (
@@ -30,67 +30,60 @@
           block ? false,
         }: [
           {
-            inherit desc orphan run block;
+            run = "${run} %s";
+            inherit desc orphan block;
           }
         ]
       );
     in {
       programs.yazi.settings.opener = mkOpeners {
         edit = {
-          run = "${cfg.editor} %s";
+          run = cfg.editor;
           desc = "Edit";
         };
         blocking_edit = {
-          run = "${cfg.terminalEditor} %s";
+          run = cfg.terminalEditor;
           block = true;
           orphan = false;
         };
-        terminal = {
-          run = "${cfg.terminal} %s";
-          desc = "Terminal";
-        };
-        git_cli = {
-          run = "${cfg.gitCli} %s";
-          desc = "Git CLI";
-        };
         create_zip = {
-          run = "${cfg.terminal} -e ${lib.getExe pkgs'.create-zip} %s";
-          desc = "Create ZIP";
+          run = cfg.createZip;
+          desc = "Zip";
         };
         extract = {
-          run = "ya pub extract --list %s";
-          desc = "Extract here";
+          run = "ya pub extract --list";
+          desc = "Extract";
         };
-        select_app = {
-          run = "${lib.getExe pkgs'.xdg-open} %s";
-          desc = "Select app";
+        default = {
+          run = cfg.defaultOpener;
+          desc = "Default";
         };
         play_video = {
-          run = "${cfg.videoPlayer} %s";
+          run = cfg.videoPlayer;
           desc = "Play";
         };
         play_audio = {
-          run = "${cfg.audioPlayer} %s";
+          run = cfg.audioPlayer;
           desc = "Play";
         };
         view_image = {
-          run = "${cfg.imageViewer} %s";
+          run = cfg.imageViewer;
           desc = "View";
         };
         edit_image = {
-          run = "${cfg.imageEditor} %s";
+          run = cfg.imageEditor;
           desc = "Edit";
         };
         view_document = {
-          run = "${cfg.documentViewer} %s";
+          run = cfg.documentViewer;
           desc = "View";
         };
         web_browser = {
-          run = "${cfg.webBrowser} %s";
+          run = cfg.webBrowser;
           desc = "Browser";
         };
         reveal = {
-          run = ''${cfg.terminal} -d "$(dirname "%s1")"'';
+          run = cfg.reveal;
           desc = "Reveal";
         };
       };

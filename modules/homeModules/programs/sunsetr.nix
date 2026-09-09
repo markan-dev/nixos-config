@@ -1,12 +1,10 @@
 {
-  flake.homeModules.sunsetr = {pkgs, ...}: let
-    toml = pkgs.formats.toml {};
-  in {
+  flake.homeModules.sunsetr = {pkgs, ...}: {
     home.packages = with pkgs; [
       sunsetr
     ];
 
-    xdg.configFile."sunsetr/sunsetr.toml".source = toml.generate "sunsetr.toml" {
+    xdg.configFile."sunsetr/sunsetr.toml".source = pkgs.writers.writeTOML "sunsetr.toml" {
       transition_mode = "finish_by";
       sunrise = "06:00:00";
       sunset = "22:00:00";

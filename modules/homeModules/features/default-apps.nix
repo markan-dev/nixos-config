@@ -10,7 +10,7 @@
       documentViewer = lib.mkOption {};
       editor = lib.mkOption {};
       fileExplorer = lib.mkOption {};
-      gitCli = lib.mkOption {};
+      gitViewer = lib.mkOption {};
       imageViewer = lib.mkOption {};
       imageEditor = lib.mkOption {};
       terminal = lib.mkOption {};
@@ -47,7 +47,7 @@
           "Document Viewer" = cfg.documentViewer;
           "Editor" = cfg.editor;
           "File Explorer" = cfg.fileExplorer;
-          "Git CLI" = cfg.gitCli;
+          "Git Viewer" = cfg.gitViewer;
           "Image Viewer" = cfg.imageViewer;
           "Image Editor" = cfg.imageEditor;
           "Terminal" = cfg.terminal;
@@ -81,7 +81,7 @@
             ];
             "inode/directory" = [
               "File Explorer"
-              "Git CLI"
+              "Git Viewer"
             ];
             "text/*" = [
               "Editor"

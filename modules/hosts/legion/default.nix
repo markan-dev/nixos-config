@@ -5,7 +5,7 @@
 }: {
   flake.nixosConfigurations.legion = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      self.nixosModules.legionHost
+      self.nixosModules.legion-host
     ];
   };
 }

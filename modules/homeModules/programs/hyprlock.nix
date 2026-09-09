@@ -6,6 +6,7 @@
   }: {
     options.prefs.hyprlock = {
       wallpaper = lib.mkOption {};
+      fontFamily = lib.mkOption {};
     };
 
     config = let
@@ -33,7 +34,7 @@
               cmd[update:1000] echo "$USER $TIME"
             '';
             color = "rgb(${base07})";
-            font_family = "JetBrainsMono Nerd Font";
+            font_family = cfg.fontFamily;
             font_size = 24;
             halign = "center";
             position = "0, 60";
@@ -46,7 +47,7 @@
             fail_color = "rgb(${base08})";
             fail_text = "<b>$FAIL</b>";
             font_color = "rgb(${base07})";
-            font_family = "JetBrainsMono Nerd Font";
+            font_family = cfg.fontFamily;
             halign = "center";
             inner_color = "rgb(${base00})";
             outer_color = "rgb(${base0D})";

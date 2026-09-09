@@ -5,7 +5,7 @@
 }: {
   flake.nixosConfigurations.thinkpad = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      self.nixosModules.thinkpadHost
+      self.nixosModules.thinkpad-host
     ];
   };
 }

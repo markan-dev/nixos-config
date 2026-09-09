@@ -3,13 +3,16 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.thinkpadHost = {
+  flake.nixosModules.thinkpad-host = {
+    lib,
+    pkgs,
+    ...
+  }: {
     imports = [
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.thinkpad
       self.nixosModules.thinkpadHardware
-
-      self.nixosModules.maroUser
+      self.nixosModules.maro-user
 
       self.nixosModules.fonts
       self.nixosModules.greeter
@@ -30,11 +33,23 @@
 
       programs = {
         localsend.enable = true;
+        niri.enable = true;
         nix-ld.enable = true;
       };
 
       services = {
         udisks2.enable = true;
+      };
+
+      prefs = {
+        home-manager = {
+          users.maro = self.homeModules.maro-user;
+          sharedModules = [
+            self.homeModules.lib'
+          ];
+        };
+        greeter.defaultSession = lib.getExe' pkgs.niri "niri-session";
+        host.unfreePackages = [];
       };
     };
   };

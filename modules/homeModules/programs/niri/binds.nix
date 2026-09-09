@@ -9,15 +9,24 @@
       appLauncher = lib.mkOption {};
       audioMixer = lib.mkOption {};
       bluetoothManager = lib.mkOption {};
+      brightnessDown = lib.mkOption {};
+      brightnessUp = lib.mkOption {};
       calculator = lib.mkOption {};
       diskUsageAnalyzer = lib.mkOption {};
       dismissNotifications = lib.mkOption {};
       fileExplorer = lib.mkOption {};
       lockScreen = lib.mkOption {};
       networkManager = lib.mkOption {};
+      nextTrack = lib.mkOption {};
+      playPauseTrack = lib.mkOption {};
+      previousTrack = lib.mkOption {};
       processManager = lib.mkOption {};
+      stopTrack = lib.mkOption {};
       systemInfo = lib.mkOption {};
       terminal = lib.mkOption {};
+      toggleMute = lib.mkOption {};
+      volumeDown = lib.mkOption {};
+      volumeUp = lib.mkOption {};
       webBrowser = lib.mkOption {};
     };
 
@@ -35,35 +44,22 @@
       mkBindsWithMod = mod:
         lib.mapAttrs' (
           bind: action:
-            lib.nameValuePair (lib.concatStrings [mod "+" bind]) action
+            lib.nameValuePair "${mod}+${bind}" action
         );
     in {
       wayland.windowManager.niri = {
         settings = {
           binds = lib.mergeAttrsList [
             (mkBindsWithProps {allow-when-locked = true;} {
-              "XF86AudioRaiseVolume".spawn = [
-                (lib.getExe pkgs'.change-volume)
-                "5"
-              ];
-              "XF86AudioLowerVolume".spawn = [
-                (lib.getExe pkgs'.change-volume)
-                "-5"
-              ];
-              "XF86AudioMute".spawn = lib.getExe pkgs'.toggle-mute;
-              "XF86AudioMicMute".spawn = lib.getExe pkgs'.toggle-mic-mute;
-              "XF86AudioPlay".spawn = lib.getExe pkgs'.play-pause-track;
-              "XF86AudioStop".spawn = lib.getExe pkgs'.stop-track;
-              "XF86AudioPrev".spawn = lib.getExe pkgs'.previous-track;
-              "XF86AudioNext".spawn = lib.getExe pkgs'.next-track;
-              "XF86MonBrightnessUp".spawn = [
-                (lib.getExe pkgs'.change-brightness)
-                "10"
-              ];
-              "XF86MonBrightnessDown".spawn = [
-                (lib.getExe pkgs'.change-brightness)
-                "-10"
-              ];
+              "XF86AudioRaiseVolume".spawn-sh = cfg.volumeUp;
+              "XF86AudioLowerVolume".spawn-sh = cfg.volumeDown;
+              "XF86AudioMute".spawn-sh = cfg.toggleMute;
+              "XF86AudioPlay".spawn-sh = cfg.playPauseTrack;
+              "XF86AudioStop".spawn-sh = cfg.stopTrack;
+              "XF86AudioPrev".spawn-sh = cfg.previousTrack;
+              "XF86AudioNext".spawn-sh = cfg.nextTrack;
+              "XF86MonBrightnessUp".spawn-sh = cfg.brightnessUp;
+              "XF86MonBrightnessDown".spawn-sh = cfg.brightnessDown;
             })
             (genBinds (lib.range 1 9) (i: {
               "Mod+${toString i}".focus-workspace = i;
@@ -87,7 +83,7 @@
               "K".focus-monitor-up = {};
               "L".focus-monitor-right = {};
 
-              "M".spawn = lib.getExe pkgs'.mirror-output;
+              "M".spawn = [(lib.getExe pkgs'.niri-utils) "mirror-output"];
             })
             (mkBindsWithMod "Mod+Alt+Shift" {
               "H".move-column-to-monitor-left = {};
@@ -113,7 +109,7 @@
               "Period".consume-or-expel-window-right = {};
 
               "Space".spawn-sh = cfg.appLauncher;
-              "Return".spawn = lib.getExe pkgs'.focus-window;
+              "Return".spawn = [(lib.getExe pkgs'.niri-utils) "focus-window"];
 
               "A".spawn-sh = cfg.audioMixer;
               "B".spawn-sh = cfg.bluetoothManager;
@@ -122,7 +118,7 @@
               "E".spawn-sh = cfg.fileExplorer;
               "F".fullscreen-window = {};
               "G".toggle-column-tabbed-display = {};
-              "I".spawn = lib.getExe pkgs'.pick-color;
+              "I".spawn = [(lib.getExe pkgs'.niri-utils) "pick-color"];
               "M".maximize-column = {};
               "N".spawn-sh = cfg.networkManager;
               "O".toggle-overview = {};
@@ -134,7 +130,7 @@
               "U".toggle-window-floating = {};
               "V".switch-focus-between-floating-and-tiling = {};
               "W".spawn-sh = cfg.webBrowser;
-              "X".spawn = lib.getExe pkgs'.force-kill;
+              "X".spawn = [(lib.getExe pkgs'.niri-utils) "force-kill"];
               "Y".center-column = {};
             })
             {

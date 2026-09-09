@@ -39,7 +39,7 @@
       };
       C-r = [
         '':write-all''
-        '':insert-output ${lib.getExe pkgs'.find-and-replace} "%{selection}" >/dev/tty''
+        '':insert-output ${lib.getExe pkgs'.helix-far} "%{selection}" >/dev/tty''
         '':redraw''
         '':reload-all''
       ];

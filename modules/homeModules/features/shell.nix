@@ -6,6 +6,7 @@
   }: {
     options.prefs.shell = {
       flakeDir = lib.mkOption {};
+      terminal = lib.mkOption {};
       terminalEditor = lib.mkOption {};
     };
 
@@ -16,8 +17,10 @@
         nushell = {
           enable = true;
           environmentVariables = {
-            NH_OS_FLAKE = cfg.flakeDir;
             EDITOR = cfg.terminalEditor;
+            NH_OS_FLAKE = cfg.flakeDir;
+            TERMINAL = cfg.terminal;
+            VISUAL = cfg.terminalEditor;
           };
           settings = {
             show_banner = false;

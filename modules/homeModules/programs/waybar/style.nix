@@ -1,80 +1,92 @@
 {
-  flake.homeModules.waybar = {config, ...}: {
-    programs.waybar.style = with config.colorScheme.palette; ''
-      #workspaces button {
-        color: #${base07};
-      }
+  flake.homeModules.waybar = {
+    config,
+    lib,
+    ...
+  }: {
+    options.prefs.waybar = {
+      fontFamily = lib.mkOption {};
+    };
 
-      #workspaces button.active {
-        color: #${base08};
-      }
+    config = let
+      cfg = config.prefs.waybar;
+    in {
+      programs.waybar.style = with config.colorScheme.palette; ''
+        #workspaces button {
+          color: #${base07};
+        }
 
-      #window {
-        color: #${base0C};
-      }
+        #workspaces button.active {
+          color: #${base08};
+        }
 
-      #network {
-        color: #${base0E};
-      }
+        #mpris {
+          color: #${base0C};
+        }
 
-      #bluetooth {
-        color: #${base0D};
-      }
+        #network {
+          color: #${base0E};
+        }
 
-      #backlight {
-        color: #${base0A};
-      }
+        #bluetooth {
+          color: #${base0D};
+        }
 
-      #pulseaudio {
-        color: #${base0B};
-      }
+        #backlight {
+          color: #${base0A};
+        }
 
-      #battery {
-        color: #${base08};
-      }
+        #pulseaudio {
+          color: #${base0B};
+        }
 
-      #clock {
-        color: #${base09};
-      }
+        #battery {
+          color: #${base08};
+        }
 
-      button {
-        padding: 0;
-        border: none;
-        outline: none;
-        background: none;
-        transition: none;
-        text-shadow: none;
-      }
+        #clock {
+          color: #${base09};
+        }
 
-      #waybar {
-        background: none;
-      }
+        button {
+          padding: 0;
+          border: none;
+          outline: none;
+          background: none;
+          transition: none;
+          text-shadow: none;
+        }
 
-      #waybar > * {
-        margin: 16px;
-      }
+        #waybar {
+          background: none;
+        }
 
-      #waybar > *, tooltip {
-        color: #${base07};
-        font-family: "JetBrainsMono Nerd Font";
-        font-weight: bold;
-        font-size: 16px;
-        background-color: #${base01};
-        border-radius: 10px;
-        border: 2px solid #${base04};
-      }
+        #waybar > * {
+          margin: 16px;
+        }
 
-      .modules-left,
-      .modules-center,
-      .modules-right {
-        padding: 5px 8px;
-      }
+        #waybar > *, tooltip {
+          color: #${base07};
+          font-family: ${cfg.fontFamily};
+          font-weight: bold;
+          font-size: 16px;
+          background-color: #${base01};
+          border-radius: 10px;
+          border: 2px solid #${base04};
+        }
 
-      .modules-left button,
-      #window,
-      .modules-right .module {
-        margin: 0 8px;
-      }
-    '';
+        .modules-left,
+        .modules-center,
+        .modules-right {
+          padding: 5px 8px;
+        }
+
+        .modules-left button,
+        #window,
+        .modules-right .module {
+          margin: 0 8px;
+        }
+      '';
+    };
   };
 }

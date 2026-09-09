@@ -34,7 +34,6 @@
       nix = {
         formatter.command = lib.getExe pkgs.alejandra;
         language-servers = [
-          "nil"
           "nixd"
           "hx-lsp"
         ];
@@ -85,8 +84,12 @@
         ];
       };
       nu = {
+        formatter = {
+          command = lib.getExe pkgs.nufmt;
+          args = ["--stdin"];
+        };
         language-servers = [
-          "nu-lsp"
+          "nu-lint"
           "hx-lsp"
         ];
       };

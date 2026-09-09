@@ -21,9 +21,9 @@
 
       flags = {
         "--theme" = mkTheme {
-          border = "lightcyan";
+          border = "lightblue";
           text = "white";
-          prompt = "lightcyan";
+          prompt = "lightblue";
           time = "lightcyan";
           action = "lightcyan";
           button = "lightblue";
