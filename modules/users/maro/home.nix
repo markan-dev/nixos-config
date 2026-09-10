@@ -89,9 +89,7 @@
         nh
         papers
         pkgs'.create-zip
-        pkgs'.libqalculate
         pkgs'.new-dev-shell
-        pkgs'.reveal
         showtime
         simple-scan
         wiremix
