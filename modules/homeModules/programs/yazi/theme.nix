@@ -2,19 +2,6 @@
   flake.homeModules.yazi = {
     programs.yazi.theme = {
       mgr = {
-        cwd.fg = "cyan";
-        find_keyword = {
-          fg = "yellow";
-          bold = true;
-          italic = true;
-          underline = true;
-        };
-        find_position = {
-          fg = "magenta";
-          bg = "reset";
-          bold = true;
-          italic = true;
-        };
         marker_copied = {
           fg = "green";
           bg = "green";
@@ -43,8 +30,6 @@
           fg = "black";
           bg = "yellow";
         };
-        border_symbol = "│";
-        border_style.fg = "gray";
       };
 
       tabs = {
@@ -92,12 +77,6 @@
       };
 
       status = {
-        perm_sep.fg = "gray";
-        perm_type.fg = "blue";
-        perm_read.fg = "yellow";
-        perm_write.fg = "red";
-        perm_exec.fg = "green";
-
         progress_label = {
           fg = "white";
           bold = true;
@@ -110,105 +89,6 @@
           fg = "yellow";
           bg = "red";
         };
-      };
-
-      pick = {
-        border.fg = "blue";
-        active = {
-          fg = "magenta";
-          bold = true;
-        };
-        inactive = {};
-      };
-      input = {
-        border.fg = "blue";
-        title = {};
-        value = {};
-        selected.reversed = true;
-      };
-
-      cmp = {
-        border.fg = "blue";
-      };
-
-      tasks = {
-        border.fg = "blue";
-        title = {};
-        hovered = {
-          fg = "magenta";
-          bold = true;
-        };
-      };
-
-      which = {
-        mask.bg = "black";
-        cand.fg = "cyan";
-        rest.fg = "darkgray";
-        desc.fg = "magenta";
-        separator = " -> ";
-        separator_style.fg = "gray";
-      };
-
-      help = {
-        on.fg = "cyan";
-        run.fg = "magenta";
-        hovered = {
-          reversed = true;
-          bold = true;
-        };
-        footer = {
-          fg = "darkgray";
-          bg = "white";
-        };
-      };
-
-      spot = {
-        border.fg = "blue";
-        title.fg = "blue";
-        tbl_col.fg = "cyan";
-        tbl_cell = {
-          fg = "magenta";
-          bg = "darkgray";
-        };
-      };
-
-      notify = {
-        title_info.fg = "green";
-        title_warn.fg = "yellow";
-        title_error.fg = "red";
-      };
-
-      filetype = {
-        rules = [
-          {
-            mime = "image/*";
-            fg = "cyan";
-          }
-          {
-            mime = "{audio;video}/*";
-            fg = "yellow";
-          }
-          {
-            mime = "application/{zip;rar;7z*;tar;gzip;xz;zstd;bzip*;lzma;compress;archive;cpio;arj;xar;ms-cab*}";
-            fg = "magenta";
-          }
-          {
-            mime = "application/{pdf;doc;rtf}";
-            fg = "green";
-          }
-          {
-            mime = "vfs/{absent;stale}";
-            fg = "gray";
-          }
-          {
-            url = "*";
-            fg = "white";
-          }
-          {
-            url = "*/";
-            fg = "blue";
-          }
-        ];
       };
     };
   };
