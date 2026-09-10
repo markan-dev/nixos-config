@@ -131,7 +131,6 @@
             fileExplorer
             imageEditor
             imageViewer
-            terminal
             videoPlayer
             webBrowser
             ;

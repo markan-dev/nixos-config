@@ -13,7 +13,6 @@
       gitViewer = lib.mkOption {};
       imageViewer = lib.mkOption {};
       imageEditor = lib.mkOption {};
-      terminal = lib.mkOption {};
       videoPlayer = lib.mkOption {};
       webBrowser = lib.mkOption {};
     };
@@ -50,7 +49,6 @@
           "Git Viewer" = cfg.gitViewer;
           "Image Viewer" = cfg.imageViewer;
           "Image Editor" = cfg.imageEditor;
-          "Terminal" = cfg.terminal;
           "Video Player" = cfg.videoPlayer;
           "Web Browser" = cfg.webBrowser;
         };
@@ -92,9 +90,6 @@
             ];
             "x-scheme-handler/http*" = [
               "Web Browser"
-            ];
-            "*/*" = [
-              "Terminal"
             ];
           };
         };
