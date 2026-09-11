@@ -98,7 +98,7 @@
       wayland.windowManager.niri = {
         enable = true;
 
-        settings = with config.colorScheme.palette; {
+        settings = with config.lib.stylix.colors.withHashtag; {
           animations.off = {};
           cursor.hide-when-typing = {};
           gestures.hot-corners.off = {};
@@ -120,14 +120,14 @@
             background-color = "transparent";
             focus-ring.off = {};
             gaps = 16;
-            insert-hint.color = "#${base01}80";
+            insert-hint.color = "${base01}80";
             struts.top = -16;
 
             border = {
               width = 1;
-              active-color = "#${base0D}";
-              inactive-color = "#${base04}";
-              urgent-color = "#${base08}";
+              active-color = base0D;
+              inactive-color = base04;
+              urgent-color = base08;
             };
 
             shadow = {
@@ -147,9 +147,9 @@
               corner-radius = 4;
               gap = 4;
               gaps-between-tabs = 8;
-              active-color = "#${base09}";
-              inactive-color = "#${base04}";
-              urgent-color = "#${base08}";
+              active-color = base09;
+              inactive-color = base04;
+              urgent-color = base08;
             };
           };
 

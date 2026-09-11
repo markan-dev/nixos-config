@@ -18,6 +18,8 @@
     config = let
       cfg = config.prefs.waybar;
     in {
+      stylix.targets.waybar.enable = false;
+
       home.packages = with pkgs; [
         playerctl
       ];
@@ -156,11 +158,11 @@
             tooltip-format = "<tt>{calendar}</tt>";
             calendar = {
               mode = "month";
-              format = with config.colorScheme.palette; {
-                months = "<span color='#${base07}'>{}</span>";
-                days = "<span color='#${base06}'>{}</span>";
-                weekdays = "<span color='#${base09}'>{}</span>";
-                today = "<span color='#${base08}'>{}</span>";
+              format = with config.lib.stylix.colors.withHashtag; {
+                months = "<span color='${base07}'>{}</span>";
+                days = "<span color='${base06}'>{}</span>";
+                weekdays = "<span color='${base09}'>{}</span>";
+                today = "<span color='${base08}'>{}</span>";
               };
             };
             actions = {

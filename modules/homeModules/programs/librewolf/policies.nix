@@ -1,19 +1,6 @@
 {
-  flake.homeModules.librewolf = {
-    config,
-    lib,
-    ...
-  }: {
-    options.prefs.librewolf.policies = {
-      extensions = lib.mkOption {};
-      searchEngines = {
-        default = lib.mkOption {};
-        engines = lib.mkOption {};
-      };
-    };
-
+  flake.homeModules.librewolf = {lib, ...}: {
     config = let
-      cfg = config.prefs.librewolf.policies;
       mkTemplateParams = params:
         params
         |> lib.mapAttrsToList (name: value: "${name}=${value}")
@@ -45,18 +32,77 @@
         );
     in {
       programs.librewolf.policies = {
-        ExtensionSettings = mkExtensions cfg.extensions;
+        ExtensionSettings = mkExtensions {
+          "CanvasBlocker@kkapsner.de" = "canvasblocker";
+          "keepassxc-browser@keepassxc.org" = "keepassxc-browser";
+          "uBlock0@raymondhill.net" = "ublock-origin";
+        };
 
         SearchEngines = {
-          Default = cfg.searchEngines.default;
-          PreventInstalls = true;
-          Add = mkSearchEngines cfg.searchEngines.engines;
           Remove = [
             "DuckDuckGo No-AI"
             "Mojeek"
             "Startpage"
             "Wikipedia (en)"
           ];
+          PreventInstalls = true;
+          Default = "DuckDuckGo";
+          Add = mkSearchEngines {
+            "DuckDuckGo" = {
+              alias = "@ddg";
+              icon = "https://duckduckgo.com/favicon.ico";
+              params.q = "{searchTerms}";
+              template = "https://noai.duckduckgo.com/search";
+            };
+            "Lumo AI" = {
+              template = "https://lumo.proton.me/guest";
+              params.q = "{searchTerms}";
+              icon = "https://lumo.proton.me/assets/static/favicon.c3c7c9e00e0d5ffdc91f.svg";
+              alias = "@lm";
+            };
+            "NixOS Options" = {
+              template = "https://search.nixos.org/options";
+              params = {
+                channel = "unstable";
+                query = "{searchTerms}";
+              };
+              icon = "https://search.nixos.org/images/nixos-logomark-default-gradient-none.svg";
+              alias = "@no";
+            };
+            "NixOS Packages" = {
+              template = "https://search.nixos.org/packages";
+              params = {
+                channel = "unstable";
+                query = "{searchTerms}";
+              };
+              icon = "https://search.nixos.org/images/nixos-logomark-default-gradient-none.svg";
+              alias = "@np";
+            };
+            "NixOS Wiki" = {
+              template = "https://wiki.nixos.org/w/index.php";
+              params.search = "{searchTerms}";
+              icon = "https://wiki.nixos.org/favicon.ico";
+              alias = "@nw";
+            };
+            "Noogle" = {
+              template = "https://noogle.dev/q";
+              params.term = "{searchTerms}";
+              icon = "https://noogle.dev/favicon.png";
+              alias = "@ng";
+            };
+            "Diki" = {
+              template = "https://www.diki.pl/slownik-angielskiego";
+              params.q = "{searchTerms}";
+              icon = "https://www.diki.pl/images/favicon/diki/favicon-16x16.png";
+              alias = "@dk";
+            };
+            "Nerd Fonts" = {
+              template = "https://www.nerdfonts.com/cheat-sheet";
+              params.q = "{searchTerms}";
+              icon = "https://www.nerdfonts.com/assets/img/favicon.ico";
+              alias = "@nf";
+            };
+          };
         };
       };
     };

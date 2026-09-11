@@ -20,7 +20,7 @@
       nextTrack = lib.mkOption {};
       playPauseTrack = lib.mkOption {};
       previousTrack = lib.mkOption {};
-      processManager = lib.mkOption {};
+      systemMonitor = lib.mkOption {};
       stopTrack = lib.mkOption {};
       systemInfo = lib.mkOption {};
       terminal = lib.mkOption {};
@@ -122,7 +122,7 @@
               "M".maximize-column = {};
               "N".spawn-sh = cfg.networkManager;
               "O".toggle-overview = {};
-              "P".spawn-sh = cfg.processManager;
+              "P".spawn-sh = cfg.systemMonitor;
               "Q".close-window = {};
               "R".switch-preset-column-width = {};
               "S".spawn-sh = cfg.systemInfo;

@@ -2,7 +2,6 @@
   flake.homeModules.lazygit = {
     config,
     lib,
-    pkgs,
     ...
   }: {
     options.prefs.lazygit = {
@@ -17,6 +16,7 @@
 
         settings = {
           disableStartupPopups = true;
+          git.autoFetch = false;
           notARepository = "quit";
           promptToReturnFromSubprocess = false;
 
@@ -33,13 +33,6 @@
               frames = ["⣾" "⣷" "⣯" "⣟" "⡿" "⢿" "⣻" "⣽"];
               rate = 80;
             };
-          };
-
-          git = {
-            autoFetch = false;
-            diffRenderers = [
-              {command = "${lib.getExe pkgs.delta} --paging=never";}
-            ];
           };
 
           os = {

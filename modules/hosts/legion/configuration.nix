@@ -15,13 +15,13 @@
       self.nixosModules.maro-user
 
       self.nixosModules.docker
-      self.nixosModules.fonts
       self.nixosModules.greeter
       self.nixosModules.home-manager
       self.nixosModules.host
       self.nixosModules.lampp
       self.nixosModules.obs-studio
       self.nixosModules.pipewire
+      self.nixosModules.stylix
       self.nixosModules.printing
       self.nixosModules.steam
       self.nixosModules.vial

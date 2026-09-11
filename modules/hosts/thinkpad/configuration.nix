@@ -14,12 +14,12 @@
       self.nixosModules.thinkpadHardware
       self.nixosModules.maro-user
 
-      self.nixosModules.fonts
       self.nixosModules.greeter
       self.nixosModules.home-manager
       self.nixosModules.host
       self.nixosModules.pipewire
       self.nixosModules.printing
+      self.nixosModules.stylix
       self.nixosModules.vial
     ];
 

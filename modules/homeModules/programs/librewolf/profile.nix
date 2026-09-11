@@ -6,21 +6,19 @@
   }: {
     options.prefs.librewolf.profile = {
       devTools = lib.mkOption {};
-      fontFamily = lib.mkOption {};
     };
 
     config = let
       cfg = config.prefs.librewolf.profile;
+      profileName = "profile0";
     in {
+      stylix.targets.librewolf.profileNames = [profileName];
+
       programs.librewolf.profiles = {
-        profile0 = {
+        ${profileName} = {
           isDefault = true;
 
           userChrome = ''
-            * {
-              font-family: ${cfg.fontFamily};
-            }
-
             .browser-toolbar > * #alltabs-button {
               display: none;
             }

@@ -29,12 +29,16 @@
         }
       );
 
-      mkHiddenDesktopEntries = builtins.mapAttrs (
-        _: name: {
+      mkHiddenDesktopEntries = entries:
+        entries
+        |> map (name: {
           inherit name;
-          noDisplay = true;
-        }
-      );
+          value = {
+            name = "Hidden";
+            noDisplay = true;
+          };
+        })
+        |> lib.listToAttrs;
 
       mkDefaultApps = builtins.mapAttrs (
         _: openers:
@@ -60,9 +64,17 @@
             "Video Player" = cfg.videoPlayer;
             "Web Browser" = cfg.webBrowser;
           })
-          (mkHiddenDesktopEntries {
-            cups = "Printing";
-          })
+          (mkHiddenDesktopEntries [
+            "cups"
+            "kvantum"
+            "kvantummanager"
+            "nixos"
+            "nixos-manual"
+            "qt5"
+            "qt5ct"
+            "qt6"
+            "qt6ct"
+          ])
         ];
 
         mimeApps = {

@@ -1,8 +1,4 @@
-{
-  self,
-  inputs,
-  ...
-}: {
+{self, ...}: {
   flake.homeModules.maro-user = {
     lib,
     pkgs,
@@ -10,7 +6,6 @@
     ...
   }: {
     imports = [
-      inputs.nix-colors.homeManagerModules.default
       self.homeModules.default-apps
       self.homeModules.direnv
       self.homeModules.element-desktop
@@ -30,7 +25,6 @@
       self.homeModules.sunsetr
       self.homeModules.swayidle
       self.homeModules.swayosd
-      self.homeModules.theme
       self.homeModules.udiskie
       self.homeModules.user
       self.homeModules.waybar
@@ -39,30 +33,40 @@
 
     config = let
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
-      termExec' = opts: cmd:
+      termExec = opts: cmd:
         [[terminal] opts ["-e"] cmd]
         |> lib.concatLists
         |> lib.concatStringsSep " ";
-      termExec = termExec' [];
       osd = lib.getExe' pkgs.swayosd "swayosd-client";
 
       externalMonitor = "Samsung Electric Company LS27AG30x H4PWB00182";
       flakeDir = "${config.home.homeDirectory}/nixos-config";
-      fontFamily = "JetbrainsMono Nerd Font";
       wallpaper = ./wallpaper.png;
 
-      audioMixer = termExec [(lib.getExe pkgs.wiremix) "-v" "output"];
+      audioMixer = termExec ["--title=audio-mixer"] [
+        (lib.getExe pkgs.wiremix)
+        "-v"
+        "output"
+      ];
       audioPlayer = lib.getExe pkgs.decibels;
-      bluetoothManager = termExec [(lib.getExe pkgs.bluetui)];
+      bluetoothManager = termExec ["--title=bluetooth-manager"] [
+        (lib.getExe pkgs.bluetui)
+      ];
       brightnessDown = "${osd} --brightness -10";
       brightnessUp = "${osd} --brightness +10";
       documentViewer = lib.getExe pkgs.papers;
-      editor = termExec [terminalEditor];
-      fileExplorer = termExec [(lib.getExe pkgs.yazi)];
+      editor = termExec ["--title=editor"] [
+        terminalEditor
+      ];
+      fileExplorer = termExec ["--title=file-explorer"] [
+        (lib.getExe pkgs.yazi)
+      ];
       imageEditor = lib.getExe pkgs.gimp;
       imageViewer = lib.getExe pkgs.loupe;
       lockScreen = lib.getExe pkgs.hyprlock;
-      networkManager = termExec [(lib.getExe pkgs.impala)];
+      networkManager = termExec ["--title=network-manager"] [
+        (lib.getExe pkgs.impala)
+      ];
       terminal = lib.getExe pkgs.ghostty;
       terminalEditor = lib.getExe pkgs.helix;
       videoPlayer = lib.getExe pkgs.showtime;
@@ -70,9 +74,8 @@
       volumeUp = "${osd} --output-volume +5";
       webBrowser = lib.getExe config.programs.librewolf.finalPackage;
     in {
-      colorScheme = inputs.nix-colors.colorSchemes.onedark;
-
       services = {
+        gnome-keyring.enable = true;
         polkit-gnome.enable = true;
         ssh-agent.enable = true;
       };
@@ -103,19 +106,17 @@
           dirs = ["Work" "Shortcuts" ".secrets"];
         };
 
-        element-desktop = {inherit fontFamily;};
-        fuzzel = {inherit fontFamily;};
-        ghostty = {inherit fontFamily;};
-        lazygit = {inherit terminalEditor;};
-        mako = {inherit fontFamily;};
-        theme = {inherit fontFamily;};
+        helix.language-servers = {
+          hostNames = ["legion" "thinkpad"];
+          inherit flakeDir;
+        };
 
-        helix = {
-          theme = "onedark";
-          language-servers = {
-            hostNames = ["legion" "thinkpad"];
-            inherit flakeDir;
-          };
+        lazygit = {
+          inherit terminalEditor;
+        };
+
+        librewolf = {
+          profile.devTools = false;
         };
 
         shell = {
@@ -127,7 +128,10 @@
         };
 
         defaultApps = {
-          gitViewer = termExec [(lib.getExe pkgs.lazygit) "-p"];
+          gitViewer = termExec ["--title=git-viewer"] [
+            (lib.getExe pkgs.lazygit)
+            "-p"
+          ];
           inherit
             audioPlayer
             documentViewer
@@ -142,10 +146,12 @@
 
         yazi = {
           filechooser = {
-            terminal = termExec' ["--title='terminal-filechooser'"] [];
+            terminal = termExec ["--title='terminal-filechooser'"] [];
           };
           opener = {
-            createZip = termExec [(lib.getExe pkgs'.create-zip)];
+            createZip = termExec ["--title=create-zip"] [
+              (lib.getExe pkgs'.create-zip)
+            ];
             defaultOpener = lib.getExe pkgs'.xdg-open;
             reveal = lib.getExe pkgs'.reveal;
             inherit
@@ -168,100 +174,16 @@
             bluetoothManager
             brightnessDown
             brightnessUp
-            fontFamily
             networkManager
             volumeDown
             volumeUp
             ;
         };
 
-        librewolf = {
-        };
-
         swayidle = {
           powerOffMonitors = "${lib.getExe pkgs.niri} msg power-off-monitors";
           powerOnMonitors = "${lib.getExe pkgs.niri} msg power-on-monitors";
           inherit lockScreen;
-        };
-
-        hyprlock = {
-          inherit
-            fontFamily
-            wallpaper
-            ;
-        };
-
-        librewolf = {
-          profile = {
-            devTools = false;
-            inherit fontFamily;
-          };
-          policies = {
-            extensions = {
-              "CanvasBlocker@kkapsner.de" = "canvasblocker";
-              "keepassxc-browser@keepassxc.org" = "keepassxc-browser";
-              "uBlock0@raymondhill.net" = "ublock-origin";
-            };
-            searchEngines = {
-              default = "DuckDuckGo";
-              engines = {
-                "DuckDuckGo" = {
-                  alias = "@ddg";
-                  icon = "https://duckduckgo.com/favicon.ico";
-                  params.q = "{searchTerms}";
-                  template = "https://noai.duckduckgo.com/search";
-                };
-                "Lumo AI" = {
-                  template = "https://lumo.proton.me/guest";
-                  params.q = "{searchTerms}";
-                  icon = "https://lumo.proton.me/assets/static/favicon.c3c7c9e00e0d5ffdc91f.svg";
-                  alias = "@lm";
-                };
-                "NixOS Options" = {
-                  template = "https://search.nixos.org/options";
-                  params = {
-                    channel = "unstable";
-                    query = "{searchTerms}";
-                  };
-                  icon = "https://search.nixos.org/images/nixos-logomark-default-gradient-none.svg";
-                  alias = "@no";
-                };
-                "NixOS Packages" = {
-                  template = "https://search.nixos.org/packages";
-                  params = {
-                    channel = "unstable";
-                    query = "{searchTerms}";
-                  };
-                  icon = "https://search.nixos.org/images/nixos-logomark-default-gradient-none.svg";
-                  alias = "@np";
-                };
-                "NixOS Wiki" = {
-                  template = "https://wiki.nixos.org/w/index.php";
-                  params.search = "{searchTerms}";
-                  icon = "https://wiki.nixos.org/favicon.ico";
-                  alias = "@nw";
-                };
-                "Noogle" = {
-                  template = "https://noogle.dev/q";
-                  params.term = "{searchTerms}";
-                  icon = "https://noogle.dev/favicon.png";
-                  alias = "@ng";
-                };
-                "Diki" = {
-                  template = "https://www.diki.pl/slownik-angielskiego";
-                  params.q = "{searchTerms}";
-                  icon = "https://www.diki.pl/images/favicon/diki/favicon-16x16.png";
-                  alias = "@dk";
-                };
-                "Nerd Fonts" = {
-                  template = "https://www.nerdfonts.com/cheat-sheet";
-                  params.q = "{searchTerms}";
-                  icon = "https://www.nerdfonts.com/assets/img/favicon.ico";
-                  alias = "@nf";
-                };
-              };
-            };
-          };
         };
 
         niri = {
@@ -274,15 +196,25 @@
 
           binds = {
             appLauncher = lib.getExe pkgs.fuzzel;
-            calculator = termExec [(lib.getExe pkgs'.libqalculate)];
-            diskUsageAnalyzer = termExec [(lib.getExe pkgs.dua) "i"];
+            calculator = termExec ["--title=calculator"] [
+              (lib.getExe pkgs'.libqalculate)
+            ];
+            diskUsageAnalyzer = termExec ["--title=disk-usage-analyzer"] [
+              (lib.getExe pkgs.dua)
+              "i"
+            ];
             dismissNotifications = "${lib.getExe' pkgs.mako "makoctl"} dismiss -a";
             nextTrack = "${osd} --playerctl next";
             playPauseTrack = "${osd} --playerctl play-pause";
             previousTrack = "${osd} --playerctl previous";
-            processManager = termExec [(lib.getExe pkgs.bottom) "-e"];
+            systemMonitor = termExec ["--title=system-monitor"] [
+              (lib.getExe pkgs.bottom)
+              "-e"
+            ];
             stopTrack = "${osd} --playerctl stop";
-            systemInfo = termExec' ["--wait-after-command"] [(lib.getExe pkgs.fastfetch)];
+            systemInfo =
+              termExec ["--wait-after-command" "--title=system-info"]
+              [(lib.getExe pkgs.fastfetch)];
             toggleMute = "${osd} --output-volume mute-toggle";
             inherit
               audioMixer
