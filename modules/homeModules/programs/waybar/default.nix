@@ -26,6 +26,8 @@
         enable = true;
 
         settings.mainBar = {
+          margin = "16";
+
           modules-left = [
             "niri/workspaces"
           ];

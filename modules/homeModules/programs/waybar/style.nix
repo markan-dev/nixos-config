@@ -57,22 +57,23 @@
           text-shadow: none;
         }
 
-        #waybar {
+        #waybar, tooltip {
           background: none;
+          border: none;
         }
 
-        #waybar > * {
-          margin: 16px;
+        tooltip label {
+          padding: 6px 10px;
         }
 
-        #waybar > *, tooltip {
+        #waybar > *, tooltip label {
           color: #${base07};
           font-family: ${cfg.fontFamily};
           font-weight: bold;
           font-size: 16px;
-          background-color: #${base01};
+          background-color: #${base00};
           border-radius: 10px;
-          border: 2px solid #${base04};
+          border: 1px solid #${base04};
         }
 
         .modules-left,

@@ -29,6 +29,13 @@
         }
       );
 
+      mkHiddenDesktopEntries = builtins.mapAttrs (
+        _: name: {
+          inherit name;
+          noDisplay = true;
+        }
+      );
+
       mkDefaultApps = builtins.mapAttrs (
         _: openers:
           openers
@@ -41,17 +48,22 @@
       ];
 
       xdg = {
-        desktopEntries = mkDesktopEntries {
-          "Audio Player" = cfg.audioPlayer;
-          "Document Viewer" = cfg.documentViewer;
-          "Editor" = cfg.editor;
-          "File Explorer" = cfg.fileExplorer;
-          "Git Viewer" = cfg.gitViewer;
-          "Image Viewer" = cfg.imageViewer;
-          "Image Editor" = cfg.imageEditor;
-          "Video Player" = cfg.videoPlayer;
-          "Web Browser" = cfg.webBrowser;
-        };
+        desktopEntries = lib.mergeAttrsList [
+          (mkDesktopEntries {
+            "Audio Player" = cfg.audioPlayer;
+            "Document Viewer" = cfg.documentViewer;
+            "Editor" = cfg.editor;
+            "File Explorer" = cfg.fileExplorer;
+            "Git Viewer" = cfg.gitViewer;
+            "Image Viewer" = cfg.imageViewer;
+            "Image Editor" = cfg.imageEditor;
+            "Video Player" = cfg.videoPlayer;
+            "Web Browser" = cfg.webBrowser;
+          })
+          (mkHiddenDesktopEntries {
+            cups = "Printing";
+          })
+        ];
 
         mimeApps = {
           enable = true;

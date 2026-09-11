@@ -12,6 +12,7 @@
       wallpaper = lib.mkOption {};
       window-rules = lib.mkOption {};
       workspaces = lib.mkOption {};
+      xkb = lib.mkOption {};
     };
 
     config = let
@@ -30,9 +31,6 @@
           [rules]
         ];
       };
-
-      mkWindowRule = mkRule "window";
-      mkLayerRule = mkRule "layer";
 
       mkWorkspace = {
         name,
@@ -101,10 +99,13 @@
         enable = true;
 
         settings = with config.colorScheme.palette; {
-          prefer-no-csd = {};
-          hotkey-overlay.skip-at-startup = {};
-          screenshot-path = "~/Pictures/Screenshots/%d-%m-%Y-%H%M%S.png";
+          animations.off = {};
+          cursor.hide-when-typing = {};
           gestures.hot-corners.off = {};
+          hotkey-overlay.skip-at-startup = {};
+          overview.workspace-shadow.off = {};
+          prefer-no-csd = {};
+          screenshot-path = "~/Pictures/Screenshots/%d-%m-%Y-%H%M%S.png";
 
           recent-windows = {
             open-delay-ms = 0;
@@ -115,17 +116,30 @@
           };
 
           layout = {
-            gaps = 16;
-            background-color = "transparent";
             always-center-single-column = {};
-
+            background-color = "transparent";
             focus-ring.off = {};
+            gaps = 16;
+            insert-hint.color = "#${base01}80";
+            struts.top = -16;
 
             border = {
-              width = 2;
+              width = 1;
               active-color = "#${base0D}";
               inactive-color = "#${base04}";
               urgent-color = "#${base08}";
+            };
+
+            shadow = {
+              on = {};
+              spread = 2;
+              softness = 8;
+              offset._props = {
+                x = 0;
+                y = 0;
+              };
+              color = "#0007";
+              inactive-color = "#0007";
             };
 
             tab-indicator = {
@@ -137,29 +151,14 @@
               inactive-color = "#${base04}";
               urgent-color = "#${base08}";
             };
-
-            insert-hint = {
-              color = "#${base01}80";
-            };
-
-            struts = {
-              top = -16;
-            };
-          };
-
-          cursor = {
-            hide-when-typing = {};
           };
 
           input = {
             disable-power-key-handling = {};
+            mouse.accel-speed = 0.5;
 
             focus-follows-mouse = {
               _props.max-scroll-amount = "25%";
-            };
-
-            mouse = {
-              accel-speed = 0.5;
             };
 
             touchpad = {
@@ -169,24 +168,18 @@
 
             keyboard = {
               numlock = {};
-              repeat-rate = 25;
               repeat-delay = 200;
-
-              xkb = {
-                layout = "pl";
-                options = "caps:escape";
-              };
+              repeat-rate = 25;
+              xkb = cfg.xkb;
             };
           };
 
-          animations.off = {};
-
           _children = lib.concatLists [
-            (cfg.layer-rules ++ layerRules |> map mkLayerRule)
             (cfg.outputs |> lib.mapAttrsToList mkOutput)
-            (cfg.startup ++ startup |> map mkStartup)
-            (cfg.window-rules ++ windowRules |> map mkWindowRule)
             (cfg.workspaces |> map mkWorkspace)
+            (layerRules ++ cfg.layer-rules |> map (mkRule "layer"))
+            (startup ++ cfg.startup |> map mkStartup)
+            (windowRules ++ cfg.window-rules |> map (mkRule "window"))
           ];
         };
       };

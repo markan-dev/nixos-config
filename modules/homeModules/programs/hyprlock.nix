@@ -30,9 +30,7 @@
           };
 
           label = {
-            text = ''
-              cmd[update:1000] echo "$USER $TIME"
-            '';
+            text = ''cmd[update:1000] echo "$USER $TIME"'';
             color = "rgb(${base07})";
             font_family = cfg.fontFamily;
             font_size = 24;

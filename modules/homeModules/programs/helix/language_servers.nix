@@ -5,13 +5,13 @@
     pkgs,
     ...
   }: {
-    options.prefs.helix = {
+    options.prefs.helix.language-servers = {
       flakeDir = lib.mkOption {};
       hostNames = lib.mkOption {};
     };
 
     config = let
-      cfg = config.prefs.helix;
+      cfg = config.prefs.helix.language-servers;
 
       mkHostNames = map (
         name: "path:${cfg.flakeDir}#nixosConfigurations.${name}.options"

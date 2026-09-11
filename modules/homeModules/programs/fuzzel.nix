@@ -28,8 +28,14 @@
             width = 42;
           };
 
+          border = {
+            radius = 16;
+            selection-radius = 8;
+            width = 1;
+          };
+
           colors = with config.colorScheme.palette;
-            mkColors {
+            (mkColors {
               background = base01;
               border = base04;
               counter = base0D;
@@ -38,17 +44,13 @@
               message = base07;
               placeholder = base04;
               prompt = base0D;
-              selection = base0D;
-              selection-match = base00;
-              selection-text = base04;
+              selection-match = base0B;
+              selection-text = base07;
               text = base07;
+            })
+            // {
+              selection = "#${base07}22";
             };
-
-          border = {
-            radius = 16;
-            selection-radius = 8;
-            width = 2;
-          };
         };
       };
     };

@@ -17,6 +17,7 @@
           confirm-close-surface = false;
           font-family = cfg.fontFamily;
           font-size = 13;
+          gtk-single-instance = false;
           resize-overlay = "never";
           theme = "custom";
           window-padding-x = 10;

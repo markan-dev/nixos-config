@@ -22,13 +22,13 @@
       flags = {
         "--theme" = mkTheme {
           border = "lightblue";
-          text = "white";
-          prompt = "lightblue";
+          text = "lightred";
+          prompt = "lightcyan";
           time = "lightcyan";
           action = "lightcyan";
           button = "lightblue";
           container = "black";
-          input = "white";
+          input = "lightcyan";
         };
       };
     };

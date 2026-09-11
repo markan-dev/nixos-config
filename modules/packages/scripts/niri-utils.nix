@@ -6,9 +6,9 @@
   }: let
     pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
 
-    niri = lib.getExe pkgs.niri;
-    notify = lib.getExe pkgs'.notify;
     dmenu = lib.getExe pkgs'.dmenu;
+    niri = lib.getExe pkgs.niri;
+    notify-send = lib.getExe' pkgs.libnotify "notify-send";
     wl-copy = lib.getExe' pkgs.wl-clipboard "wl-copy";
     wl-mirror = lib.getExe pkgs.wl-mirror;
   in {
@@ -22,12 +22,7 @@
 
         if $pid != null {
           kill $pid
-          (
-            ${notify}
-            --category system
-            System
-            $"Killed window with pid: ($pid)"
-          )
+          ${notify-send} System $"Killed window with pid: ($pid)"
         }
       }
 
@@ -44,11 +39,7 @@
 
         $color | ${wl-copy}
 
-        (
-          ${notify}
-          "Color saved"
-          $"<b><span foreground='($color)'>($color)</span></b> copied to the clipboard"
-        )
+        ${notify-send} "Color saved" $"<b><span foreground='($color)'>($color)</span></b> copied to the clipboard"
       }
 
       def "main focus-window" [] {

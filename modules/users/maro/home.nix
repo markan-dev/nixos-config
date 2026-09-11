@@ -29,6 +29,7 @@
       self.homeModules.shell
       self.homeModules.sunsetr
       self.homeModules.swayidle
+      self.homeModules.swayosd
       self.homeModules.theme
       self.homeModules.udiskie
       self.homeModules.user
@@ -43,6 +44,7 @@
         |> lib.concatLists
         |> lib.concatStringsSep " ";
       termExec = termExec' [];
+      osd = lib.getExe' pkgs.swayosd "swayosd-client";
 
       externalMonitor = "Samsung Electric Company LS27AG30x H4PWB00182";
       flakeDir = "${config.home.homeDirectory}/nixos-config";
@@ -52,8 +54,8 @@
       audioMixer = termExec [(lib.getExe pkgs.wiremix) "-v" "output"];
       audioPlayer = lib.getExe pkgs.decibels;
       bluetoothManager = termExec [(lib.getExe pkgs.bluetui)];
-      brightnessDown = "${lib.getExe pkgs'.brightness-utils} change -10";
-      brightnessUp = "${lib.getExe pkgs'.brightness-utils} change 10";
+      brightnessDown = "${osd} --brightness -10";
+      brightnessUp = "${osd} --brightness +10";
       documentViewer = lib.getExe pkgs.papers;
       editor = termExec [terminalEditor];
       fileExplorer = termExec [(lib.getExe pkgs.yazi)];
@@ -64,8 +66,8 @@
       terminal = lib.getExe pkgs.ghostty;
       terminalEditor = lib.getExe pkgs.helix;
       videoPlayer = lib.getExe pkgs.showtime;
-      volumeDown = "${lib.getExe pkgs'.audio-utils} change -5";
-      volumeUp = "${lib.getExe pkgs'.audio-utils} change 5";
+      volumeDown = "${osd} --output-volume -5";
+      volumeUp = "${osd} --output-volume +5";
       webBrowser = lib.getExe config.programs.librewolf.finalPackage;
     in {
       colorScheme = inputs.nix-colors.colorSchemes.onedark;
@@ -93,7 +95,6 @@
         showtime
         simple-scan
         wiremix
-        zrythm
       ];
 
       prefs = {
@@ -110,8 +111,11 @@
         theme = {inherit fontFamily;};
 
         helix = {
-          hostNames = ["legion" "thinkpad"];
-          inherit flakeDir;
+          theme = "onedark";
+          language-servers = {
+            hostNames = ["legion" "thinkpad"];
+            inherit flakeDir;
+          };
         };
 
         shell = {
@@ -262,18 +266,24 @@
 
         niri = {
           inherit wallpaper;
+
+          xkb = {
+            layout = "pl";
+            options = "caps:escape";
+          };
+
           binds = {
             appLauncher = lib.getExe pkgs.fuzzel;
             calculator = termExec [(lib.getExe pkgs'.libqalculate)];
             diskUsageAnalyzer = termExec [(lib.getExe pkgs.dua) "i"];
             dismissNotifications = "${lib.getExe' pkgs.mako "makoctl"} dismiss -a";
-            nextTrack = "${lib.getExe pkgs'.player-utils} next";
-            playPauseTrack = "${lib.getExe pkgs'.player-utils} play-pause";
-            previousTrack = "${lib.getExe pkgs'.player-utils} next --previous";
+            nextTrack = "${osd} --playerctl next";
+            playPauseTrack = "${osd} --playerctl play-pause";
+            previousTrack = "${osd} --playerctl previous";
             processManager = termExec [(lib.getExe pkgs.bottom) "-e"];
-            stopTrack = "${lib.getExe pkgs'.player-utils} stop";
+            stopTrack = "${osd} --playerctl stop";
             systemInfo = termExec' ["--wait-after-command"] [(lib.getExe pkgs.fastfetch)];
-            toggleMute = "${lib.getExe pkgs'.audio-utils} toggle-mute";
+            toggleMute = "${osd} --output-volume mute-toggle";
             inherit
               audioMixer
               bluetoothManager
@@ -366,7 +376,14 @@
             }
           ];
 
-          layer-rules = [];
+          layer-rules = [
+            {
+              matches = [
+                {namespace = "waybar";}
+              ];
+              rules.shadow.on = {};
+            }
+          ];
 
           outputs = {
             ${externalMonitor} = {
