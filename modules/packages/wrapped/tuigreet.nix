@@ -23,12 +23,12 @@
         "--theme" = mkTheme {
           border = "lightblue";
           text = "lightred";
-          prompt = "lightcyan";
-          time = "lightcyan";
-          action = "lightcyan";
+          prompt = "white";
+          time = "yellow";
+          action = "white";
           button = "lightblue";
           container = "black";
-          input = "lightcyan";
+          input = "white";
         };
       };
     };

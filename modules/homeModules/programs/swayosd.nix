@@ -18,28 +18,12 @@
 
     xdg.configFile."swayosd/style.css".text = with config.lib.stylix.colors.withHashtag; ''
       window#osd {
-        background: ${base01};
+        background: ${base00};
         border-radius: 10px;
-        border: 1px solid ${base04};
+        border: 1px solid ${base0D};
 
         #container {
-          margin: 10px;
-        }
-
-        image,
-        label {
-          color: ${base09};
-        }
-
-        trough,
-        segment,
-        progress,
-        segment.active {
-          background: ${base09};
-        }
-
-        image {
-          -gtk-icon-transform: scale(0.5);
+          margin: 5px 8px;
         }
       }
     '';
