@@ -3,19 +3,23 @@
   inputs,
   ...
 }: {
+  flake.nixosConfigurations.thinkpad = inputs.nixpkgs.lib.nixosSystem {
+    modules = [
+      self.diskoConfigurations.thinkpad
+      self.nixosModules.maro-user
+      self.nixosModules.thinkpad-hardware
+      self.nixosModules.thinkpad-host
+    ];
+  };
+
   flake.nixosModules.thinkpad-host = {
     imports = [
-      inputs.disko.nixosModules.disko
-      self.diskoConfigurations.thinkpad
-      self.nixosModules.thinkpadHardware
-      self.nixosModules.maro-user
-
-      self.nixosModules.greeter
       self.nixosModules.home-manager
       self.nixosModules.host
       self.nixosModules.pipewire
       self.nixosModules.printing
       self.nixosModules.stylix
+      self.nixosModules.tuigreet
       self.nixosModules.vial
     ];
 
@@ -34,6 +38,7 @@
       };
 
       services = {
+        gvfs.enable = true;
         udisks2.enable = true;
       };
 

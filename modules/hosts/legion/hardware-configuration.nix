@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.legionHardware = {
+  flake.nixosModules.legion-hardware = {
     config,
     lib,
     modulesPath,

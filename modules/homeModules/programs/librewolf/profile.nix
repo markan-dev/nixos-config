@@ -17,13 +17,6 @@
       programs.librewolf.profiles = {
         ${profileName} = {
           isDefault = true;
-
-          userChrome = ''
-            .browser-toolbar > * #alltabs-button {
-              display: none;
-            }
-          '';
-
           settings = {
             "app.normandy.api_url" = "";
             "app.normandy.enabled" = false;

@@ -16,8 +16,10 @@
             "<" = ">";
           };
 
+          color-modes = true;
           completion-timeout = 5;
           completion-trigger-len = 1;
+          cursorline = true;
           end-of-line-diagnostics = "warning";
           indent-guides.render = true;
           inline-diagnostics.cursor-line = "hint";

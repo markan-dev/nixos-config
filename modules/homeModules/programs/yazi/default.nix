@@ -1,11 +1,25 @@
-{self, ...}: {
+{
   flake.homeModules.yazi = {
     lib,
     pkgs,
     ...
   }: {
     programs.yazi = let
-      pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
+      mkMediaInfo = options:
+        "${lib.getExe pkgs.mediainfo} --Output=General;"
+        + (
+          options
+          |> map (field: "${field}: %${field}%")
+          |> builtins.concatStringsSep "\\n"
+        );
+
+      audioPreviewer = mkMediaInfo [
+        "Title"
+        "Performer"
+        "Album"
+        "Genre"
+        "Track/Position"
+      ];
     in {
       enable = true;
       shellWrapperName = "y";
@@ -45,7 +59,7 @@
           prepend_previewers = [
             {
               mime = "audio/*";
-              run = ''piper -- ${lib.getExe pkgs'.mediainfo} "$1"'';
+              run = ''piper -- ${audioPreviewer} "$1"'';
             }
           ];
         };

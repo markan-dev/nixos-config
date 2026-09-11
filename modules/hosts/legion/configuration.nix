@@ -3,23 +3,27 @@
   inputs,
   ...
 }: {
+  flake.nixosConfigurations.legion = inputs.nixpkgs.lib.nixosSystem {
+    modules = [
+      self.diskoConfigurations.legion
+      self.nixosModules.legion-hardware
+      self.nixosModules.legion-host
+      self.nixosModules.maro-user
+    ];
+  };
+
   flake.nixosModules.legion-host = {pkgs, ...}: {
     imports = [
-      inputs.disko.nixosModules.disko
-      self.diskoConfigurations.legion
-      self.nixosModules.legionHardware
-      self.nixosModules.maro-user
-
       self.nixosModules.docker
-      self.nixosModules.greeter
       self.nixosModules.home-manager
       self.nixosModules.host
       self.nixosModules.lampp
       self.nixosModules.obs-studio
       self.nixosModules.pipewire
-      self.nixosModules.stylix
       self.nixosModules.printing
       self.nixosModules.steam
+      self.nixosModules.stylix
+      self.nixosModules.tuigreet
       self.nixosModules.vial
 
       # self.nixosModules.nvidia
@@ -45,6 +49,7 @@
       };
 
       services = {
+        gvfs.enable = true;
         udisks2.enable = true;
       };
 

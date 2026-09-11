@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.thinkpadHardware = {
+  flake.nixosModules.thinkpad-hardware = {
     config,
     lib,
     modulesPath,
