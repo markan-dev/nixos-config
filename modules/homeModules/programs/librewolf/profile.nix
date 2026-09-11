@@ -12,11 +12,15 @@
       cfg = config.prefs.librewolf.profile;
       profileName = "profile0";
     in {
-      stylix.targets.librewolf.profileNames = [profileName];
+      stylix.targets.librewolf = {
+        profileNames = [profileName];
+        colorTheme.enable = true;
+      };
 
       programs.librewolf.profiles = {
         ${profileName} = {
           isDefault = true;
+          extensions.settings."FirefoxColor@mozilla.com".force = true;
           settings = {
             "app.normandy.api_url" = "";
             "app.normandy.enabled" = false;
