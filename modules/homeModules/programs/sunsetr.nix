@@ -1,5 +1,11 @@
 {
-  flake.homeModules.sunsetr = {pkgs, ...}: {
+  flake.homeModules.sunsetr = {
+    lib,
+    pkgs,
+    ...
+  }: {
+    user-service.sunsetr = lib.getExe pkgs.sunsetr;
+
     home.packages = with pkgs; [
       sunsetr
     ];

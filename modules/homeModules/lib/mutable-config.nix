@@ -4,17 +4,7 @@
     lib,
     ...
   }: {
-    options.mutable-config = lib.mkOption {
-      type = lib.types.attrsOf (
-        lib.types.submodule {
-          options = {
-            config = lib.mkOption {type = lib.types.path;};
-            dir = lib.mkOption {type = lib.types.str;};
-          };
-        }
-      );
-      default = {};
-    };
+    options.mutable-config = lib.mkOption {default = {};};
     config = {
       home.activation =
         config.mutable-config

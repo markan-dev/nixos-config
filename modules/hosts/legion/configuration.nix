@@ -3,11 +3,7 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.legion-host = {
-    lib,
-    pkgs,
-    ...
-  }: {
+  flake.nixosModules.legion-host = {pkgs, ...}: {
     imports = [
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.legion
@@ -64,8 +60,6 @@
             self.homeModules.lib'
           ];
         };
-
-        greeter.defaultSession = lib.getExe' pkgs.niri "niri-session";
 
         host.unfreePackages = [
           "steam"

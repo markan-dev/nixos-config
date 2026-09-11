@@ -19,6 +19,7 @@
       cfg = config.prefs.waybar;
     in {
       stylix.targets.waybar.enable = false;
+      user-service.waybar = lib.getExe pkgs.waybar;
 
       home.packages = with pkgs; [
         playerctl
@@ -26,7 +27,6 @@
 
       programs.waybar = {
         enable = true;
-
         settings.mainBar = {
           margin = "16";
 

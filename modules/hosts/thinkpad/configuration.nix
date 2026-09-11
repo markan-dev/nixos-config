@@ -4,10 +4,6 @@
   ...
 }: {
   flake.nixosModules.thinkpad-host = {
-    lib,
-    pkgs,
-    ...
-  }: {
     imports = [
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.thinkpad
@@ -48,7 +44,6 @@
             self.homeModules.lib'
           ];
         };
-        greeter.defaultSession = lib.getExe' pkgs.niri "niri-session";
         host.unfreePackages = [];
       };
     };

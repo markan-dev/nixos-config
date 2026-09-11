@@ -9,7 +9,6 @@
       layer-rules = lib.mkOption {};
       outputs = lib.mkOption {};
       startup = lib.mkOption {};
-      wallpaper = lib.mkOption {};
       window-rules = lib.mkOption {};
       workspaces = lib.mkOption {};
       xkb = lib.mkOption {};
@@ -76,25 +75,7 @@
           rules.open-fullscreen = true;
         }
       ];
-
-      layerRules = [
-        {
-          matches = [
-            {namespace = "wallpaper";}
-          ];
-          rules.place-within-backdrop = true;
-        }
-      ];
-
-      startup = [
-        "${lib.getExe pkgs.wl-clip-persist} --clipboard regular"
-        "${lib.getExe pkgs.swaybg} -i ${cfg.wallpaper} -m fill"
-      ];
     in {
-      home.packages = with pkgs; [
-        wl-clipboard
-      ];
-
       wayland.windowManager.niri = {
         enable = true;
 
@@ -177,8 +158,8 @@
           _children = lib.concatLists [
             (cfg.outputs |> lib.mapAttrsToList mkOutput)
             (cfg.workspaces |> map mkWorkspace)
-            (layerRules ++ cfg.layer-rules |> map (mkRule "layer"))
-            (startup ++ cfg.startup |> map mkStartup)
+            (cfg.layer-rules |> map (mkRule "layer"))
+            (cfg.startup |> map mkStartup)
             (windowRules ++ cfg.window-rules |> map (mkRule "window"))
           ];
         };

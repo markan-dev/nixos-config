@@ -23,56 +23,40 @@
       self.homeModules.niri
       self.homeModules.shell
       self.homeModules.sunsetr
+      self.homeModules.swaybg
       self.homeModules.swayidle
       self.homeModules.swayosd
       self.homeModules.udiskie
       self.homeModules.user
       self.homeModules.waybar
+      self.homeModules.wl-clipboard
       self.homeModules.yazi
     ];
 
     config = let
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
-      termExec = opts: cmd:
-        [[terminal] opts ["-e"] cmd]
-        |> lib.concatLists
-        |> lib.concatStringsSep " ";
-      osd = lib.getExe' pkgs.swayosd "swayosd-client";
 
       externalMonitor = "Samsung Electric Company LS27AG30x H4PWB00182";
       flakeDir = "${config.home.homeDirectory}/nixos-config";
-      wallpaper = ./wallpaper.png;
 
-      audioMixer = termExec ["--title=audio-mixer"] [
-        (lib.getExe pkgs.wiremix)
-        "-v"
-        "output"
-      ];
-      audioPlayer = lib.getExe pkgs.decibels;
-      bluetoothManager = termExec ["--title=bluetooth-manager"] [
-        (lib.getExe pkgs.bluetui)
-      ];
-      brightnessDown = "${osd} --brightness -10";
-      brightnessUp = "${osd} --brightness +10";
-      documentViewer = lib.getExe pkgs.papers;
-      editor = termExec ["--title=editor"] [
-        terminalEditor
-      ];
-      fileExplorer = termExec ["--title=file-explorer"] [
-        (lib.getExe pkgs.yazi)
-      ];
-      imageEditor = lib.getExe pkgs.gimp;
-      imageViewer = lib.getExe pkgs.loupe;
-      lockScreen = lib.getExe pkgs.hyprlock;
-      networkManager = termExec ["--title=network-manager"] [
-        (lib.getExe pkgs.impala)
-      ];
-      terminal = lib.getExe pkgs.ghostty;
-      terminalEditor = lib.getExe pkgs.helix;
-      videoPlayer = lib.getExe pkgs.showtime;
-      volumeDown = "${osd} --output-volume -5";
-      volumeUp = "${osd} --output-volume +5";
-      webBrowser = lib.getExe config.programs.librewolf.finalPackage;
+      audioMixer = "ghostty -e wiremix -v output";
+      audioPlayer = "decibels";
+      bluetoothManager = "ghostty -e bluetui";
+      brightnessDown = "swayosd-client --brightness -10";
+      brightnessUp = "swayosd-client --brightness +10";
+      documentViewer = "papers";
+      editor = "ghostty -e hx";
+      fileExplorer = "ghostty -e yazi";
+      imageEditor = "gimp";
+      imageViewer = "loupe";
+      lockScreen = "hyprlock";
+      networkManager = "ghostty -e impala";
+      terminal = "ghostty";
+      terminalEditor = "hx";
+      videoPlayer = "showtime";
+      volumeDown = "swayosd-client --output-volume -5";
+      volumeUp = "swayosd-client --output-volume +5";
+      webBrowser = "librewolf";
     in {
       services = {
         gnome-keyring.enable = true;
@@ -93,6 +77,7 @@
         loupe
         nh
         papers
+        pkgs'.libqalculate
         pkgs'.create-zip
         pkgs'.new-dev-shell
         showtime
@@ -115,6 +100,10 @@
           inherit terminalEditor;
         };
 
+        fuzzel = {
+          terminal = "ghostty -e";
+        };
+
         librewolf = {
           profile.devTools = false;
         };
@@ -128,10 +117,7 @@
         };
 
         defaultApps = {
-          gitViewer = termExec ["--title=git-viewer"] [
-            (lib.getExe pkgs.lazygit)
-            "-p"
-          ];
+          gitViewer = "lazygit -p";
           inherit
             audioPlayer
             documentViewer
@@ -146,13 +132,11 @@
 
         yazi = {
           filechooser = {
-            terminal = termExec ["--title='terminal-filechooser'"] [];
+            terminal = "ghostty --title='terminal-filechooser' -e";
           };
           opener = {
-            createZip = termExec ["--title=create-zip"] [
-              (lib.getExe pkgs'.create-zip)
-            ];
-            defaultOpener = lib.getExe pkgs'.xdg-open;
+            createZip = "ghostty -e create-zip";
+            defaultOpener = "xdg-open";
             reveal = lib.getExe pkgs'.reveal;
             inherit
               audioPlayer
@@ -181,14 +165,12 @@
         };
 
         swayidle = {
-          powerOffMonitors = "${lib.getExe pkgs.niri} msg power-off-monitors";
-          powerOnMonitors = "${lib.getExe pkgs.niri} msg power-on-monitors";
+          powerOffMonitors = "niri msg power-off-monitors";
+          powerOnMonitors = "niri msg power-on-monitors";
           inherit lockScreen;
         };
 
         niri = {
-          inherit wallpaper;
-
           xkb = {
             layout = "pl";
             options = "caps:escape";
@@ -196,26 +178,16 @@
 
           binds = {
             appLauncher = lib.getExe pkgs.fuzzel;
-            calculator = termExec ["--title=calculator"] [
-              (lib.getExe pkgs'.libqalculate)
-            ];
-            diskUsageAnalyzer = termExec ["--title=disk-usage-analyzer"] [
-              (lib.getExe pkgs.dua)
-              "i"
-            ];
-            dismissNotifications = "${lib.getExe' pkgs.mako "makoctl"} dismiss -a";
-            nextTrack = "${osd} --playerctl next";
-            playPauseTrack = "${osd} --playerctl play-pause";
-            previousTrack = "${osd} --playerctl previous";
-            systemMonitor = termExec ["--title=system-monitor"] [
-              (lib.getExe pkgs.bottom)
-              "-e"
-            ];
-            stopTrack = "${osd} --playerctl stop";
-            systemInfo =
-              termExec ["--wait-after-command" "--title=system-info"]
-              [(lib.getExe pkgs.fastfetch)];
-            toggleMute = "${osd} --output-volume mute-toggle";
+            calculator = "qalc";
+            diskUsageAnalyzer = "dua i";
+            dismissNotifications = "makoctl dismiss -a";
+            nextTrack = "swayosd-client --playerctl next";
+            playPauseTrack = "swayosd-client --playerctl play-pause";
+            previousTrack = "swayosd-client --playerctl previous";
+            systemMonitor = "bottom -e";
+            stopTrack = "swayosd-client --playerctl stop";
+            systemInfo = "ghostty --wait-after-command fastfetch";
+            toggleMute = "swayosd-client --output-volume mute-toggle";
             inherit
               audioMixer
               bluetoothManager
@@ -232,9 +204,7 @@
           };
 
           startup = [
-            (lib.getExe pkgs'.element-desktop)
-            (lib.getExe pkgs.sunsetr)
-            (lib.getExe pkgs.waybar)
+            "element-desktop"
             terminal
             webBrowser
           ];
@@ -311,9 +281,18 @@
           layer-rules = [
             {
               matches = [
+                {namespace = "wallpaper";}
+              ];
+              rules.place-within-backdrop = true;
+            }
+            {
+              matches = [
                 {namespace = "waybar";}
               ];
-              rules.shadow.on = {};
+              rules = {
+                shadow.on = {};
+                geometry-corner-radius = 10;
+              };
             }
           ];
 
