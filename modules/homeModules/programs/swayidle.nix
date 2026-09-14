@@ -17,8 +17,7 @@
         enable = true;
         events = {
           after-resume = cfg.powerOnMonitors;
-          before-sleep = cfg.powerOffMonitors;
-          lock = cfg.lockScreen;
+          before-sleep = "${cfg.powerOffMonitors}; ${cfg.lockScreen}";
         };
       };
     };
