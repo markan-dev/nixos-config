@@ -17,7 +17,7 @@
             };
             Service = {
               ExecStart = exec;
-              Restart = "always";
+              Restart = "on-failure";
             };
             Install.WantedBy = ["graphical-session.target"];
           }
