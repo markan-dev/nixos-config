@@ -17,6 +17,13 @@
           size = 24;
         };
 
+        icons = {
+          enable = true;
+          dark = "Adwaita";
+          light = "Adwaita";
+          package = pkgs.adwaita-icon-theme;
+        };
+
         fonts = {
           sizes = {
             applications = 11;
