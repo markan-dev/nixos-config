@@ -77,8 +77,8 @@
         loupe
         nh
         papers
-        pkgs'.libqalculate
         pkgs'.create-zip
+        pkgs'.libqalculate
         pkgs'.new-dev-shell
         showtime
         simple-scan
@@ -288,6 +288,7 @@
             {
               matches = [
                 {namespace = "waybar";}
+                {namespace = "launcher";}
               ];
               rules = {
                 shadow.on = {};
