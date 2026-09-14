@@ -1,32 +1,40 @@
-{self, ...}: {
+{
   flake.nixosModules.tuigreet = {
     lib,
     pkgs,
     ...
-  }: let
-    mkTheme = theme: theme |> lib.mapAttrsToList (component: color: "${component}=${color}") |> builtins.concatStringsSep ";";
-  in {
+  }: {
+    environment.etc."tuigreet/config.toml".source =
+      pkgs.writers.writeTOML "config.toml"
+      {
+        display = {
+          show_time = true;
+          issue = false;
+        };
+
+        remember = {
+          user_session = true;
+          username = true;
+        };
+
+        theme = {
+          action = "white";
+          border = "lightblue";
+          button = "lightblue";
+          container = "black";
+          input = "white";
+          prompt = "white";
+          text = "lightblue";
+          time = "yellow";
+        };
+      };
+
     services.greetd = {
       enable = true;
       useTextGreeter = true;
       settings = {
         default_session = {
-          command = lib.concatStringsSep " " [
-            (lib.getExe pkgs.tuigreet)
-            "--time"
-            "--remember"
-            "--asterisks"
-            "--theme"
-            (mkTheme {
-              border = "lightblue";
-              prompt = "white";
-              time = "yellow";
-              action = "white";
-              button = "lightblue";
-              container = "black";
-              input = "white";
-            })
-          ];
+          command = lib.getExe pkgs.tuigreet;
           user = "greeter";
         };
       };
