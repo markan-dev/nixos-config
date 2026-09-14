@@ -12,6 +12,10 @@
           issue = false;
         };
 
+        background = {
+          kind = "matrix";
+        };
+
         remember = {
           user_session = true;
           username = true;
