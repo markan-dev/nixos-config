@@ -6,12 +6,15 @@
   }: {
     programs.yazi = let
       mkMediaInfo = options:
-        "${lib.getExe pkgs.mediainfo} --Output=General;"
-        + (
-          options
-          |> map (field: "${field}: %${field}%")
-          |> builtins.concatStringsSep "\\n"
-        );
+        lib.concatStrings [
+          ''${lib.getExe pkgs.mediainfo} --Output="General;''
+          (
+            options
+            |> map (field: "${field}: %${field}%")
+            |> builtins.concatStringsSep "\\n"
+          )
+          ''"''
+        ];
 
       audioPreviewer = mkMediaInfo [
         "Title"
