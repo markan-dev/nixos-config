@@ -20,7 +20,10 @@
       programs.librewolf.profiles = {
         ${profileName} = {
           isDefault = true;
-          extensions.settings."FirefoxColor@mozilla.com".force = true;
+          extensions = {
+            packages = lib.mkForce [];
+            settings."FirefoxColor@mozilla.com".force = true;
+          };
           settings = {
             "app.normandy.api_url" = "";
             "app.normandy.enabled" = false;

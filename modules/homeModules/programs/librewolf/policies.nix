@@ -23,19 +23,37 @@
       mkExtensions = extensions:
         extensions
         |> builtins.mapAttrs (
-          _: urlId: {
-            install_url = "https://addons.mozilla.org/en-US/firefox/downloads/latest/${urlId}/latest.xpi";
-            installation_mode = "force_installed";
-            private_browsing = true;
-            default_area = "navbar";
-          }
+          _: {
+            url,
+            pin ? false,
+          }:
+            {
+              install_url = "https://addons.mozilla.org/en-US/firefox/downloads/latest/${url}/latest.xpi";
+              installation_mode = "force_installed";
+              private_browsing = true;
+            }
+            // lib.optionalAttrs pin {
+              default_area = "navbar";
+            }
         );
     in {
       programs.librewolf.policies = {
         ExtensionSettings = mkExtensions {
-          "CanvasBlocker@kkapsner.de" = "canvasblocker";
-          "keepassxc-browser@keepassxc.org" = "keepassxc-browser";
-          "uBlock0@raymondhill.net" = "ublock-origin";
+          "CanvasBlocker@kkapsner.de" = {
+            url = "canvasblocker";
+            pin = true;
+          };
+          "FirefoxColor@mozilla.com" = {
+            url = "firefox-color";
+          };
+          "keepassxc-browser@keepassxc.org" = {
+            url = "keepassxc-browser";
+            pin = true;
+          };
+          "uBlock0@raymondhill.net" = {
+            url = "ublock-origin";
+            pin = true;
+          };
         };
 
         SearchEngines = {
