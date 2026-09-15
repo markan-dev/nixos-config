@@ -24,12 +24,16 @@
     ];
 
     config = {
-      networking.wireless.iwd.enable = true;
-      hardware.bluetooth.enable = true;
-      security.polkit.enable = true;
-
       time.timeZone = "Europe/Warsaw";
       networking.hostName = "thinkpad";
+
+      networking.wireless.iwd.enable = true;
+      security.polkit.enable = true;
+
+      hardware = {
+        bluetooth.enable = true;
+        enableRedistributableFirmware = true;
+      };
 
       programs = {
         localsend.enable = true;
