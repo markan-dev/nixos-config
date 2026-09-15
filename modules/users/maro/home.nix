@@ -39,18 +39,18 @@
       externalMonitor = "Samsung Electric Company LS27AG30x H4PWB00182";
       flakeDir = "${config.home.homeDirectory}/nixos-config";
 
-      audioMixer = "ghostty -e wiremix -v output";
+      audioMixer = "${terminal} -e wiremix -v output";
       audioPlayer = "decibels";
-      bluetoothManager = "ghostty -e bluetui";
+      bluetoothManager = "${terminal} -e bluetui";
       brightnessDown = "swayosd-client --brightness -10";
       brightnessUp = "swayosd-client --brightness +10";
       documentViewer = "papers";
-      editor = "ghostty -e hx";
-      fileExplorer = "ghostty -e yazi";
+      editor = "${terminal} -e hx";
+      fileExplorer = "${terminal} -e yazi";
       imageEditor = "gimp";
       imageViewer = "loupe";
       lockScreen = "hyprlock";
-      networkManager = "ghostty -e impala";
+      networkManager = "${terminal} -e impala";
       terminal = "ghostty";
       terminalEditor = "hx";
       videoPlayer = "showtime";
@@ -101,7 +101,7 @@
         };
 
         fuzzel = {
-          terminal = "ghostty -e";
+          terminal = "${terminal} -e";
         };
 
         librewolf = {
@@ -117,7 +117,7 @@
         };
 
         defaultApps = {
-          gitViewer = "lazygit -p";
+          gitViewer = "${terminal} -e lazygit -p";
           inherit
             audioPlayer
             documentViewer
@@ -132,10 +132,10 @@
 
         yazi = {
           filechooser = {
-            terminal = "ghostty --title='terminal-filechooser' -e";
+            terminal = "${terminal} --title='terminal-filechooser' -e";
           };
           opener = {
-            createZip = "ghostty -e create-zip";
+            createZip = "${terminal} -e create-zip";
             defaultOpener = "xdg-open";
             reveal = lib.getExe pkgs'.reveal;
             inherit
@@ -186,7 +186,7 @@
             previousTrack = "swayosd-client --playerctl previous";
             systemMonitor = "bottom -e";
             stopTrack = "swayosd-client --playerctl stop";
-            systemInfo = "ghostty --wait-after-command fastfetch";
+            systemInfo = "${terminal} --wait-after-command fastfetch";
             toggleMute = "swayosd-client --output-volume mute-toggle";
             inherit
               audioMixer
@@ -243,7 +243,7 @@
             {
               matches = [
                 {
-                  app-id = "ghostty";
+                  app-id = "${terminal}";
                   at-startup = true;
                 }
               ];
