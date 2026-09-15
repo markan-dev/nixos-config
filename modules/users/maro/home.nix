@@ -184,9 +184,9 @@
             nextTrack = "swayosd-client --playerctl next";
             playPauseTrack = "swayosd-client --playerctl play-pause";
             previousTrack = "swayosd-client --playerctl previous";
-            systemMonitor = "bottom -e";
+            systemMonitor = "${terminal} -e bottom -e";
             stopTrack = "swayosd-client --playerctl stop";
-            systemInfo = "${terminal} --wait-after-command fastfetch";
+            systemInfo = "${terminal} --wait-after-command -e fastfetch";
             toggleMute = "swayosd-client --output-volume mute-toggle";
             inherit
               audioMixer
