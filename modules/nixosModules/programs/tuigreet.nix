@@ -12,6 +12,11 @@
           issue = false;
         };
 
+        secret = {
+          mode = "characters";
+          characters = "*";
+        };
+
         remember = {
           user_session = true;
           username = true;
