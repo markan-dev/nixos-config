@@ -282,8 +282,9 @@
             }
             {
               matches = [
-                {namespace = "waybar";}
                 {namespace = "launcher";}
+                {namespace = "swayosd";}
+                {namespace = "waybar";}
               ];
               rules = {
                 shadow.on = {};
