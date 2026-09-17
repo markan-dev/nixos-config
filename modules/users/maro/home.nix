@@ -24,7 +24,6 @@
       self.homeModules.shell
       self.homeModules.sunsetr
       self.homeModules.swaybg
-      self.homeModules.swayidle
       self.homeModules.swayosd
       self.homeModules.udiskie
       self.homeModules.user
@@ -49,7 +48,7 @@
       fileExplorer = "${terminal} -e yazi";
       imageEditor = "gimp";
       imageViewer = "loupe";
-      lockScreen = "hyprlock";
+      lockSession = "hyprlock";
       networkManager = "${terminal} -e impala";
       terminal = "ghostty";
       terminalEditor = "hx";
@@ -164,17 +163,13 @@
             ;
         };
 
-        swayidle = {
-          powerOffMonitors = "niri msg power-off-monitors";
-          powerOnMonitors = "niri msg power-on-monitors";
-          inherit lockScreen;
-        };
-
         niri = {
           xkb = {
             layout = "pl";
             options = "caps:escape";
           };
+
+          inherit lockSession;
 
           binds = {
             appLauncher = lib.getExe pkgs.fuzzel;
@@ -194,7 +189,7 @@
               brightnessDown
               brightnessUp
               fileExplorer
-              lockScreen
+              lockSession
               networkManager
               terminal
               volumeDown

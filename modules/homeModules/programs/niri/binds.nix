@@ -15,7 +15,7 @@
       diskUsageAnalyzer = lib.mkOption {};
       dismissNotifications = lib.mkOption {};
       fileExplorer = lib.mkOption {};
-      lockScreen = lib.mkOption {};
+      lockSession = lib.mkOption {};
       networkManager = lib.mkOption {};
       nextTrack = lib.mkOption {};
       playPauseTrack = lib.mkOption {};
@@ -94,7 +94,7 @@
             (mkBindsWithMod "Mod+Ctrl" {
               "E".quit = {_props.skip-confirmation = true;};
               "H".spawn = ["systemctl" "sleep"];
-              "L".spawn-sh = cfg.lockScreen;
+              "L".spawn-sh = cfg.lockSession;
               "R".spawn = ["systemctl" "reboot"];
               "S".spawn = ["systemctl" "poweroff"];
             })

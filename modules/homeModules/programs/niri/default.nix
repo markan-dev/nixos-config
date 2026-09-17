@@ -2,11 +2,11 @@
   flake.homeModules.niri = {
     config,
     lib,
-    pkgs,
     ...
   }: {
     options.prefs.niri = {
       layer-rules = lib.mkOption {};
+      lockSession = lib.mkOption {};
       outputs = lib.mkOption {};
       startup = lib.mkOption {};
       window-rules = lib.mkOption {};
@@ -153,6 +153,10 @@
               repeat-rate = 25;
               xkb = cfg.xkb;
             };
+          };
+
+          switch-events = {
+            lid-close.spawn = cfg.lockSession;
           };
 
           _children = lib.concatLists [
