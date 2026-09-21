@@ -41,17 +41,6 @@
       hardware = {
         bluetooth.enable = true;
         enableRedistributableFirmware = true;
-        firmware = [
-          (pkgs.linux-firmware.overrideAttrs (_: {
-            version = "20260810";
-            src = pkgs.fetchFromGitLab {
-              owner = "kernel-firmware";
-              repo = "linux-firmware";
-              tag = "20260810";
-              hash = "sha256-P/fPpqaatp8Z2GV+I/OChiWGn6AhV+8w1RMFuX/LqHc=";
-            };
-          }))
-        ];
       };
 
       programs = {
