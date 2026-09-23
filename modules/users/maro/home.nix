@@ -282,8 +282,6 @@
             }
             {
               matches = [
-                {namespace = "launcher";}
-                {namespace = "swayosd";}
                 {namespace = "waybar";}
               ];
               rules = {
