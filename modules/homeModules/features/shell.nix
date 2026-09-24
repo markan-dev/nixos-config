@@ -42,6 +42,7 @@
 
         carapace.enable = true;
         fzf.enable = true;
+        nh.enable = true;
         zoxide.enable = true;
       };
     };

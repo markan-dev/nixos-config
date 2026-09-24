@@ -74,7 +74,6 @@
         impala
         libreoffice-stable
         loupe
-        nh
         papers
         pkgs'.create-zip
         pkgs'.libqalculate
