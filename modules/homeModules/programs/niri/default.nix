@@ -144,6 +144,7 @@
 
             touchpad = {
               tap = {};
+              natural-scroll = {};
               accel-speed = 0.4;
             };
 
