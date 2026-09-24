@@ -17,7 +17,6 @@
       self.nixosModules.docker
       self.nixosModules.home-manager
       self.nixosModules.host
-      self.nixosModules.lampp
       self.nixosModules.obs-studio
       self.nixosModules.pipewire
       self.nixosModules.printing
