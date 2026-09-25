@@ -8,6 +8,9 @@
         resize-overlay = "never";
         window-padding-x = 10;
         window-padding-y = 10;
+        keybind = [
+          "ctrl+shift++=increase_font_size:1"
+        ];
       };
     };
   };
