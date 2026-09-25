@@ -22,7 +22,7 @@
           | ${dmenu} --placeholder "Choose template"
         )
 
-        if $template | is-empty {
+        if ($template | is-empty) {
           print "Canceled"
           exit
         }
