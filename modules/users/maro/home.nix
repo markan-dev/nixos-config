@@ -80,6 +80,7 @@
         pkgs'.new-dev-shell
         showtime
         simple-scan
+        webcord
         wiremix
       ];
 
