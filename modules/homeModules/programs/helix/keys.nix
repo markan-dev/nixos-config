@@ -38,6 +38,9 @@
         ];
       };
       C-r = [
+        '':reload-all''
+      ];
+      C-h = [
         '':write-all''
         '':insert-output ${lib.getExe pkgs'.helix-far} "%{selection}" >/dev/tty''
         '':redraw''
