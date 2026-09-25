@@ -70,9 +70,9 @@
         };
 
         host.unfreePackages = [
+          "spotify"
           "steam"
           "steam-unwrapped"
-          "spotify"
 
           # "nvidia-x11"
         ];
