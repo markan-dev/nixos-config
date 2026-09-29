@@ -173,7 +173,7 @@
 
           binds = {
             appLauncher = lib.getExe pkgs.fuzzel;
-            calculator = "qalc";
+            calculator = "${terminal} -e qalc";
             diskUsageAnalyzer = "${terminal} -e dua i";
             dismissNotifications = "makoctl dismiss -a";
             nextTrack = "swayosd-client --playerctl next";
