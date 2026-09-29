@@ -18,6 +18,7 @@
       self.homeModules.hyprlock
       self.homeModules.keepassxc
       self.homeModules.lazygit
+      self.homeModules.libreoffice
       self.homeModules.librewolf
       self.homeModules.mako
       self.homeModules.niri
@@ -72,7 +73,6 @@
         ffmpeg
         gnome-disk-utility
         impala
-        libreoffice-stable
         loupe
         papers
         pkgs'.create-zip
