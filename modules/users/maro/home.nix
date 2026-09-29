@@ -223,9 +223,10 @@
             {
               matches = [
                 {app-id = "Spotify";}
+                {app-id = "element";}
                 {app-id = "gimp";}
                 {app-id = "librewolf";}
-                {title = "Element";}
+                {app-id = "webcord";}
               ];
               rules.open-maximized = true;
             }
@@ -262,7 +263,7 @@
             {
               matches = [
                 {
-                  title = "Element";
+                  app-id = "element";
                   at-startup = true;
                 }
               ];
