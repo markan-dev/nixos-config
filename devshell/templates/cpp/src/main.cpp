@@ -1,8 +1,8 @@
-#include <iostream>
+#include <print>
 
-using std::cout;
+using std::print;
 
 int main() {
-  cout << "Hello world!\n";
+  print("Hello world!");
   return 0;
 }

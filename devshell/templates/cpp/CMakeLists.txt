@@ -1,8 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 
-set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_COMPILER clang++)
-set(CMAKE_C_COMPILER clang)
+set(CMAKE_CXX_STANDARD 26)
 set(PROJECT_NAME project)
 
 project(${PROJECT_NAME})
