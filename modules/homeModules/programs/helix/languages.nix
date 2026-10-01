@@ -119,6 +119,12 @@
           "hx-lsp"
         ];
       };
+      c = {
+        language-servers = [
+          "clangd"
+          "hx-lsp"
+        ];
+      };
       cmake = {
         formatter = {
           command = lib.getExe pkgs.gersemi;
