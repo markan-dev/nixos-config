@@ -172,7 +172,7 @@
           inherit lockSession;
 
           binds = {
-            appLauncher = lib.getExe pkgs.fuzzel;
+            appLauncher = "fuzzel";
             calculator = "${terminal} -e qalc";
             diskUsageAnalyzer = "${terminal} -e dua i";
             dismissNotifications = "makoctl dismiss -a";
