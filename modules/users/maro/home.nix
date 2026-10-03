@@ -6,7 +6,7 @@
     ...
   }: {
     imports = [
-      self.homeModules.default-apps
+      self.homeModules.desktop-apps
       self.homeModules.direnv
       self.homeModules.element-desktop
       self.homeModules.fastfetch
@@ -47,7 +47,6 @@
       documentViewer = "papers";
       editor = "${terminal} -e hx";
       fileExplorer = "${terminal} -e yazi";
-      imageEditor = "gimp";
       imageViewer = "loupe";
       lockSession = "hyprlock";
       networkManager = "${terminal} -e impala";
@@ -115,17 +114,29 @@
             ;
         };
 
-        defaultApps = {
-          inherit
-            audioPlayer
-            documentViewer
-            editor
-            fileExplorer
-            imageEditor
-            imageViewer
-            videoPlayer
-            webBrowser
-            ;
+        desktopApps = {
+          default = {
+            inherit
+              audioPlayer
+              documentViewer
+              editor
+              fileExplorer
+              imageViewer
+              videoPlayer
+              webBrowser
+              ;
+          };
+          hidden = [
+            "cups"
+            "kvantum"
+            "kvantummanager"
+            "nixos"
+            "nixos-manual"
+            "qt5"
+            "qt5ct"
+            "qt6"
+            "qt6ct"
+          ];
         };
 
         yazi = {
@@ -141,7 +152,6 @@
               audioPlayer
               documentViewer
               editor
-              imageEditor
               imageViewer
               terminal
               terminalEditor

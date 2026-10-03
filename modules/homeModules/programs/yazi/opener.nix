@@ -11,7 +11,6 @@
       documentViewer = lib.mkOption {};
       editor = lib.mkOption {};
       gitViewer = lib.mkOption {};
-      imageEditor = lib.mkOption {};
       imageViewer = lib.mkOption {};
       reveal = lib.mkOption {};
       terminal = lib.mkOption {};
@@ -74,10 +73,6 @@
         view_image = {
           run = cfg.imageViewer;
           desc = "View";
-        };
-        edit_image = {
-          run = cfg.imageEditor;
-          desc = "Edit";
         };
         view_document = {
           run = cfg.documentViewer;

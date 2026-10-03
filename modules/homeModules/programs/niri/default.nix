@@ -77,13 +77,9 @@
         }
       ];
     in {
-      xdg = {
-        portal = {
-          extraPortals = [
-            pkgs.xdg-desktop-portal-wlr
-          ];
-        };
-      };
+      xdg.portal.extraPortals = [
+        pkgs.xdg-desktop-portal-wlr
+      ];
 
       wayland.windowManager.niri = {
         enable = true;
