@@ -5,7 +5,7 @@
     ...
   }: {
     options.prefs.fuzzel = {
-      terminal = lib.mkOption {};
+      openInTerminal = lib.mkOption {};
     };
 
     config = let
@@ -21,7 +21,7 @@
             line-height = 34;
             lines = 6;
             placeholder = "Run";
-            terminal = cfg.terminal;
+            terminal = cfg.openInTerminal;
             width = 42;
           };
 

@@ -6,7 +6,7 @@
     ...
   }: {
     options.prefs.yazi.filechooser = {
-      terminal = lib.mkOption {};
+      openInTerminal = lib.mkOption {};
     };
 
     config = let
@@ -28,7 +28,7 @@
           filechooser = {
             cmd = "yazi-wrapper.sh";
             default_dir = config.home.homeDirectory;
-            env = "TERMCMD=${cfg.terminal}";
+            env = "TERMCMD=${cfg.openInTerminal}";
             open_mode = "suggested";
             save_mode = "last";
           };

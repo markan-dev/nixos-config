@@ -5,11 +5,12 @@
     ...
   }: {
     options.prefs.yazi.opener = {
-      defaultOpener = lib.mkOption {};
       audioPlayer = lib.mkOption {};
       createZip = lib.mkOption {};
+      defaultOpener = lib.mkOption {};
       documentViewer = lib.mkOption {};
       editor = lib.mkOption {};
+      gitViewer = lib.mkOption {};
       imageEditor = lib.mkOption {};
       imageViewer = lib.mkOption {};
       reveal = lib.mkOption {};
@@ -45,6 +46,10 @@
           run = cfg.terminalEditor;
           block = true;
           orphan = false;
+        };
+        git = {
+          run = cfg.gitViewer;
+          desc = "Git";
         };
         create_zip = {
           run = cfg.createZip;

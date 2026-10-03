@@ -10,7 +10,6 @@
       documentViewer = lib.mkOption {};
       editor = lib.mkOption {};
       fileExplorer = lib.mkOption {};
-      gitViewer = lib.mkOption {};
       imageViewer = lib.mkOption {};
       imageEditor = lib.mkOption {};
       videoPlayer = lib.mkOption {};
@@ -58,7 +57,6 @@
             "Document Viewer" = cfg.documentViewer;
             "Editor" = cfg.editor;
             "File Explorer" = cfg.fileExplorer;
-            "Git Viewer" = cfg.gitViewer;
             "Image Viewer" = cfg.imageViewer;
             "Image Editor" = cfg.imageEditor;
             "Video Player" = cfg.videoPlayer;
@@ -103,7 +101,6 @@
             ];
             "inode/directory" = [
               "File Explorer"
-              "Git Viewer"
             ];
             "text/*" = [
               "Editor"

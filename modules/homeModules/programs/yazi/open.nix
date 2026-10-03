@@ -35,7 +35,7 @@
       }
       {
         url = "*/";
-        use = ["reveal" "create_zip"];
+        use = ["reveal" "git" "create_zip"];
       }
       {
         mime = "text/*";

@@ -100,7 +100,7 @@
         };
 
         fuzzel = {
-          terminal = "${terminal} -e";
+          openInTerminal = "${terminal} -e";
         };
 
         librewolf = {
@@ -116,7 +116,6 @@
         };
 
         defaultApps = {
-          gitViewer = "${terminal} -e lazygit -p";
           inherit
             audioPlayer
             documentViewer
@@ -131,11 +130,12 @@
 
         yazi = {
           filechooser = {
-            terminal = "${terminal} --title='terminal-filechooser' -e";
+            openInTerminal = "${terminal} --title='terminal-filechooser' -e";
           };
           opener = {
-            createZip = "${terminal} -e create-zip";
             defaultOpener = "xdg-open";
+            createZip = "${terminal} -e create-zip";
+            gitViewer = "${terminal} -e lazygit -p";
             reveal = lib.getExe pkgs'.reveal;
             inherit
               audioPlayer
@@ -229,6 +229,15 @@
                 {app-id = "webcord";}
               ];
               rules.open-maximized = true;
+            }
+            {
+              matches = [
+                {app-id = "libreoffice";}
+              ];
+              rules = {
+                open-maximized = true;
+                open-maximized-to-edges = false;
+              };
             }
             {
               matches = [
