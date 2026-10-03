@@ -2,7 +2,6 @@
   flake.homeModules.niri = {
     config,
     lib,
-    pkgs,
     ...
   }: {
     options.prefs.niri = {
@@ -77,10 +76,6 @@
         }
       ];
     in {
-      xdg.portal.extraPortals = [
-        pkgs.xdg-desktop-portal-wlr
-      ];
-
       wayland.windowManager.niri = {
         enable = true;
 
