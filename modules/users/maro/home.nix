@@ -86,7 +86,7 @@
       prefs = {
         user = {
           username = "maro";
-          dirs = ["Work" "Shortcuts" ".secrets"];
+          dirs = ["Work" "Shortcuts"];
         };
 
         helix.language-servers = {
