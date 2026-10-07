@@ -106,7 +106,7 @@
               pdfDirectory = "build";
               forwardSearchAfter = true;
               onSave = true;
-              executable = lib.getExe' pkgs.miktex "xelatex";
+              executable = "xelatex";
               args = ["--output-directory=build" "%f"];
             };
           };
