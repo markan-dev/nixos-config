@@ -13,6 +13,9 @@
       ] {
         let args = if $index { [--index] } else { [] }
         ${fuzzel} --dmenu --placeholder $placeholder ...$args
+        | complete
+        | $in.stdout
+        | str trim
       }
     '';
   };

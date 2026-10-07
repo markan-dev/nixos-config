@@ -10,7 +10,7 @@
       def main [search_text?: string] {
         printf "\x1b[?2004l" o> /dev/tty
 
-        let args = if $search_text != null {
+        let args = if ($search_text | is-not-empty) {
           [--search-text $search_text]
         } else {
           []
