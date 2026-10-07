@@ -57,6 +57,7 @@
       };
 
       environment.systemPackages = with pkgs; [
+        kicad-small
         pkgs'.bottles
         spotify
       ];
