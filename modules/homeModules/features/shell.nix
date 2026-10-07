@@ -19,6 +19,7 @@
           environmentVariables = {
             EDITOR = cfg.terminalEditor;
             NH_OS_FLAKE = cfg.flakeDir;
+            NH_SHOW_ACTIVATION_LOGS = 1;
             TERMINAL = cfg.terminal;
             VISUAL = cfg.terminalEditor;
           };
