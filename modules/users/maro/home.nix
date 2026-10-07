@@ -77,6 +77,7 @@
         pkgs'.create-zip
         pkgs'.libqalculate
         pkgs'.new-dev-shell
+        pkgs'.niri-utils
         showtime
         simple-scan
         webcord
