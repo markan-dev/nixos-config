@@ -30,10 +30,7 @@
       networking.wireless.iwd.enable = true;
       security.polkit.enable = true;
 
-      hardware = {
-        bluetooth.enable = true;
-        enableRedistributableFirmware = true;
-      };
+      hardware.bluetooth.enable = true;
 
       programs = {
         localsend.enable = true;
