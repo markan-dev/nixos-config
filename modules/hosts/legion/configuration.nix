@@ -54,8 +54,13 @@
       };
 
       environment.systemPackages = with pkgs; [
+        brasero
+        eartag
+        ffmpeg
+        gnome-disk-utility
         kicad-small
         pkgs'.bottles
+        simple-scan
         spotify
       ];
 

@@ -68,9 +68,6 @@
         bottom
         decibels
         dua
-        eartag
-        ffmpeg
-        gnome-disk-utility
         impala
         loupe
         papers
@@ -79,7 +76,6 @@
         pkgs'.new-dev-shell
         pkgs'.niri-utils
         showtime
-        simple-scan
         webcord
         wiremix
       ];
