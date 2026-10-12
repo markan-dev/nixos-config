@@ -230,6 +230,7 @@
             {
               matches = [
                 {app-id = "Spotify";}
+                {app-id = "com.obsproject.Studio";}
                 {app-id = "element";}
                 {app-id = "gimp";}
                 {app-id = "librewolf";}
