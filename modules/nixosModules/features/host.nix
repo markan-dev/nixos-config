@@ -11,11 +11,6 @@
     config = let
       cfg = config.prefs.host;
     in {
-      boot.loader = {
-        systemd-boot.enable = true;
-        efi.canTouchEfiVariables = true;
-      };
-
       nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) cfg.unfreePackages;
 
       nix.settings = {

@@ -16,6 +16,7 @@
       self.homeModules.git
       self.homeModules.helix
       self.homeModules.hyprlock
+      self.homeModules.impala
       self.homeModules.keepassxc
       self.homeModules.lazygit
       self.homeModules.libreoffice
@@ -68,7 +69,6 @@
         bottom
         decibels
         dua
-        impala
         loupe
         papers
         pkgs'.create-zip

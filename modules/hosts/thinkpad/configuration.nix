@@ -14,32 +14,34 @@
 
   flake.nixosModules.thinkpad-host = {
     imports = [
+      self.nixosModules.boot-loader
       self.nixosModules.home-manager
       self.nixosModules.host
+      self.nixosModules.locale
+      self.nixosModules.niri
       self.nixosModules.pipewire
-      self.nixosModules.printing
       self.nixosModules.stylix
       self.nixosModules.tuigreet
       self.nixosModules.vial
     ];
 
     config = {
-      time.timeZone = "Europe/Warsaw";
       networking.hostName = "thinkpad";
+      prefs.locale = "en_US.UTF-8";
+      time.timeZone = "Europe/Warsaw";
 
       networking.wireless.iwd.enable = true;
       security.polkit.enable = true;
-
       hardware.bluetooth.enable = true;
 
       programs = {
         localsend.enable = true;
-        niri.enable = true;
         nix-ld.enable = true;
       };
 
       services = {
         gvfs.enable = true;
+        ipp-usb.enable = true;
         udisks2.enable = true;
       };
 
@@ -50,6 +52,7 @@
             self.homeModules.lib'
           ];
         };
+
         host.unfreePackages = [];
       };
     };

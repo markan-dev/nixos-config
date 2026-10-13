@@ -14,12 +14,17 @@
 
   flake.nixosModules.legion-host = {pkgs, ...}: {
     imports = [
+      self.nixosModules.avahi
+      self.nixosModules.boot-loader
       self.nixosModules.docker
       self.nixosModules.home-manager
       self.nixosModules.host
+      self.nixosModules.locale
+      self.nixosModules.niri
       self.nixosModules.obs-studio
       self.nixosModules.pipewire
       self.nixosModules.printing
+      self.nixosModules.scanning
       self.nixosModules.steam
       self.nixosModules.stylix
       self.nixosModules.tuigreet
@@ -31,25 +36,22 @@
     config = let
       pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
     in {
-      time.timeZone = "Europe/Warsaw";
       networking.hostName = "legion";
+      prefs.locale = "en_US.UTF-8";
+      time.timeZone = "Europe/Warsaw";
 
       networking.wireless.iwd.enable = true;
       security.polkit.enable = true;
-
       hardware.bluetooth.enable = true;
 
       programs = {
         localsend.enable = true;
-        niri = {
-          enable = true;
-          useNautilus = false;
-        };
         nix-ld.enable = true;
       };
 
       services = {
         gvfs.enable = true;
+        ipp-usb.enable = true;
         udisks2.enable = true;
       };
 
