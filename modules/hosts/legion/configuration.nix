@@ -33,9 +33,7 @@
       # self.nixosModules.nvidia
     ];
 
-    config = let
-      pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
-    in {
+    config = {
       networking.hostName = "legion";
       prefs.locale = "en_US.UTF-8";
       time.timeZone = "Europe/Warsaw";
@@ -56,12 +54,12 @@
       };
 
       environment.systemPackages = with pkgs; [
+        bottles
         brasero
         eartag
         ffmpeg
         gnome-disk-utility
         kicad-small
-        pkgs'.bottles
         simple-scan
         spotify
       ];
@@ -75,6 +73,7 @@
         };
 
         host.unfreePackages = [
+          "lsfg-vk"
           "spotify"
           "steam"
           "steam-unwrapped"

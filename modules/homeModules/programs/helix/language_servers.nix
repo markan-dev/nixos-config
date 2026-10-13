@@ -29,22 +29,12 @@
           command = lib.getExe' pkgs.clang-tools "clangd";
           args = ["-background-index" "-compile-commands-dir=build"];
         };
-        docker-compose-language-service = {
-          command = lib.getExe pkgs.docker-compose-language-service;
-        };
-        dockerfile-language-server = {
-          command = lib.getExe pkgs.dockerfile-language-server;
-          args = ["--stdio"];
-        };
         emmet-language-server = {
           command = lib.getExe pkgs.emmet-language-server;
           args = ["--stdio"];
         };
         hx-lsp = {
           command = lib.getExe pkgs.hx-lsp;
-        };
-        phpantom-lsp = {
-          command = lib.getExe pkgs.phpantom-lsp;
         };
         marksman = {
           command = lib.getExe pkgs.marksman;
@@ -83,9 +73,6 @@
           command = lib.getExe pkgs.rust-analyzer;
           config = {check.command = "clippy";};
         };
-        superhtml = {
-          command = lib.getExe pkgs.superhtml;
-        };
         tombi = {
           command = lib.getExe pkgs.tombi;
         };
@@ -106,7 +93,7 @@
               pdfDirectory = "build";
               forwardSearchAfter = true;
               onSave = true;
-              executable = "xelatex";
+              # executable = "xelatex";
               args = ["--output-directory=build" "%f"];
             };
           };
@@ -118,16 +105,6 @@
             experimental.rename = true;
             experimental.autoImport = true;
           };
-        };
-        lua-language-server = {
-          command = lib.getExe pkgs.lua-language-server;
-        };
-        typescript-language-server = {
-          command = lib.getExe pkgs.typescript-language-server;
-        };
-        vscode-css-languageserver = {
-          command = lib.getExe pkgs.vscode-css-languageserver;
-          args = ["--stdio"];
         };
         vscode-json-languageserver = {
           command = lib.getExe pkgs.vscode-json-languageserver;
