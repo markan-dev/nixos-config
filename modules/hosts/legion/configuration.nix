@@ -54,7 +54,7 @@
       };
 
       environment.systemPackages = with pkgs; [
-        bottles
+        (bottles.override {removeWarningPopup = true;})
         brasero
         eartag
         ffmpeg

@@ -23,6 +23,7 @@
       self.homeModules.librewolf
       self.homeModules.mako
       self.homeModules.niri
+      self.homeModules.qalculate
       self.homeModules.shell
       self.homeModules.sunsetr
       self.homeModules.swaybg
@@ -72,7 +73,6 @@
         loupe
         papers
         pkgs'.create-zip
-        pkgs'.libqalculate
         pkgs'.new-dev-shell
         pkgs'.niri-utils
         showtime
