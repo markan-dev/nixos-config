@@ -93,8 +93,12 @@
               pdfDirectory = "build";
               forwardSearchAfter = true;
               onSave = true;
-              # executable = "xelatex";
-              args = ["--output-directory=build" "%f"];
+              executable = lib.getExe pkgs.texlivePackages.latexmk;
+              args = [
+                "-xelatex"
+                "--output-directory=build"
+                "%f"
+              ];
             };
           };
         };
