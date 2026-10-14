@@ -58,6 +58,7 @@
         eartag
         ffmpeg
         gnome-disk-utility
+        kdePackages.kdenlive
         kicad-small
         simple-scan
         spotify
