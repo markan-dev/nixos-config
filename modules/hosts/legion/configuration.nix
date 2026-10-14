@@ -16,7 +16,6 @@
     imports = [
       self.nixosModules.avahi
       self.nixosModules.boot-loader
-      self.nixosModules.docker
       self.nixosModules.home-manager
       self.nixosModules.host
       self.nixosModules.locale
