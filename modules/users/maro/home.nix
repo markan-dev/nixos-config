@@ -99,10 +99,6 @@
           openInTerminal = "${terminal} -e";
         };
 
-        librewolf = {
-          profile.devTools = false;
-        };
-
         shell = {
           inherit
             flakeDir
