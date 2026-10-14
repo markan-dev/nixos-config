@@ -1,15 +1,8 @@
 {
-  flake.nixosModules.niri = {pkgs, ...}: {
+  flake.nixosModules.niri = {
     programs.niri = {
       enable = true;
       useNautilus = false;
-    };
-
-    xdg.portal = {
-      enable = true;
-      extraPortals = [
-        pkgs.xdg-desktop-portal-gtk
-      ];
     };
   };
 }
