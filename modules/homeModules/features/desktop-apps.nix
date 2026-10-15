@@ -59,8 +59,12 @@
         mimeApps = {
           enable = true;
           defaultApplications = mkDefaultApps {
+            "application/json" = "editor";
             "application/pdf" = "documentViewer";
+            "application/toml" = "editor";
             "application/xhtml+xml" = "webBrowser";
+            "application/xml" = "editor";
+            "application/yaml" = "editor";
             "audio/*" = "audioPlayer";
             "image/*" = "imageViewer";
             "inode/directory" = "fileExplorer";
