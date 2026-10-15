@@ -52,10 +52,9 @@
         '';
 
         settings = {
-          "browser.download.always_ask_before_handling_new_types" = false;
           "browser.newtabpage.enabled" = false;
-          "browser.search.separatePrivateDefault" = false;
           "browser.sessionstore.resume_from_crash" = false;
+          "browser.startup.couldRestoreSession.count" = 0;
           "browser.startup.page" = 0;
           "browser.tabs.closeWindowWithLastTab" = false;
           "browser.toolbars.bookmarks.visibility" = "never";
@@ -66,8 +65,8 @@
           "devtools.toolbox.sidebar.width" = 400;
 
           "general.autoScroll" = true;
-
           "middlemouse.paste" = false;
+
           "places.history.enabled" = false;
 
           "privacy.fingerprintingProtection" = true;
