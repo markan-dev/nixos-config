@@ -30,6 +30,7 @@
           "browser.download.always_ask_before_handling_new_types" = false;
           "browser.newtabpage.enabled" = false;
           "browser.search.separatePrivateDefault" = false;
+          "browser.sessionstore.resume_from_crash" = false;
           "browser.startup.page" = 0;
           "browser.tabs.closeWindowWithLastTab" = false;
           "browser.toolbars.bookmarks.visibility" = "never";
