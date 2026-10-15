@@ -230,6 +230,7 @@
                 {app-id = "element";}
                 {app-id = "gimp";}
                 {app-id = "librewolf";}
+                {app-id = "org.kde.kdenlive";}
                 {app-id = "webcord";}
               ];
               rules.open-maximized = true;
