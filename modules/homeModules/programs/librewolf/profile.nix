@@ -12,8 +12,33 @@
         isDefault = true;
 
         extensions = {
+          force = true;
           packages = lib.mkForce [];
-          settings."FirefoxColor@mozilla.com".force = true;
+          settings = {
+            "CanvasBlocker@kkapsner.de".settings = {
+              allowWindowNameInFrames = true;
+              audioFakeRate = "0.1%";
+              audioNoiseLevel = "low";
+              fakeMinimalScreenSize = false;
+              ignoreFrequentColors = 3;
+              isStillDefault = false;
+              maxFakeSize = 0;
+              minColors = 3;
+              minFakeSize = 0;
+              protectWindow = true;
+              protectedCanvasPart = "input";
+              rng = "persistent";
+              showPresetsOnInstallation = false;
+              storageVersion = 1;
+              storePersistentRnd = true;
+              urlSettings = [
+                {
+                  url = "jnn-pa.googleapis.com";
+                  protectNavigator = false;
+                }
+              ];
+            };
+          };
         };
 
         userChrome = ''
