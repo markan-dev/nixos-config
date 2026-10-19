@@ -68,5 +68,5 @@ git clone git@codeberg.org:markan/nixos-config ~/nixos-config
 
 ## License
 
-This project is licensed under the `MIT` License.
+This project is licensed under the `0BSD` License.
 See the [LICENSE](./LICENSE) file for details.
