@@ -60,6 +60,8 @@
       volumeUp = "swayosd-client --output-volume +5";
       webBrowser = "librewolf";
     in {
+      stylix.targets.rofi.enable = false;
+
       services = {
         gnome-keyring.enable = true;
         polkit-gnome.enable = true;
