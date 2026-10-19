@@ -6,6 +6,7 @@
     ...
   }: {
     imports = [
+      self.homeModules.bottom
       self.homeModules.desktop-apps
       self.homeModules.direnv
       self.homeModules.element-desktop
@@ -67,7 +68,6 @@
 
       home.packages = with pkgs; [
         bluetui
-        bottom
         decibels
         dua
         loupe
