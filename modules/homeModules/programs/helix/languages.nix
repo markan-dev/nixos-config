@@ -39,6 +39,13 @@
         ];
       };
       python = {
+        formatter = {
+          command = "sh";
+          args = [
+            "-c"
+            "${lib.getExe pkgs.ruff} check --fix - | ${lib.getExe pkgs.ruff} format -"
+          ];
+        };
         language-servers = [
           "ty"
           "ruff"
