@@ -5,7 +5,7 @@
 }: {
   flake.nixosConfigurations.thinkpad = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      self.diskoConfigurations.thinkpad
+      self.diskoConfigurations.default
       self.nixosModules.maro-user
       self.nixosModules.thinkpad-hardware
       self.nixosModules.thinkpad-host

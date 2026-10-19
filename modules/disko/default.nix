@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.diskoConfigurations.legion = {
+  flake.diskoConfigurations.default = {
     imports = [
       inputs.disko.nixosModules.disko
     ];

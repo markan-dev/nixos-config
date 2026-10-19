@@ -5,7 +5,7 @@
 }: {
   flake.nixosConfigurations.legion = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      self.diskoConfigurations.legion
+      self.diskoConfigurations.default
       self.nixosModules.legion-hardware
       self.nixosModules.legion-host
       self.nixosModules.maro-user
