@@ -20,6 +20,10 @@
           $template
         }
 
+        if ($template | is-empty) {
+          exit
+        }
+
         if ($template not-in $templates) {
           print $"Template '($template)' does not exist"
           exit
