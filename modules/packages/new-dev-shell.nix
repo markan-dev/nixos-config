@@ -1,13 +1,10 @@
-{self, ...}: {
+{
   perSystem = {
     lib,
     pkgs,
     ...
   }: let
-    pkgs' = self.packages.${pkgs.stdenv.hostPlatform.system};
-
     direnv = lib.getExe pkgs.direnv;
-    dmenu = lib.getExe pkgs'.dmenu;
   in {
     packages.new-dev-shell = pkgs.writers.writeNuBin "new-dev-shell" ''
       def main [template?: string] {
@@ -18,15 +15,9 @@
           | each { path basename }
 
         let template = if ($template | is-empty) {
-          $templates
-          | to text
-          | ${dmenu} --placeholder "Choose template"
+          $templates | input list --fuzzy "Choose template"
         } else {
           $template
-        }
-
-        if ($template | is-empty) {
-          exit
         }
 
         if ($template not-in $templates) {
