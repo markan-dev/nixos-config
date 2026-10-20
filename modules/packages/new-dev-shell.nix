@@ -15,7 +15,7 @@
           | each { path basename }
 
         let template = if ($template | is-empty) {
-          $templates | input list --fuzzy "Choose template"
+          $templates | input list --fuzzy --no-footer "Choose template"
         } else {
           $template
         }
