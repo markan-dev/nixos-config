@@ -27,18 +27,14 @@
             show_banner = false;
             buffer_editor = cfg.terminalEditor;
           };
+          configFile.text = ''
+            $env.PROMPT_COMMAND_RIGHT = ""
+          '';
         };
 
         nix-your-shell = {
           enable = true;
           nix-output-monitor.enable = true;
-        };
-
-        starship = {
-          enable = true;
-          settings = {
-            add_newline = false;
-          };
         };
 
         carapace.enable = true;
