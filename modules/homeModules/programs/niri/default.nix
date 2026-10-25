@@ -86,7 +86,7 @@
           hotkey-overlay.skip-at-startup = {};
           overview.workspace-shadow.off = {};
           prefer-no-csd = {};
-          screenshot-path = "~/Pictures/Screenshots/%d-%m-%Y-%H%M%S.png";
+          screenshot-path = "~/Pictures/%d-%m-%Y-%H%M%S.png";
 
           recent-windows = {
             open-delay-ms = 0;
