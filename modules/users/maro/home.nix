@@ -11,6 +11,7 @@
       self.homeModules.direnv
       self.homeModules.element-desktop
       self.homeModules.fastfetch
+      self.homeModules.feh
       self.homeModules.fuzzel
       self.homeModules.ghostty
       self.homeModules.gimp
@@ -23,6 +24,7 @@
       self.homeModules.libreoffice
       self.homeModules.librewolf
       self.homeModules.mako
+      self.homeModules.mpv
       self.homeModules.niri
       self.homeModules.qalculate
       self.homeModules.shell
@@ -34,6 +36,7 @@
       self.homeModules.waybar
       self.homeModules.wl-clipboard
       self.homeModules.yazi
+      self.homeModules.zathura
     ];
 
     config = let
@@ -43,19 +46,19 @@
       flakeDir = "${config.home.homeDirectory}/nixos-config";
 
       audioMixer = "${terminal} -e wiremix -v output";
-      audioPlayer = "decibels";
+      audioPlayer = "${terminal} -e mpv --no-video";
       bluetoothManager = "${terminal} -e bluetui";
       brightnessDown = "swayosd-client --brightness -10";
       brightnessUp = "swayosd-client --brightness +10";
-      documentViewer = "papers";
+      documentViewer = "zathura";
       editor = "${terminal} -e hx";
       fileExplorer = "${terminal} -e yazi";
-      imageViewer = "loupe";
+      imageViewer = "feh -d -.";
       lockSession = "hyprlock";
       networkManager = "${terminal} -e impala";
       terminal = "ghostty";
       terminalEditor = "hx";
-      videoPlayer = "showtime";
+      videoPlayer = "mpv";
       volumeDown = "swayosd-client --output-volume -5";
       volumeUp = "swayosd-client --output-volume +5";
       webBrowser = "librewolf";
@@ -70,14 +73,10 @@
 
       home.packages = with pkgs; [
         bluetui
-        decibels
         dua
-        loupe
-        papers
         pkgs'.create-zip
         pkgs'.new-dev-shell
         pkgs'.niri-utils
-        showtime
         webcord
         wiremix
       ];
@@ -236,6 +235,12 @@
                 {app-id = "webcord";}
               ];
               rules.open-maximized = true;
+            }
+            {
+              matches = [
+                {app-id = "feh";}
+              ];
+              rules.open-fullscreen = false;
             }
             {
               matches = [
