@@ -6,28 +6,26 @@
     ...
   }: {
     imports = [
-      self.homeModules.bottom
       self.homeModules.desktop-apps
       self.homeModules.direnv
       self.homeModules.element-desktop
       self.homeModules.fastfetch
-      self.homeModules.feh
       self.homeModules.fuzzel
       self.homeModules.ghostty
       self.homeModules.gimp
       self.homeModules.git
       self.homeModules.helix
       self.homeModules.hyprlock
-      self.homeModules.impala
       self.homeModules.keepassxc
       self.homeModules.lazygit
       self.homeModules.libreoffice
       self.homeModules.librewolf
       self.homeModules.mako
-      self.homeModules.mpv
+      self.homeModules.nh
       self.homeModules.niri
+      self.homeModules.nix-your-shell
+      self.homeModules.nushell
       self.homeModules.qalculate
-      self.homeModules.shell
       self.homeModules.sunsetr
       self.homeModules.swaybg
       self.homeModules.swayosd
@@ -36,7 +34,6 @@
       self.homeModules.waybar
       self.homeModules.wl-clipboard
       self.homeModules.yazi
-      self.homeModules.zathura
     ];
 
     config = let
@@ -71,6 +68,18 @@
         ssh-agent.enable = true;
       };
 
+      programs = {
+        bottom.enable = true;
+        carapace.enable = true;
+        feh.enable = true;
+        fzf.enable = true;
+        impala.enable = true;
+        mpv.enable = true;
+        wiremix.enable = true;
+        zathura.enable = true;
+        zoxide.enable = true;
+      };
+
       home.packages = with pkgs; [
         bluetui
         dua
@@ -78,7 +87,6 @@
         pkgs'.new-dev-shell
         pkgs'.niri-utils
         webcord
-        wiremix
       ];
 
       prefs = {
@@ -100,12 +108,12 @@
           openInTerminal = "${terminal} -e";
         };
 
-        shell = {
-          inherit
-            flakeDir
-            terminal
-            terminalEditor
-            ;
+        nushell = {
+          inherit terminalEditor;
+        };
+
+        nh = {
+          inherit flakeDir;
         };
 
         desktopApps = {
