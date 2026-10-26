@@ -22,7 +22,6 @@
       self.nixosModules.niri
       self.nixosModules.obs-studio
       self.nixosModules.pipewire
-      self.nixosModules.printing
       self.nixosModules.scanning
       self.nixosModules.steam
       self.nixosModules.stylix

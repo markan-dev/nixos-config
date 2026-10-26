@@ -78,7 +78,7 @@
     in {
       xdg.portal = {
         enable = true;
-        config.common.default = "gtk";
+        config.niri.default = "gtk";
       };
 
       wayland.windowManager.niri = {
