@@ -20,22 +20,20 @@
         }
       );
 
-      mkExtensions = extensions:
-        extensions
-        |> builtins.mapAttrs (
-          _: {
-            url,
-            pin ? false,
-          }:
-            {
-              install_url = "https://addons.mozilla.org/en-US/firefox/downloads/latest/${url}/latest.xpi";
-              installation_mode = "force_installed";
-              private_browsing = true;
-            }
-            // lib.optionalAttrs pin {
-              default_area = "navbar";
-            }
-        );
+      mkExtensions = builtins.mapAttrs (
+        _: {
+          url,
+          pin ? false,
+        }:
+          {
+            install_url = "https://addons.mozilla.org/en-US/firefox/downloads/latest/${url}/latest.xpi";
+            installation_mode = "force_installed";
+            private_browsing = true;
+          }
+          // lib.optionalAttrs pin {
+            default_area = "navbar";
+          }
+      );
     in {
       programs.librewolf.policies = {
         ExtensionSettings = mkExtensions {
