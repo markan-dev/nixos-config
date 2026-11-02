@@ -76,11 +76,6 @@
         }
       ];
     in {
-      xdg.portal = {
-        enable = true;
-        config.niri.default = "gtk";
-      };
-
       wayland.windowManager.niri = {
         enable = true;
 
