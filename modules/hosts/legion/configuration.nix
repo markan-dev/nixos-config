@@ -36,9 +36,10 @@
       prefs.locale = "en_US.UTF-8";
       time.timeZone = "Europe/Warsaw";
 
+      hardware.bluetooth.enable = true;
       networking.wireless.iwd.enable = true;
       security.polkit.enable = true;
-      hardware.bluetooth.enable = true;
+      virtualisation.libvirtd.enable = true;
 
       programs = {
         localsend.enable = true;
@@ -57,6 +58,7 @@
         brasero
         eartag
         ffmpeg
+        gnome-boxes
         gnome-disk-utility
         kdePackages.kdenlive
         kicad-small
