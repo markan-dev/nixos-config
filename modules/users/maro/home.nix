@@ -21,6 +21,7 @@
       self.homeModules.libreoffice
       self.homeModules.librewolf
       self.homeModules.mako
+      self.homeModules.nautilus
       self.homeModules.nh
       self.homeModules.niri
       self.homeModules.nix-your-shell
