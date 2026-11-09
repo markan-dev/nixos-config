@@ -83,6 +83,7 @@
       home.packages = with pkgs; [
         bluetui
         dua
+        pkgs'.convert-all
         pkgs'.create-zip
         pkgs'.new-dev-shell
         pkgs'.niri-utils
