@@ -29,7 +29,7 @@
           '':set mouse true''
         ];
         u = ":reset-diff-change";
-        q = ":buffer-close";
+        q = ":buffer-close!";
         Q = ":buffer-close-others";
         o = [
           "split_selection_on_newline"
