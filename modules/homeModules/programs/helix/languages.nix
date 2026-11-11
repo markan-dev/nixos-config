@@ -53,6 +53,12 @@
           "hx-lsp"
         ];
       };
+      html = {
+        formatter = {
+          command = lib.getExe pkgs.prettierd;
+          args = [".html"];
+        };
+      };
       yaml = {
         language-servers = [
           "yaml-language-server"
