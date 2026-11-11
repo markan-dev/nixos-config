@@ -5,12 +5,8 @@
     ...
   }: let
     mkLanguages = lib.mapAttrsToList (
-      name: config:
-        config
-        // {
-          inherit name;
-          auto-format = config.auto-format or true;
-        }
+      name: {auto-format ? true, ...} @ config:
+        config // {inherit name auto-format;}
     );
   in {
     programs.helix.languages.language = mkLanguages {
