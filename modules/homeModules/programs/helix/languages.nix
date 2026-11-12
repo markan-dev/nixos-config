@@ -110,10 +110,10 @@
         ];
       };
       cmake = {
-        formatter = {
-          command = lib.getExe pkgs.gersemi;
-          args = ["-"];
-        };
+        # formatter = {
+        #   command = lib.getExe pkgs.gersemi;
+        #   args = ["-"];
+        # };
         language-servers = [
           "neocmakelsp"
           "hx-lsp"
