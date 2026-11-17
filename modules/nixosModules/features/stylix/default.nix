@@ -33,12 +33,12 @@
           };
           serif = {
             package = pkgs.nerd-fonts.jetbrains-mono;
-            name = "JetBrainsMono Nerd Font";
+            name = "JetBrainsMonoNL Nerd Font";
           };
 
           sansSerif = {
             package = pkgs.nerd-fonts.jetbrains-mono;
-            name = "JetBrainsMono Nerd Font";
+            name = "JetBrainsMonoNL Nerd Font";
           };
 
           monospace = {
@@ -48,7 +48,7 @@
 
           emoji = {
             package = pkgs.nerd-fonts.jetbrains-mono;
-            name = "JetBrainsMono Nerd Font";
+            name = "JetBrainsMonoNL Nerd Font";
           };
         };
       };

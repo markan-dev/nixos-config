@@ -15,10 +15,6 @@
             color: ${base07};
           }
 
-          #window {
-            font-family: "JetBrainsMonoNL Nerd Font"
-          }
-
           #workspaces button.active {
             color: ${base08};
             border: none;
