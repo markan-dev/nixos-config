@@ -243,6 +243,8 @@
                 {app-id = "librewolf";}
                 {app-id = "org.kde.kdenlive";}
                 {app-id = "webcord";}
+                {app-id = "libreoffice";}
+                {app-id = "org.gnome.Boxes";}
               ];
               rules.open-maximized = true;
             }
@@ -257,7 +259,6 @@
                 {app-id = "libreoffice";}
               ];
               rules = {
-                open-maximized = true;
                 open-maximized-to-edges = false;
               };
             }
