@@ -118,6 +118,10 @@
           inherit flakeDir;
         };
 
+        librewolf = {
+          profile.debug = false;
+        };
+
         desktopApps = {
           default = {
             inherit
