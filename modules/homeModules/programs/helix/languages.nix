@@ -60,7 +60,6 @@
         ];
       };
       css = {
-        roots = ["biome.json" "biome.jsonc"];
         language-servers = [
           {
             name = "vscode-css-languageserver";
