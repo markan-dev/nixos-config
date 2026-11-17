@@ -54,6 +54,43 @@
           command = lib.getExe pkgs.prettierd;
           args = [".html"];
         };
+        language-servers = [
+          "emmet-language-server"
+          "hx-lsp"
+        ];
+      };
+      css = {
+        roots = ["biome.json" "biome.jsonc"];
+        language-servers = [
+          {
+            name = "vscode-css-languageserver";
+            except-features = ["format"];
+          }
+          "biome"
+          "tailwindcss-language-server"
+          "hx-lsp"
+        ];
+      };
+      javascript = {
+        language-servers = [
+          {
+            name = "typescript-language-server";
+            except-features = ["format"];
+          }
+          "biome"
+          "hx-lsp"
+        ];
+      };
+      jsx = {
+        language-servers = [
+          {
+            name = "typescript-language-server";
+            except-features = ["format"];
+          }
+          "biome"
+          "emmet-language-server"
+          "hx-lsp"
+        ];
       };
       yaml = {
         language-servers = [
@@ -110,10 +147,10 @@
         ];
       };
       cmake = {
-        # formatter = {
-        #   command = lib.getExe pkgs.gersemi;
-        #   args = ["-"];
-        # };
+        formatter = {
+          command = lib.getExe pkgs.gersemi;
+          args = ["-"];
+        };
         language-servers = [
           "neocmakelsp"
           "hx-lsp"
@@ -123,12 +160,6 @@
         formatter.command = lib.getExe pkgs.shfmt;
         language-servers = [
           "bash-language-server"
-          "hx-lsp"
-        ];
-      };
-      html = {
-        language-servers = [
-          "emmet-language-server"
           "hx-lsp"
         ];
       };

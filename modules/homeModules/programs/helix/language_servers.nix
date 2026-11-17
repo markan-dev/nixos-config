@@ -61,6 +61,10 @@
             };
           };
         };
+        tailwindcss-language-server = {
+          command = lib.getExe pkgs.tailwindcss-language-server;
+          args = ["--stdio"];
+        };
         ruff = {
           command = lib.getExe pkgs.ruff;
           args = ["server"];
@@ -105,34 +109,20 @@
         ty = {
           command = lib.getExe pkgs.ty;
           args = ["server"];
-          config = {
-            experimental.rename = true;
-            experimental.autoImport = true;
-          };
+        };
+        typescript-language-server = {
+          command = lib.getExe pkgs.typescript-language-server;
+        };
+        vscode-css-languageserver = {
+          command = lib.getExe pkgs.vscode-css-languageserver;
+          args = ["--stdio"];
         };
         vscode-json-languageserver = {
           command = lib.getExe pkgs.vscode-json-languageserver;
           args = ["--stdio"];
-          config = {
-            json = {
-              validate.enable = true;
-              format.enable = true;
-            };
-            jsonc = {
-              validate.enable = true;
-              format.enable = true;
-            };
-            provideFormatter = true;
-          };
         };
         yaml-language-server = {
           command = lib.getExe pkgs.yaml-language-server;
-          config = {
-            yaml = {
-              format.enable = true;
-              validation = true;
-            };
-          };
         };
       };
     };
