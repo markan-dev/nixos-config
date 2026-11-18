@@ -36,6 +36,9 @@
           ":sort"
           "merge_selections"
         ];
+        l = [
+          ":lsp-workspace-command"
+        ];
       };
       C-r = [
         '':reload-all''
