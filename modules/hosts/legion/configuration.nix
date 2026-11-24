@@ -42,6 +42,7 @@
       virtualisation.libvirtd.enable = true;
 
       programs = {
+        ladybird.enable = true;
         localsend.enable = true;
         nix-ld.enable = true;
       };

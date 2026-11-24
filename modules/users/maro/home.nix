@@ -244,11 +244,12 @@
                 {app-id = "com.obsproject.Studio";}
                 {app-id = "element";}
                 {app-id = "gimp";}
-                {app-id = "librewolf";}
-                {app-id = "org.kde.kdenlive";}
-                {app-id = "webcord";}
                 {app-id = "libreoffice";}
+                {app-id = "librewolf";}
                 {app-id = "org.gnome.Boxes";}
+                {app-id = "org.kde.kdenlive";}
+                {app-id = "org.ladybird.Ladybird";}
+                {app-id = "webcord";}
               ];
               rules.open-maximized = true;
             }
