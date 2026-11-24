@@ -67,6 +67,7 @@
             "application/yaml" = "editor";
             "audio/*" = "audioPlayer";
             "image/*" = "imageViewer";
+            "image/gif" = "webBrowser";
             "inode/directory" = "fileExplorer";
             "text/*" = "editor";
             "text/html" = "webBrowser";

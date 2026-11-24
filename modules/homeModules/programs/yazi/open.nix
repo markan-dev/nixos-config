@@ -18,6 +18,10 @@
         use = ["web_browser"];
       }
       {
+        mime = "image/gif";
+        use = ["web_browser"];
+      }
+      {
         mime = "image/*";
         use = ["view_image"];
       }
