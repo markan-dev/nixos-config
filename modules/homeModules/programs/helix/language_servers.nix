@@ -75,7 +75,7 @@
         };
         rust-analyzer = {
           command = lib.getExe pkgs.rust-analyzer;
-          config = {check.command = "clippy";};
+          config.check.command = "clippy";
         };
         tombi = {
           command = lib.getExe pkgs.tombi;

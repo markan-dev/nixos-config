@@ -13,7 +13,6 @@
       rust = {
         language-servers = [
           "rust-analyzer"
-          "emmet-language-server"
           "hx-lsp"
         ];
       };
