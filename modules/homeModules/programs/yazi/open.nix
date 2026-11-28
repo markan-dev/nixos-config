@@ -35,7 +35,7 @@
       }
       {
         mime = "video/*";
-        use = ["play_video"];
+        use = ["play_video" "web_browser"];
       }
       {
         url = "*/";
