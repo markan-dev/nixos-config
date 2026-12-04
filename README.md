@@ -1,8 +1,8 @@
 # NixOS Config
 
-## Overview
-
 ![showcase](./examples/showcase.gif)
+
+## Overview
 
 **NixOS Config** is a **Nix flake** with system configuration using the
 [dendritic pattern](https://github.com/mightyiam/dendritic).
