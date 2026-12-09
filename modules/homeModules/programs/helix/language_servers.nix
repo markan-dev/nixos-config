@@ -99,7 +99,7 @@
               onSave = true;
               executable = lib.getExe pkgs.texlivePackages.latexmk;
               args = [
-                "-xelatex"
+                "-pdflatex"
                 "--output-directory=build"
                 "%f"
               ];
