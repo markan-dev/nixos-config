@@ -49,8 +49,12 @@
         ];
       };
       html = {
+        formatter = {
+          command = lib.getExe pkgs.djlint;
+          args = ["--reformat" "-"];
+        };
         language-servers = [
-          "biome"
+          "djlint"
           "emmet-language-server"
           "hx-lsp"
         ];

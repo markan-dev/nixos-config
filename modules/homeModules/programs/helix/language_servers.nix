@@ -21,6 +21,10 @@
         bash-language-server = {
           command = lib.getExe pkgs.bash-language-server;
         };
+        djlint = {
+          command = lib.getExe pkgs.djlint;
+          args = ["--lsp"];
+        };
         biome = {
           command = lib.getExe pkgs.biome;
           args = ["lsp-proxy"];
