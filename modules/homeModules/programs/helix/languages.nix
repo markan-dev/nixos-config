@@ -49,11 +49,8 @@
         ];
       };
       html = {
-        formatter = {
-          command = lib.getExe pkgs.prettierd;
-          args = [".html"];
-        };
         language-servers = [
+          "biome"
           "emmet-language-server"
           "hx-lsp"
         ];
