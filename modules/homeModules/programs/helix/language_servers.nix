@@ -41,7 +41,7 @@
         };
         mpls = {
           command = lib.getExe pkgs.mpls;
-          args = ["--theme" "dark"];
+          args = ["--theme" "dark" "--code-style" "onedark"];
         };
         nu-lint = {
           command = lib.getExe pkgs.nu-lint;
