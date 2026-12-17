@@ -26,6 +26,7 @@
         theme = "onedark";
         editor = {
           cursor.highlight-line = true;
+          files.persistent-undo = true;
           icons = true;
           indent-guides.render = true;
           line-number = "relative";
