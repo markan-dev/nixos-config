@@ -18,7 +18,7 @@
       );
     in {
       prefs.mitos.languages.language-server = {
-        bash-language-server = {
+        bash-ls = {
           command = lib.getExe pkgs.bash-language-server;
         };
         djlint = {
@@ -33,12 +33,9 @@
           command = lib.getExe' pkgs.clang-tools "clangd";
           args = ["-background-index" "-compile-commands-dir=build"];
         };
-        emmet-language-server = {
+        emmet-ls = {
           command = lib.getExe pkgs.emmet-language-server;
           args = ["--stdio"];
-        };
-        hx-lsp = {
-          command = lib.getExe pkgs.hx-lsp;
         };
         marksman = {
           command = lib.getExe pkgs.marksman;
@@ -65,7 +62,7 @@
             };
           };
         };
-        tailwindcss-language-server = {
+        tailwindcss-ls = {
           command = lib.getExe pkgs.tailwindcss-language-server;
           args = ["--stdio"];
         };
@@ -114,18 +111,15 @@
           command = lib.getExe pkgs.ty;
           args = ["server"];
         };
-        typescript-language-server = {
-          command = lib.getExe pkgs.typescript-language-server;
-        };
-        vscode-css-languageserver = {
+        vsc-css-ls = {
           command = lib.getExe pkgs.vscode-css-languageserver;
           args = ["--stdio"];
         };
-        vscode-json-languageserver = {
+        vsc-json-ls = {
           command = lib.getExe pkgs.vscode-json-languageserver;
           args = ["--stdio"];
         };
-        yaml-language-server = {
+        yaml-ls = {
           command = lib.getExe pkgs.yaml-language-server;
         };
       };

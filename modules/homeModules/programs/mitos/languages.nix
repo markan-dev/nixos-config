@@ -11,170 +11,73 @@
   in {
     prefs.mitos.languages.language = mkLanguages {
       rust = {
-        language-servers = [
-          "rust-analyzer"
-          "hx-lsp"
-        ];
-      };
-      text = {
-        file-types = [
-          "txt"
-          {glob = "yazi-1000/*";}
-        ];
-        scope = "source.plain-text";
-        language-servers = [
-          "hx-lsp"
-        ];
+        language-servers = ["rust-analyzer"];
       };
       nix = {
         formatter.command = lib.getExe pkgs.alejandra;
-        language-servers = [
-          "nixd"
-          "hx-lsp"
-        ];
+        language-servers = ["nixd"];
       };
       python = {
-        language-servers = [
-          "ty"
-          "ruff"
-          "hx-lsp"
-        ];
+        language-servers = ["ty" "ruff"];
       };
       markdown = {
-        language-servers = [
-          "marksman"
-          "rumdl"
-          "mpls"
-          "hx-lsp"
-        ];
+        language-servers = ["marksman" "rumdl" "mpls"];
       };
       html = {
         formatter = {
           command = lib.getExe pkgs.djlint;
           args = ["--reformat" "-"];
         };
-        language-servers = [
-          "djlint"
-          "tailwindcss-language-server"
-          "emmet-language-server"
-          "hx-lsp"
-        ];
+        language-servers = ["djlint" "tailwindcss-ls" "emmet-ls"];
         auto-pairs = {
           "<" = ">";
         };
       };
       css = {
-        language-servers = [
-          {
-            name = "vscode-css-languageserver";
-            except-features = ["format"];
-          }
-          "biome"
-          "tailwindcss-language-server"
-          "hx-lsp"
-        ];
-      };
-      javascript = {
-        language-servers = [
-          {
-            name = "typescript-language-server";
-            except-features = ["format"];
-          }
-          "biome"
-          "hx-lsp"
-        ];
-      };
-      jsx = {
-        language-servers = [
-          {
-            name = "typescript-language-server";
-            except-features = ["format"];
-          }
-          "biome"
-          "emmet-language-server"
-          "hx-lsp"
-        ];
+        language-servers = ["vsc-css-ls" "tailwindcss-ls"];
       };
       yaml = {
-        language-servers = [
-          "yaml-language-server"
-          "hx-lsp"
-        ];
+        language-servers = ["yaml-ls"];
       };
       toml = {
-        language-servers = [
-          "tombi"
-          "hx-lsp"
-        ];
+        language-servers = ["tombi"];
       };
       nu = {
         formatter = {
           command = lib.getExe pkgs.nufmt;
           args = ["--stdin"];
         };
-        language-servers = [
-          "nu-lint"
-          "hx-lsp"
-        ];
+        language-servers = ["nu-lint"];
       };
       json = {
-        language-servers = [
-          {
-            name = "vscode-json-languageserver";
-            except-features = ["format"];
-          }
-          "biome"
-          "hx-lsp"
-        ];
+        language-servers = ["vsc-json-ls"];
       };
       jsonc = {
-        language-servers = [
-          {
-            name = "vscode-json-languageserver";
-            except-features = ["format"];
-          }
-          "biome"
-          "hx-lsp"
-        ];
+        language-servers = ["vsc-json-ls"];
       };
       cpp = {
-        language-servers = [
-          "clangd"
-          "hx-lsp"
-        ];
+        language-servers = ["clangd"];
       };
       c = {
-        language-servers = [
-          "clangd"
-          "hx-lsp"
-        ];
+        language-servers = ["clangd"];
       };
       cmake = {
         formatter = {
           command = lib.getExe pkgs.gersemi;
           args = ["-"];
         };
-        language-servers = [
-          "neocmakelsp"
-          "hx-lsp"
-        ];
+        language-servers = ["neocmakelsp"];
       };
       bash = {
         formatter.command = lib.getExe pkgs.shfmt;
-        language-servers = [
-          "bash-language-server"
-          "hx-lsp"
-        ];
+        language-servers = ["bash-ls"];
       };
       latex = {
         formatter = {
           command = lib.getExe pkgs.tex-fmt;
           args = ["--stdin"];
         };
-        language-servers = [
-          "texlab"
-          "hx-lsp"
-        ];
+        language-servers = ["texlab"];
       };
     };
   };
