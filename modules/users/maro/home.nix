@@ -21,6 +21,7 @@
       self.homeModules.libreoffice
       self.homeModules.librewolf
       self.homeModules.mako
+      self.homeModules.mitos
       self.homeModules.nautilus
       self.homeModules.nh
       self.homeModules.niri
@@ -99,6 +100,11 @@
         };
 
         helix.language-servers = {
+          hostNames = ["legion" "thinkpad"];
+          inherit flakeDir;
+        };
+
+        mitos.language-servers = {
           hostNames = ["legion" "thinkpad"];
           inherit flakeDir;
         };

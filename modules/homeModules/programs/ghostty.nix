@@ -10,6 +10,7 @@
         window-padding-y = 10;
         keybind = [
           "ctrl+shift++=increase_font_size:1"
+          "ctrl+enter=unbind"
         ];
       };
     };
