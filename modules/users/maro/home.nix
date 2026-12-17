@@ -14,7 +14,6 @@
       self.homeModules.ghostty
       self.homeModules.gimp
       self.homeModules.git
-      self.homeModules.helix
       self.homeModules.hyprlock
       self.homeModules.keepassxc
       self.homeModules.lazygit
@@ -50,13 +49,13 @@
       brightnessDown = "swayosd-client --brightness -10";
       brightnessUp = "swayosd-client --brightness +10";
       documentViewer = "zathura";
-      editor = "${terminal} -e hx";
+      editor = "${terminal} -e ${terminalEditor}";
       fileExplorer = "${terminal} -e yazi";
       imageViewer = "feh -d -.";
       lockSession = "hyprlock";
       networkManager = "${terminal} -e impala";
       terminal = "ghostty";
-      terminalEditor = "hx";
+      terminalEditor = "ms";
       videoPlayer = "mpv";
       volumeDown = "swayosd-client --output-volume -5";
       volumeUp = "swayosd-client --output-volume +5";
@@ -97,11 +96,6 @@
         user = {
           username = "maro";
           dirs = ["Work" "Shortcuts"];
-        };
-
-        helix.language-servers = {
-          hostNames = ["legion" "thinkpad"];
-          inherit flakeDir;
         };
 
         mitos.language-servers = {
