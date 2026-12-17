@@ -55,6 +55,7 @@
         };
         language-servers = [
           "djlint"
+          "tailwindcss-language-server"
           "emmet-language-server"
           "hx-lsp"
         ];
