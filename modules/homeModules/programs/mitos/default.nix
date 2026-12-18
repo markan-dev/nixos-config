@@ -26,13 +26,14 @@
         theme = "onedark";
         editor = {
           cursor.highlight-line = true;
-          files.persistent-undo = true;
           icons = true;
           indent-guides.render = true;
           line-number = "relative";
           lsp.display-progress-messages = true;
+          restore-session = false;
           scroll.padding = 30;
           statusline.mode.color = true;
+          welcome-screen = false;
 
           rulers = {
             columns = [80];
