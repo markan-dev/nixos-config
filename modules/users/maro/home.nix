@@ -84,7 +84,6 @@
       home.packages = with pkgs; [
         bluetui
         dua
-        inkscape
         pkgs'.convert-all
         pkgs'.create-zip
         pkgs'.new-dev-shell

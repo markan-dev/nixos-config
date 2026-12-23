@@ -42,7 +42,6 @@
       virtualisation.libvirtd.enable = true;
 
       programs = {
-        ladybird.enable = true;
         localsend.enable = true;
         nix-ld.enable = true;
       };
@@ -61,8 +60,6 @@
         ffmpeg
         gnome-boxes
         gnome-disk-utility
-        kdePackages.kdenlive
-        kicad-small
         simple-scan
         spotify
       ];
