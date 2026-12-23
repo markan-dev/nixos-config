@@ -61,7 +61,7 @@
           desc = "Flake";
         };
         "p".dir = "~/Pictures";
-        "s".dir = "~/Shortcuts";
+        "s".dir = "~/Studies";
         "w".dir = "~/Work";
       })
       (mkSudoBinds {
