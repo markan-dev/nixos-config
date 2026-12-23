@@ -33,6 +33,8 @@
           restore-session = false;
           scroll.padding = 30;
           statusline.mode.color = true;
+          trim-final-newlines = true;
+          trim-trailing-whitespace = true;
           welcome-screen = false;
 
           rulers = {
@@ -40,14 +42,6 @@
             style = "glyph";
             character = "│";
           };
-
-          soft-wrap = {
-            enable = true;
-            wrap-at-text-width = true;
-          };
-
-          trim-final-newlines = true;
-          trim-trailing-whitespace = true;
         };
       };
     };
