@@ -15,7 +15,7 @@
       }
       {
         mime = "text/html";
-        use = ["web_browser"];
+        use = ["edit" "web_browser"];
       }
       {
         mime = "image/gif";
@@ -23,11 +23,11 @@
       }
       {
         mime = "image/*";
-        use = ["view_image"];
+        use = ["view_image" "web_browser"];
       }
       {
         mime = "application/pdf";
-        use = ["view_document"];
+        use = ["view_document" "web_browser"];
       }
       {
         mime = "audio/*";
