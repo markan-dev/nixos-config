@@ -42,6 +42,11 @@
             style = "glyph";
             character = "│";
           };
+
+          soft-wrap = {
+            enable = true;
+            wrap-at-text-width = true;
+          };
         };
       };
     };
