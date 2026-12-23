@@ -94,7 +94,7 @@
       prefs = {
         user = {
           username = "maro";
-          dirs = ["Work" "Shortcuts"];
+          dirs = ["Work" "Studies"];
         };
 
         mitos.language-servers = {
